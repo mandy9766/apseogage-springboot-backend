@@ -1,0 +1,609 @@
+{
+  "baseDate": "2026-09-01",
+  "unmetRequirements": [
+    {
+      "requirement": "FR-BT-002",
+      "case": "기준월 중복",
+      "reason": "기준월 실제 누적 + 잔여 예상의 중복 없는 결합을 검증하려면 기준일이 월중이어야 한다. 이 Fixture 의 기준일은 2026-09-01 이라 기준월 실제 누적이 0 이고 중복이 발생할 수 없다. CASE-11 은 같은 카드 중복 지정만 다룬다.",
+      "openQuestion": "OQ-021"
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "CASE-01-HIRING",
+      "kind": "SCENARIO",
+      "title": "직원 1명 채용",
+      "requirement": "FR-BT-002",
+      "description": "2026-10 부터 2027-08 까지 매월 10일 인건비 2,600,000원 증가",
+      "entries": [
+        {
+          "date": "2026-10-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-01"
+        },
+        {
+          "date": "2026-11-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-02"
+        },
+        {
+          "date": "2026-12-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-03"
+        },
+        {
+          "date": "2027-01-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-04"
+        },
+        {
+          "date": "2027-02-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-05"
+        },
+        {
+          "date": "2027-03-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-06"
+        },
+        {
+          "date": "2027-04-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-07"
+        },
+        {
+          "date": "2027-05-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-08"
+        },
+        {
+          "date": "2027-06-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-09"
+        },
+        {
+          "date": "2027-07-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-10"
+        },
+        {
+          "date": "2027-08-10",
+          "amount": -2600000,
+          "origin": "SCENARIO",
+          "label": "채용 인건비",
+          "sourceRecordId": "CASE-01-HIRING-11"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-02-EQUIPMENT-LUMPSUM",
+      "kind": "SCENARIO",
+      "title": "장비 일시불 구매",
+      "requirement": "FR-BT-002",
+      "description": "2026-10-15 에 6,500,000원 일시 지출",
+      "entries": [
+        {
+          "date": "2026-10-15",
+          "amount": -6500000,
+          "origin": "SCENARIO",
+          "label": "장비 일시불",
+          "sourceRecordId": "CASE-02-EQUIPMENT-LUMPSUM-01"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-03-EQUIPMENT-INSTALLMENT",
+      "kind": "SCENARIO",
+      "title": "장비 6개월 분할 구매",
+      "requirement": "FR-BT-002",
+      "description": "같은 장비를 6개월 분할. 할부 수수료 220,000원이 붙어 총액이 6,720,000원이다",
+      "entries": [
+        {
+          "date": "2026-10-15",
+          "amount": -1120000,
+          "origin": "SCENARIO",
+          "label": "장비 할부금",
+          "sourceRecordId": "CASE-03-EQUIPMENT-INSTALLMENT-01"
+        },
+        {
+          "date": "2026-11-15",
+          "amount": -1120000,
+          "origin": "SCENARIO",
+          "label": "장비 할부금",
+          "sourceRecordId": "CASE-03-EQUIPMENT-INSTALLMENT-02"
+        },
+        {
+          "date": "2026-12-15",
+          "amount": -1120000,
+          "origin": "SCENARIO",
+          "label": "장비 할부금",
+          "sourceRecordId": "CASE-03-EQUIPMENT-INSTALLMENT-03"
+        },
+        {
+          "date": "2027-01-15",
+          "amount": -1120000,
+          "origin": "SCENARIO",
+          "label": "장비 할부금",
+          "sourceRecordId": "CASE-03-EQUIPMENT-INSTALLMENT-04"
+        },
+        {
+          "date": "2027-02-15",
+          "amount": -1120000,
+          "origin": "SCENARIO",
+          "label": "장비 할부금",
+          "sourceRecordId": "CASE-03-EQUIPMENT-INSTALLMENT-05"
+        },
+        {
+          "date": "2027-03-15",
+          "amount": -1120000,
+          "origin": "SCENARIO",
+          "label": "장비 할부금",
+          "sourceRecordId": "CASE-03-EQUIPMENT-INSTALLMENT-06"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-04-MATERIAL-PRICE",
+      "kind": "SCENARIO",
+      "title": "원재료 단가 인상",
+      "requirement": "FR-BT-002",
+      "description": "2026-10 부터 2027-08 까지 매월 20일 원재료비 430,000원 증가",
+      "entries": [
+        {
+          "date": "2026-10-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-01"
+        },
+        {
+          "date": "2026-11-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-02"
+        },
+        {
+          "date": "2026-12-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-03"
+        },
+        {
+          "date": "2027-01-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-04"
+        },
+        {
+          "date": "2027-02-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-05"
+        },
+        {
+          "date": "2027-03-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-06"
+        },
+        {
+          "date": "2027-04-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-07"
+        },
+        {
+          "date": "2027-05-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-08"
+        },
+        {
+          "date": "2027-06-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-09"
+        },
+        {
+          "date": "2027-07-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-10"
+        },
+        {
+          "date": "2027-08-20",
+          "amount": -430000,
+          "origin": "SCENARIO",
+          "label": "원재료 단가 인상분",
+          "sourceRecordId": "CASE-04-MATERIAL-PRICE-11"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-05-COST-SUBSTITUTION",
+      "kind": "SCENARIO",
+      "title": "외주 배달 중단 후 자체 배달 전환",
+      "requirement": "FR-BT-002",
+      "description": "중단한 비용(+780,000)과 새로 생기는 비용(-1,150,000)이 같은 달에 함께 반영된다",
+      "entries": [
+        {
+          "date": "2026-10-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-01"
+        },
+        {
+          "date": "2026-11-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-02"
+        },
+        {
+          "date": "2026-12-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-03"
+        },
+        {
+          "date": "2027-01-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-04"
+        },
+        {
+          "date": "2027-02-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-05"
+        },
+        {
+          "date": "2027-03-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-06"
+        },
+        {
+          "date": "2027-04-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-07"
+        },
+        {
+          "date": "2027-05-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-08"
+        },
+        {
+          "date": "2027-06-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-09"
+        },
+        {
+          "date": "2027-07-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-10"
+        },
+        {
+          "date": "2027-08-20",
+          "amount": 780000,
+          "origin": "SCENARIO",
+          "label": "외주 배달비 중단",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-STOP-11"
+        },
+        {
+          "date": "2026-10-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-01"
+        },
+        {
+          "date": "2026-11-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-02"
+        },
+        {
+          "date": "2026-12-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-03"
+        },
+        {
+          "date": "2027-01-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-04"
+        },
+        {
+          "date": "2027-02-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-05"
+        },
+        {
+          "date": "2027-03-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-06"
+        },
+        {
+          "date": "2027-04-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-07"
+        },
+        {
+          "date": "2027-05-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-08"
+        },
+        {
+          "date": "2027-06-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-09"
+        },
+        {
+          "date": "2027-07-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-10"
+        },
+        {
+          "date": "2027-08-10",
+          "amount": -1150000,
+          "origin": "SCENARIO",
+          "label": "자체 배달 인건비",
+          "sourceRecordId": "CASE-05-SUBSTITUTION-START-11"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-09-MIDMONTH-CASHGAP",
+      "kind": "SCENARIO",
+      "title": "월중 Cash Gap",
+      "requirement": "FR-BT-002",
+      "description": "2026-09-12 일단위 구간에서 잔액이 음수가 되고 09-16 에 회복한다. 월 합계로는 보이지 않는다",
+      "entries": [
+        {
+          "date": "2026-09-12",
+          "amount": -19000000,
+          "origin": "SCENARIO",
+          "label": "월중 일시 지출",
+          "sourceRecordId": "CASE-09-MIDMONTH-CASHGAP-01"
+        },
+        {
+          "date": "2026-09-29",
+          "amount": 19000000,
+          "origin": "SCENARIO",
+          "label": "월중 지출 회수",
+          "sourceRecordId": "CASE-09-MIDMONTH-CASHGAP-IN-01"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-10-RESERVE-BREACH",
+      "kind": "SCENARIO",
+      "title": "최소 유지 잔액 위반",
+      "requirement": "FR-BT-002",
+      "description": "잔액이 0원 이상이지만 최소 유지 잔액 미만으로 내려간다. 음수가 아니므로 Cash Gap 이 아니다",
+      "entries": [
+        {
+          "date": "2026-09-04",
+          "amount": -17500000,
+          "origin": "SCENARIO",
+          "label": "예비비 소진",
+          "sourceRecordId": "CASE-10-RESERVE-BREACH-01"
+        },
+        {
+          "date": "2026-09-29",
+          "amount": 17500000,
+          "origin": "SCENARIO",
+          "label": "예비비 회수",
+          "sourceRecordId": "CASE-10-RESERVE-BREACH-IN-01"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-13A-RECOVERED",
+      "kind": "SCENARIO",
+      "title": "기간 내 회복",
+      "requirement": "FR-BT-002",
+      "description": "2026-10 에 9,000,000원 지출 후 2027-01~03 에 3,500,000원씩 회수한다",
+      "entries": [
+        {
+          "date": "2026-10-01",
+          "amount": -9000000,
+          "origin": "SCENARIO",
+          "label": "선투자",
+          "sourceRecordId": "CASE-13A-RECOVERED-01"
+        },
+        {
+          "date": "2027-01-10",
+          "amount": 3500000,
+          "origin": "SCENARIO",
+          "label": "투자 회수",
+          "sourceRecordId": "CASE-13A-RECOVERED-IN-01"
+        },
+        {
+          "date": "2027-02-10",
+          "amount": 3500000,
+          "origin": "SCENARIO",
+          "label": "투자 회수",
+          "sourceRecordId": "CASE-13A-RECOVERED-IN-02"
+        },
+        {
+          "date": "2027-03-10",
+          "amount": 3500000,
+          "origin": "SCENARIO",
+          "label": "투자 회수",
+          "sourceRecordId": "CASE-13A-RECOVERED-IN-03"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-13B-NOT-RECOVERED",
+      "kind": "SCENARIO",
+      "title": "기간 내 미회복",
+      "requirement": "FR-BT-002",
+      "description": "2026-10 에 30,000,000원을 지출하고 회수 계획이 없다",
+      "entries": [
+        {
+          "date": "2026-10-01",
+          "amount": -30000000,
+          "origin": "SCENARIO",
+          "label": "회수 없는 지출",
+          "sourceRecordId": "CASE-13B-NOT-RECOVERED-01"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-06-NO-DOUBLE-FEE",
+      "kind": "INVARIANT",
+      "title": "수수료 중복 방지",
+      "requirement": "FR-BT-002",
+      "description": "정산 수수료는 정산 레코드의 공제로만 존재한다. 별도 수수료 출금 거래를 만들지 않는다",
+      "assertions": {
+        "settlementGrossTotal": 229820700,
+        "settlementDeductionTotal": 15855800,
+        "settlementNetTotal": 213964900,
+        "feeWithdrawalTransactionCount": 0
+      }
+    },
+    {
+      "caseId": "CASE-07-POS-CANCEL-REFUND",
+      "kind": "INVARIANT",
+      "title": "POS 취소·환불",
+      "requirement": "FR-BT-002",
+      "description": "순매출 = 총매출 - 취소 - 환불. 취소·환불을 별도 지출로 다시 빼지 않는다",
+      "assertions": {
+        "cancelTotal": 322300,
+        "refundTotal": 289600,
+        "rowsWithCancel": 20,
+        "rowsWithRefund": 22
+      }
+    },
+    {
+      "caseId": "CASE-08-SETTLEMENT-DELAY",
+      "kind": "INVARIANT",
+      "title": "정산 지연",
+      "requirement": "FR-BT-002",
+      "description": "정산사 사정으로 입금이 밀려도 매출 기간과 예정 금액은 바뀌지 않는다",
+      "assertions": {
+        "delayedSourceRecordId": "stl-card-2026-03-02",
+        "salesPeriodStart": "2026-03-02",
+        "salesPeriodEnd": "2026-03-08",
+        "normalSettlementDate": "2026-03-11",
+        "actualSettlementDate": "2026-03-15",
+        "delayDays": 4,
+        "expectedNetAmount": 2915000,
+        "delayedSettlementCount": 1
+      }
+    },
+    {
+      "caseId": "CASE-11-DUPLICATE-CARD-ENTRY",
+      "kind": "INVARIANT",
+      "title": "같은 카드 중복 지정",
+      "requirement": "FR-BT-002",
+      "description": "같은 카드가 같은 실행 월에 두 번 지정돼도 Twin 입력에는 한 번만 들어간다. FR-BT-002 의 '기준월 중복'(기준월 실제 누적 + 잔여 예상 결합) 자체는 아래 unmetRequirements 참조",
+      "assertions": {
+        "declaredEntries": [
+          {
+            "date": "2026-10-10",
+            "amount": -2600000,
+            "origin": "SCENARIO",
+            "label": "채용 인건비",
+            "sourceRecordId": "CASE-11-DUP-01"
+          },
+          {
+            "date": "2026-10-10",
+            "amount": -2600000,
+            "origin": "SCENARIO",
+            "label": "채용 인건비",
+            "sourceRecordId": "CASE-11-DUP-01"
+          }
+        ],
+        "expectedDedupedEntries": [
+          {
+            "date": "2026-10-10",
+            "amount": -2600000,
+            "origin": "SCENARIO",
+            "label": "채용 인건비",
+            "sourceRecordId": "CASE-11-DUP-01"
+          }
+        ],
+        "dedupeKey": "sourceRecordId"
+      }
+    },
+    {
+      "caseId": "CASE-12-LOAN-PRINCIPAL-INTEREST",
+      "kind": "INVARIANT",
+      "title": "부채 원금·이자",
+      "requirement": "FR-BT-002",
+      "description": "상환액을 원금과 이자로 나눠 남긴다. 합계는 매월 같고 원금 비중이 커진다",
+      "assertions": {
+        "repaymentCount": 12,
+        "monthlyRepaymentAmount": 1150000,
+        "interestTotal": 1097400,
+        "principalTotal": 12702600,
+        "openingOutstanding": 28400000,
+        "closingOutstanding": 15697400,
+        "firstMonthInterest": 114800,
+        "lastMonthInterest": 67800
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+# ============================================================
+# 앞서가게 — CI 파이프라인 (검증 전용)
+#
+# 이 파이프라인이 하는 일은 하나다. **머지하기 전에 깨진 코드를 걸러낸다.**
+# 요구사항 NFR-026("핵심 계산·제약·AI Schema에 자동 테스트가 있어야 한다")의
+# 검증 방법이 "CI 통과"이므로, 이건 편의 기능이 아니라 수용 기준 그 자체다.
+#
+# 하지 않는 것: 이미지 빌드 / Registry Push / 배포 / Health Check.
+# 전부 Phase 7(CD)이다. 여기에 배포를 섞으면 "테스트를 건너뛰는 배포 경로"가 생긴다.
+#
+# 4개 job 은 서로 독립이라 병렬로 돈다. 하나가 실패해도 나머지는 끝까지 돌기 때문에
+# "프론트만 깨졌는지, 전부 깨졌는지"를 한 번에 알 수 있다.
+# ============================================================
+
+stages:
+  - test
+  - contract
+
+variables:
+  TZ: Asia/Seoul
+
+# 파이프라인을 언제 돌릴지.
+#
+# **머지된 뒤 Develop 에서만 돈다.** MR 파이프라인은 돌리지 않는다.
+#
+# 이 팀은 MR 파이프라인 결과를 기다리지 않고 머지한다
+# (Settings > Merge requests 의 `Pipelines must succeed` 가 꺼져 있다).
+# 그래서 MR 파이프라인은 결과가 나오기도 전에 무의미해지면서 Runner 를 25분씩 잡아먹었다.
+#
+# 부수 효과가 하나 더 있다. 모든 파이프라인이 Develop 이라는 하나의 ref 가 되므로
+# `Auto-cancel redundant pipelines` 가 완전히 작동한다 —
+# 연달아 머지하면 앞의 파이프라인이 전부 취소되고 마지막 것만 남는다.
+# MR 파이프라인은 ref 가 달라서 취소 대상이 아니었다.
+#
+# 되돌리려면: 아래에 `- if: $CI_PIPELINE_SOURCE == "merge_request_event"` 를 되살리고
+# `Pipelines must succeed` 를 켠다. 팀원이 늘거나 시연을 준비할 때 그렇게 한다.
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "Develop"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - when: never
+
+# ────────────────────────────────────────────────────────────
+# 어떤 파일이 바뀌면 어떤 job 을 돌릴지.
+#
+# 이게 없으면 README 오타 하나를 고쳐도 통합테스트 169개가 전부 돈다.
+#
+# `.gitlab-ci.yml` 은 모든 목록에 넣는다. 파이프라인 정의를 바꿨는데
+# 아무 job 도 안 돌면 그 변경이 검증되지 않은 채 머지된다.
+#
+# ⚠ contract 는 backend 의 artifact(build/openapi.json)를 받는다.
+#   backend 가 skip 되면 artifact 가 없어 contract 가 실패한다.
+#   그래서 **contract 의 조건은 backend 의 부분집합이어야 한다.**
+#   frontend/src/shared/api/** 를 backend 목록에도 넣은 것이 그 때문이다 —
+#   생성 파일(schema.d.ts)을 손으로 고친 경우에도 backend 가 같이 돌아야 검증이 성립한다.
+# ────────────────────────────────────────────────────────────
+.backend-changes: &backend-changes
+  - "backend/**/*"
+  # 골든 픽스처는 Java Engine 과 대조된다. 픽스처만 바뀐 커밋이 GoldenBaselineTest 없이
+  # 지나가면 Engine 과의 어긋남을 아무도 못 잡는다 (NFR-002).
+  - "infra/seed/**/*"
+  - "build.gradle"
+  - "settings.gradle"
+  - "gradle.properties"
+  - "gradle/**/*"
+  - "gradlew"
+  - "frontend/src/shared/api/**/*"
+  - ".gitlab-ci.yml"
+
+.frontend-changes: &frontend-changes
+  - "frontend/**/*"
+  - ".gitlab-ci.yml"
+
+.ai-changes: &ai-changes
+  - "ai/**/*"
+  - ".gitlab-ci.yml"
+
+.compose-changes: &compose-changes
+  - "docker-compose.local.yml"
+  - "docker-compose.prod.yml"
+  - ".env.example"
+  - "infra/**/*"
+  - ".gitlab-ci.yml"
+
+# ────────────────────────────────────────────────────────────
+# Seed 픽스처 — 생성기와 커밋된 산출물이 같은가 (INF-003)
+#
+# backend job 은 "픽스처 <-> Java Engine" 을 본다. 이 job 은 "생성기 <-> 픽스처" 를 본다.
+# 둘은 서로를 대체하지 않는다 — 생성기를 고치고 재생성을 잊으면 여기서만 잡힌다.
+#
+# 표준 라이브러리만 쓰므로 slim 이미지로 충분하다.
+# ────────────────────────────────────────────────────────────
+seed-fixture:
+  stage: test
+  image: python:3.12-slim
+  interruptible: true
+  timeout: 5m
+  rules:
+    - changes:
+        - "infra/seed/**/*"
+        - ".gitlab-ci.yml"
+  script:
+    - python infra/seed/tools/generate_seed.py --verify
+
+# ────────────────────────────────────────────────────────────
+# Backend — 단위 + 통합 테스트
+#
+# Testcontainers 가 PostgreSQL / Kafka 컨테이너를 띄우므로 Docker 가 필요하다.
+# GitLab Runner 안에서 Docker 를 쓰려면 dind(Docker-in-Docker) 서비스를 붙인다.
+#
+# ⚠ dind 는 Runner 가 privileged 모드여야 동작한다.
+#    Runner 가 privileged 가 아니면 이 job 만 실패한다 → docs/environment/CI-가이드.md 참고
+# ────────────────────────────────────────────────────────────
+backend:
+  stage: test
+  image: eclipse-temurin:21-jdk
+  interruptible: true
+  timeout: 30m
+  rules:
+    - changes: *backend-changes
+  services:
+    - name: docker:28-dind
+      alias: docker
+  variables:
+    # Gradle 캐시를 프로젝트 안에 둬야 GitLab cache 가 잡을 수 있다.
+    GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+    # CI 는 한 번 돌고 컨테이너가 사라진다. daemon 을 띄울 이유가 없다.
+    GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    # Testcontainers 는 컨테이너를 "localhost" 로 접속하려 한다.
+    # dind 환경에서 Docker 데몬은 별도 호스트(docker)에 있으므로 알려줘야 한다.
+    TESTCONTAINERS_HOST_OVERRIDE: "docker"
+    # Ryuk 은 테스트가 죽었을 때 남은 컨테이너를 청소하는 감시자다.
+    # CI 는 job 이 끝나면 dind 째로 사라지므로 청소할 대상이 없다.
+    TESTCONTAINERS_RYUK_DISABLED: "true"
+  cache:
+    key: "gradle-$CI_COMMIT_REF_SLUG"
+    paths:
+      # 의존성 jar 와 Gradle 배포판만 캐시한다.
+      # .gradle/caches 를 통째로 캐시하면 build-cache 까지 잡혀서
+      # 테스트가 FROM-CACHE 로 **실행되지 않고** 통과 처리된다.
+      # CI 의 목적은 테스트를 실제로 돌리는 것이므로 그러면 안 된다.
+      - .gradle/caches/modules-2
+      - .gradle/wrapper
+  script:
+    - ./gradlew test
+  artifacts:
+    # 실패했을 때야말로 리포트가 필요하다. always 가 아니면 성공한 빌드만 리포트가 남는다.
+    when: always
+    expire_in: 1 week
+    reports:
+      # MR 화면에 "어떤 테스트가 실패했는지"가 직접 표시된다.
+      junit: "**/build/test-results/test/TEST-*.xml"
+    paths:
+      # OpenApiSpecTest 가 뽑은 명세. contract job 이 이 파일을 받아
+      # 프론트 타입을 재생성해 드리프트를 판정한다.
+      - backend/gateway-api/build/openapi.json
+
+# ────────────────────────────────────────────────────────────
+# Frontend
+#
+# 4스텝으로 나누는 이유: `vite build` 는 esbuild 를 쓰기 때문에
+# **타입 에러를 무시하고 빌드에 성공한다.** typecheck 를 따로 두지 않으면
+# TypeScript 를 쓰는 의미가 절반 사라진다.
+# (현재 build 스크립트가 `tsc -b && vite build` 라 이중으로 막혀 있지만,
+#  분리해 두면 실패 원인이 "타입"인지 "번들"인지 로그에서 바로 보인다)
+# ────────────────────────────────────────────────────────────
+frontend:
+  stage: test
+  image: node:24-alpine
+  interruptible: true
+  timeout: 15m
+  rules:
+    - changes: *frontend-changes
+  variables:
+    npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  cache:
+    key: "npm-$CI_COMMIT_REF_SLUG"
+    paths:
+      - .npm
+  script:
+    - cd frontend
+    # ci 는 install 과 달리 package-lock.json 을 그대로 따른다. 재현 가능한 설치.
+    - npm ci --prefer-offline --no-audit --fund=false
+    - npm run typecheck
+    - npm run lint
+    - npm test
+    - npm run build
+
+# ────────────────────────────────────────────────────────────
+# AI Service
+#
+# uv 버전은 Dockerfile(ai/ai-service/Dockerfile)과 같은 0.12.6 으로 고정한다.
+# CI 와 운영 이미지가 다른 해석기를 쓰면 "CI 는 통과했는데 배포하면 깨지는" 상황이 생긴다.
+#
+# 태그가 trixie(Debian 13)다. bookworm 계열은 이 버전에 존재하지 않는다 —
+# 0.12.6-python3.12-bookworm 은 registry 에 없어서 job 이 이미지 pull 단계에서 죽는다.
+# alpine 도 있지만 쓰지 않는다. 운영 이미지가 python:3.12-slim(glibc)이라
+# musl 로 검증하면 위 주석의 취지가 무너진다.
+#   확인: ghcr.io/v2/astral-sh/uv/manifests/<tag> 가 200 을 주는지 조회
+# ────────────────────────────────────────────────────────────
+ai:
+  stage: test
+  image: ghcr.io/astral-sh/uv:0.12.6-python3.12-trixie-slim
+  interruptible: true
+  timeout: 15m
+  rules:
+    - changes: *ai-changes
+  variables:
+    UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+  cache:
+    key: "uv-$CI_COMMIT_REF_SLUG"
+    paths:
+      - .uv-cache
+  script:
+    - cd ai/ai-service
+    # --frozen: uv.lock 을 갱신하지 않는다. lock 과 pyproject 가 어긋나면 여기서 실패한다.
+    - uv sync --frozen
+    - uv run pytest
+
+# ────────────────────────────────────────────────────────────
+# Compose 설정 검증
+#
+# `docker compose config` 는 데몬 없이 YAML 을 파싱·치환만 한다. dind 가 필요 없다.
+#
+# 이 job 의 진짜 목적은 YAML 문법 검사가 아니라 **.env.example 이 최신인지** 확인하는 것이다.
+# compose 에 새 필수 환경변수를 추가하고 .env.example 에 안 적으면,
+# 팀원은 clone 후 기동할 때야 그 사실을 알게 된다. 여기서 미리 잡는다.
+#
+# .env 는 gitignore 라 CI 에 없다. .env.example 을 복사해 빈 값만 placeholder 로 채운다.
+# (compose 의 ${VAR:?msg} 가드는 "빈 문자열"도 미설정으로 취급한다)
+# ────────────────────────────────────────────────────────────
+compose:
+  stage: test
+  image: docker:28-cli
+  interruptible: true
+  timeout: 5m
+  rules:
+    - changes: *compose-changes
+  script:
+    - cp .env.example .env.ci
+    - sed -i 's/^\([A-Z_][A-Z0-9_]*\)=$/\1=ci-placeholder/' .env.ci
+    - docker compose --env-file .env.ci -f docker-compose.local.yml config -q
+    - docker compose --env-file .env.ci -f docker-compose.prod.yml config -q
+
+# ────────────────────────────────────────────────────────────
+# API 계약 드리프트
+#
+# Backend 가 API 를 바꿨는데 프론트 타입(frontend/src/shared/api/schema.d.ts)을 갱신하지 않으면
+# 여기서 깨진다. 컴파일도 테스트도 이 불일치를 잡지 못한다 —
+# schema.d.ts 는 손으로 관리되는 파일이 아니라 생성물이기 때문이다.
+#
+# 입력은 backend job 의 OpenApiSpecTest 가 뽑은 build/openapi.json 이다.
+# CI 에서 gateway-api 를 따로 기동해 포트를 기다리지 않는다. 이미 컨텍스트를 올리는
+# 테스트 단계에서 MockMvc 로 /v3/api-docs 를 읽어 파일로 남긴다.
+#
+# 명세 범위는 springdoc.paths-to-match=/api/** 로 고정돼 있다.
+# 그래야 로컬(`npm run api:types`, 기동 중인 앱)과 CI(파일)가 같은 결과를 낸다.
+#
+# 깨졌을 때 개발자가 할 일:
+#   ./gradlew :gateway-api:test --tests '*OpenApiSpecTest*'
+#   cd frontend && npm run api:types:file
+#   git add frontend/src/shared/api/schema.d.ts && commit
+# ────────────────────────────────────────────────────────────
+contract:
+  stage: contract
+  image: node:24-alpine
+  interruptible: true
+  timeout: 10m
+  rules:
+    - changes: *backend-changes
+  needs:
+    - job: backend
+      artifacts: true
+  variables:
+    npm_config_cache: "$CI_PROJECT_DIR/.npm"
+    # frontend/package.json 의 api:types / api:types:file 출력 경로와 같아야 한다.
+    # 2026-09-09: frontend/src/api → frontend/src/shared/api 로 옮겨졌는데 이 파일이
+    # 갱신되지 않아, 없는 경로를 diff 하며 **항상 통과하는** 상태였다 (아래 존재 검사 참고).
+    SCHEMA_PATH: "frontend/src/shared/api/schema.d.ts"
+  cache:
+    key: "npm-$CI_COMMIT_REF_SLUG"
+    paths:
+      - .npm
+    policy: pull
+  before_script:
+    # git diff 를 쓰므로 git 이 필요하다. node:alpine 에는 없다.
+    - apk add --no-cache git
+  script:
+    - test -f backend/gateway-api/build/openapi.json || (echo "명세 파일이 없다. backend job 의 OpenApiSpecTest 를 확인한다." && exit 1)
+    - cd frontend
+    - npm ci --prefer-offline --no-audit --fund=false
+    - npm run api:types:file
+    - cd ..
+    # 생성 파일이 있어야 diff 가 의미를 갖는다.
+    #
+    # `git diff --exit-code -- <없는 경로>` 는 **항상 0** 이다. 그래서 경로가 어긋나면
+    # 이 잡은 실패하지 않고 아무것도 검사하지 않은 채 통과한다 — 계약 드리프트를
+    # 잡으려고 만든 잡이 통과 도장만 찍어주는 상태가 된다. 실제로 2026-09-09 까지
+    # 그랬다. 경로가 또 바뀌면 조용히 통과하는 대신 여기서 멈춘다.
+    - |
+      if [ ! -f "$SCHEMA_PATH" ]; then
+        echo "생성 경로에 파일이 없다: $SCHEMA_PATH"
+        echo ""
+        echo "frontend/package.json 의 api:types:file 출력 경로가 바뀐 것으로 보인다."
+        echo ".gitlab-ci.yml 의 SCHEMA_PATH 와 .backend-changes 목록을 같이 맞춘다."
+        exit 1
+      fi
+    # --exit-code: 차이가 있으면 1 을 반환한다. 차이 내용도 로그에 남는다.
+    - |
+      if ! git diff --exit-code -- "$SCHEMA_PATH"; then
+        echo ""
+        echo "API 계약과 프론트 타입이 어긋났다."
+        echo "고치는 방법:"
+        echo "  ./gradlew :gateway-api:test --tests '*OpenApiSpecTest*'"
+        echo "  cd frontend && npm run api:types:file"
+        echo "  git add $SCHEMA_PATH"
+        exit 1
+      fi
+  artifacts:
+    when: on_failure
+    expire_in: 1 week
+    paths:
+      - frontend/src/shared/api/schema.d.ts
+      - backend/gateway-api/build/openapi.json
+
+# ──────────────────────────────────────────────────────────────
+# AI 계약 기계의 복제 정합
+# ──────────────────────────────────────────────────────────────
+#
+# simulation-service 와 financial-service 는 Tool Gateway·검증 기계를 **복제**해서
+# 갖는다. 서비스 간 공유 모듈이 금지돼 있어(CLAUDE.md §5·§6, spring-service SKILL)
+# 복제가 유일한 합법 수단이고, ArchUnit 이 우회를 막는다.
+#
+# 복제의 유일한 위험은 **한쪽만 고치는 것**이다. 그리고 그 결과가 조용하다 —
+# SummaryVerifier 나 FigureExtractor 가 갈라지면 챗봇과 진단 요약이 같은 숫자를
+# 다르게 판정하는데, 어느 쪽도 오류를 내지 않는다 (FR-AI-010).
+#
+# 스크립트는 2026-09-09 부터 있었지만 **어느 파이프라인에도 등록되지 않아** 사람의
+# 기억에 기대고 있었다. 여기에 붙여 강제한다.
+parity:
+  stage: contract
+  image: node:24-alpine
+  interruptible: true
+  timeout: 5m
+  rules:
+    - changes: *backend-changes
+    # 검사 도구만 바뀌어도 복제 정합 검사를 실행한다.
+    - changes:
+        - "docs/reviews/tools/validate-ai-contract-parity.cjs"
+  # backend 잡의 산출물이 필요 없다 — 소스만 비교한다. 병렬로 돈다.
+  needs: []
+  script:
+    - node docs/reviews/tools/validate-ai-contract-parity.cjs

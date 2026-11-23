@@ -1,0 +1,84 @@
+# Financial Batch Worker 배포 단위 (아키텍처 v53).
+#
+# 같은 모듈·같은 이미지를 api 프로파일과 공유한다.
+#
+# 이쪽 책임: FINANCIAL_SYNC_REQUESTED 소비 · POS/금융 API/CSV 수집 · 정규화·정합성
+#            · Twin 새 버전 생성 · Deterministic Anomaly · **Outbox 발행**
+
+spring:
+  application:
+    name: financial-batch
+
+  flyway:
+    # 마이그레이션은 api 프로파일만 실행한다 (CLAUDE.md §6 스키마 공유 조건 2).
+    # 양쪽이 켜져 있으면 동시 기동 시 flyway_schema_history_financial 락을 다툰다.
+    #
+    # 끄더라도 Hibernate ddl-auto=validate 가 엔티티와 실제 테이블을 대조하므로,
+    # api 가 아직 마이그레이션하지 않은 상태로 batch 가 뜨면 기동에 실패한다 — 의도된 것이다.
+    enabled: false
+
+apseogage:
+  twin:
+    build-recovery:
+      # Recover durable user requests only; automatic refresh remains disabled below.
+      enabled: true
+    refresh:
+      # BE-019 사용자 결정: 시스템 FIN-I01 인증 계약 미결로 기본 비활성.
+      # 계약 확정·실제 자동 실행 검증 후에만 APSEOGAGE_TWIN_REFRESH_ENABLED=true로 활성화한다.
+      # 주기는 입력 비교만 하며 변화 없는 데이터로 버전을 만들지 않는다.
+      enabled: false
+
+  outbox:
+    scheduler:
+      # 도메인 이벤트 발행은 여기서만 한다. api 는 끈다 (application-api.yml 주석 참조).
+      enabled: true
+
+  sync:
+    scheduler:
+      # **수집 스윕·리스 회수는 batch 만 한다** (SYNC-01, BE-004-2).
+      #
+      # v53 이 이 배포 단위에 "POS/금융 API/CSV 수집" 을 배정했다. api 는 Job 을 접수해
+      # QUEUED 로 넣기만 하고, 제공자를 호출하는 것은 여기다.
+      #
+      # QueuedSyncDispatchScheduler 는 OutboxPublishScheduler 와 달리 matchIfMissing 이
+      # false 다 — 프로파일 없이 뜨는 컨텍스트(테스트 포함)가 제공자를 호출하기 시작하면
+      # 안 되므로, 켜는 곳을 이 한 군데로 좁힌다.
+      #
+      # v53 표의 "Scheduler 는 api" 와 어긋나 보이는 이유는 OI-044 에 적어 뒀다.
+      enabled: true
+
+  transaction:
+    normalization-scheduler:
+      # **미변환 원본의 공통 이벤트 변환도 batch 만 한다** (BE-013).
+      #
+      # sync 스케줄러와 같은 규칙이다. matchIfMissing 이 없어 기본 꺼짐이고, 켜는 곳을
+      # 여기 한 군데로 좁힌다 — 프로파일 없이 뜨는 컨텍스트(테스트 포함)가 남의 데이터를
+      # 변환하기 시작하면 안 된다.
+      #
+      # 계좌 거래는 이 스윕을 타지 않는다. 수집 워커가 적재와 같은 트랜잭션에서 변환한다 —
+      # 제공자 응답이 어댑터 밖으로 나오지 않아 그 자리에서만 변환할 수 있기 때문이다.
+      # 여기가 맡는 것은 입력이 DB 에 영속된 파일 경로다.
+      enabled: true
+
+  settlement:
+    expectation-scheduler:
+      # **정산 예정 적재도 batch 만 한다** (BE-015).
+      #
+      # 위 둘과 같은 규칙이다. matchIfMissing 이 없어 기본 꺼짐이고 켜는 곳은 여기 하나다.
+      # 이 스윕이 만드는 이벤트는 affects_cash_balance = true 라 잔액에 곧바로 든다 —
+      # 프로파일 없이 뜨는 컨텍스트가 남의 잔액에 예정 입금을 더하기 시작하면 안 된다.
+      #
+      # 정규화 스윕보다 뒤에 있다. 대상이 "POS_SALE 이벤트는 있고 SETTLEMENT 는 없는 원본"
+      # 이라 BE-013 이 먼저 변환한 뒤에야 걸린다. 순서를 맞출 필요는 없다.
+      enabled: true
+
+    match-scheduler:
+      # **대사 적재도 batch 만 한다** (BE-016).
+      #
+      # 위와 같은 규칙이고 기본 꺼짐이다. 이 스윕은 확정된 연결에서 예정 이벤트의
+      # affects_cash_balance 를 내린다 (FR-REC-006 · BR-003) - 프로파일 없이 뜨는 컨텍스트가
+      # 남의 잔액을 줄이기 시작하면 안 된다.
+      #
+      # 정산 예정 스윕보다 뒤에 있다. 대상이 "예정은 있고 연결은 없는 건" 이라 BE-015 가
+      # 먼저 만든 뒤에야 걸린다. 순서를 맞출 필요는 없다.
+      enabled: true

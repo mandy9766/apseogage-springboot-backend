@@ -1,0 +1,18 @@
+# Simulation Server A — 기본 인스턴스 (아키텍처 v53).
+#
+# Scenario/Card CRUD · Simulation·Job API · Kafka Consumer · Engine 을 모두 수행한다.
+# Server B 와 **같은 이미지**를 쓰고 프로파일만 다르다.
+#
+# 실행: SPRING_PROFILES_ACTIVE=docker,prod,api,worker
+#   api    → 이 파일 (REST + Flyway)
+#   worker → application-worker.yml (Kafka Consumer)
+
+spring:
+  application:
+    name: simulation-a
+
+  flyway:
+    # 마이그레이션은 Server A 하나만 실행한다 (CLAUDE.md §6 스키마 공유 조건 2).
+    # B 는 application-worker.yml 에서 끈다 — 최대 2대가 동시 기동하면
+    # flyway_schema_history_simulation 락을 다툰다.
+    enabled: true

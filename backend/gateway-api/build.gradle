@@ -1,0 +1,12 @@
+// 공통 설정은 루트 build.gradle 의 subprojects 블록에 있다.
+dependencies {
+	// API 문서. dev/local 에서만 노출하고 운영에서는 application-prod.yml 로 끈다.
+	// 2.x 는 Spring Boot 3 용이라 사용 금지. 3.0.3 이 Boot 4.0.x 대응 버전이다.
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
+
+	// Gateway는 Auth가 RS256으로 발급한 서비스 Token을 공개키로 로컬 검증한다.
+	// 개인키와 Token 발급 기능은 이 모듈에 두지 않는다 (NFR-011).
+	implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+}

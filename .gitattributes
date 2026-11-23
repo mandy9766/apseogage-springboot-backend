@@ -1,0 +1,54 @@
+# Windows 개발 PC + Linux 컨테이너 혼용 환경이다.
+# core.autocrlf=true 면 체크아웃 시 LF -> CRLF 로 바뀌는데,
+# 그 파일이 컨테이너 안에서 실행되면 `\r: command not found` 로 죽는다.
+# 컨테이너로 들어가거나 Linux 도구가 읽는 파일은 LF 로 고정한다.
+
+* text=auto
+
+# 셸 스크립트 — DB 초기화(`03-roles.sh`), 엔트리포인트 등
+*.sh            text eol=lf
+
+# 컨테이너 이미지 정의
+Dockerfile      text eol=lf
+*.Dockerfile    text eol=lf
+.dockerignore   text eol=lf
+
+# 컨테이너가 마운트해 읽는 설정·초기화 파일
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.conf          text eol=lf
+*.sql           text eol=lf
+.env.example    text eol=lf
+
+# Gradle Wrapper — Linux CI(Jenkins) 에서도 그대로 실행된다
+/gradlew        text eol=lf
+
+# SHA-256 으로 무결성을 검증하는 Seed 픽스처 (INF-003).
+# 체크아웃에서 CRLF 로 바뀌면 manifest 해시가 전부 어긋나 기동·테스트가 죽는다.
+# 생성기가 LF 로 쓰므로 저장소에서도 LF 로 유지한다.
+infra/seed/**   text eol=lf
+
+# 테스트 전용 합성 Seed Fixture 도 같은 SHA-256 검증을 타므로 같은 규칙을 적용한다
+# (QA-009 BacktestExecutorTest 의 fold 하한 커버리지용 Fixture).
+backend/simulation-service/src/test/resources/seed/**   text eol=lf
+
+# 생성기·검증 스크립트는 Linux CI 에서도 그대로 실행된다
+*.py            text eol=lf
+
+# Windows 전용
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+# Windows PowerShell 5.1 은 BOM 이 없는 파일을 ANSI(949) 로 읽어 한글이 깨진다.
+# scripts/dev.ps1 은 UTF-8 BOM 으로 저장돼 있다 — 편집기에서 BOM 을 지우지 않는다.
+*.ps1           text eol=crlf
+
+# 바이너리 — 줄바꿈 변환 금지
+*.jar           binary
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.ico           binary
+*.pdf           binary
+*.woff          binary
+*.woff2         binary

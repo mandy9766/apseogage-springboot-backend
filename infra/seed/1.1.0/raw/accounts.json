@@ -1,0 +1,40 @@
+{
+  "storeCode": "SEED-STORE-01",
+  "cashAccounts": [
+    {
+      "externalAccountId": "seed-acct-main",
+      "accountNumber": "9990112233445",
+      "bankCode": "999",
+      "bankName": "앞서가게 시연은행",
+      "accountType": "CHECKING",
+      "label": "주거래",
+      "openingBalance": 7500000,
+      "openedAt": "2023-04-11",
+      "currency": "KRW"
+    },
+    {
+      "externalAccountId": "seed-acct-reserve",
+      "accountNumber": "9990556677889",
+      "bankCode": "999",
+      "bankName": "앞서가게 시연은행",
+      "accountType": "SAVINGS",
+      "label": "여유자금",
+      "openingBalance": 2400000,
+      "openedAt": "2024-02-20",
+      "currency": "KRW"
+    }
+  ],
+  "loanAccounts": [
+    {
+      "externalLoanId": "seed-loan-01",
+      "productName": "소상공인 운전자금 대출",
+      "openingOutstanding": 28400000,
+      "interestRate": "4.850000",
+      "maturityAt": "2029-08-31",
+      "repaymentDay": 20,
+      "repaymentAmount": 1150000,
+      "repaymentType": "원리금균등"
+    }
+  ],
+  "note": "계좌번호는 시연용 더미다. 실제 계좌가 아니며 정규화 결과에는 마스킹 값만 남는다 (NFR-006)."
+}

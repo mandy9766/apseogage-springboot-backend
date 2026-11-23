@@ -1,0 +1,25 @@
+# EC2 운영.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # metrics 는 연다 — 운영에서 큐 적체·워커 복구를 볼 유일한 창이다 (계약 §INF-004).
+        # env / heapdump / beans 는 여전히 닫는다. 그쪽은 시크릿·힙을 담는다.
+        # /actuator/ 자체를 Nginx 가 외부에서 deny 하므로 사설망 안에서만 닿는다.
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.ssafy.apseogage: INFO
+
+# 운영에서는 API 구조를 노출하지 않는다. Nginx 에서도 이중 차단한다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

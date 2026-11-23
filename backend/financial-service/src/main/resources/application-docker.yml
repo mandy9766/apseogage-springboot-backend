@@ -1,0 +1,19 @@
+# 컨테이너 내부 실행용. 호스트명이 compose 서비스명이라는 점만 local 과 다르다.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/apseogage?currentSchema=financial
+    username: financial_app
+    password: ${FINANCIAL_DB_PASSWORD}
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+      # 운영 Redis 는 --requirepass 로 인증을 요구한다.
+      # 로컬 Redis 는 비밀번호가 없으므로 기본값을 빈 문자열로 둔다 —
+      # 값을 필수로 만들면 로컬이 깨지고, 빼면 운영이 NOAUTH 로 깨진다.
+      password: ${REDIS_PASSWORD:}
+
+  kafka:
+    bootstrap-servers: kafka:9092

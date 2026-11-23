@@ -1,0 +1,34 @@
+{
+  "seedVersion": "9.9.0-fold-test",
+  "inputSchemaVersion": 1,
+  "generatedBy": "test-only synthetic fixture for BacktestExecutorTest fold lower-bound coverage",
+  "period": {
+    "start": "2025-08-01",
+    "end": "2026-08-31"
+  },
+  "files": [
+    {
+      "path": "calendar.json",
+      "scope": "INPUT",
+      "sha256": "39eade32c99e242b252cdf356c5b475aa1b2e1712d28af442461f0a580140d2c",
+      "bytes": 55
+    },
+    {
+      "path": "raw/accounts.json",
+      "scope": "INPUT",
+      "sha256": "ff15ee57d21560643dd7c3ad36f43f4da782dfc213d404bdebcd2e5a6808b6e2",
+      "bytes": 110
+    },
+    {
+      "path": "normalized/cash-flow-events.json",
+      "scope": "INPUT",
+      "sha256": "c21e21a2d3c3e717dda57d8ecfd1fb5a32e9a218421e3dd9786c2721c0efa4ed",
+      "bytes": 3716
+    }
+  ],
+  "requiredInputs": [
+    "calendar.json",
+    "raw/accounts.json",
+    "normalized/cash-flow-events.json"
+  ]
+}

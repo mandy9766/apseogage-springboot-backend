@@ -1,0 +1,36 @@
+# 통합 테스트용. DataSource 접속 정보는 Testcontainers 가 @ServiceConnection 으로 주입한다.
+# Hikari / JPA 설정은 application.yml 을 그대로 상속한다 — 운영과 같은 설정을 검증하기 위해서다.
+
+logging:
+  level:
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
+
+apseogage:
+  auth:
+    base-url: http://localhost:0
+  gateway:
+    jwt:
+      # 공통 Context 테스트는 실제 RSA 키가 필요하지 않다. JWT 설정 테스트가 별도로 검증한다.
+      enabled: false
+  # 테스트에는 simulation-service 가 없다. 빈 생성에만 필요한 값이고,
+  # 접수 테스트는 stub client 를 @Primary 로 꽂아 실제 호출이 일어나지 않는다.
+  simulation:
+    base-url: http://localhost:0
+  # Kafka 를 띄우지 않는 테스트에서 리스너·스케줄러가 붙으면
+  # 연결 실패 로그가 계속 나고 테스트가 느려진다.
+  # 필요한 테스트는 @SpringBootTest(properties = ...) 로 켠다.
+  kafka:
+    consumer:
+      enabled: false
+  outbox:
+    scheduler:
+      enabled: false
+  # health 대상을 비워둔다. 통합 테스트에 하위 서비스가 없으므로
+  # 실제 호출이 일어나면 타임아웃만큼 느려진다. 집계 규칙은 단위 테스트가 검증한다.
+  #
+  # HealthTargets.asMap() 이 빈 URL 대상을 걸러내므로 targets 를 아예 두지 않으면
+  # 집계 대상이 0개가 된다 — 이게 의도다.
+  health:
+    targets: {}
+    optional: []

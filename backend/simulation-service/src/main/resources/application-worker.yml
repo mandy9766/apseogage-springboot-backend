@@ -1,0 +1,47 @@
+# Simulation Worker — Kafka Consumer 실행 프로파일 (아키텍처 v53).
+#
+# Server A 는 `api,worker` 로 둘 다 켠다. Server B 는 **`worker` 만** 켠다.
+# B 는 부하가 늘 때 `--profile scale` 로 추가 기동하고 안정화되면 종료한다.
+#
+# 확장 판단 지표: Kafka Consumer Lag · CPU · 평균 처리시간.
+# 자동 Scale-out 판단 체계는 NFR-030(Medium — 고급 모니터링은 Highest 완료 후)이라
+# 이번 범위가 아니다. 사람이 보고 띄운다.
+
+spring:
+  flyway:
+    # Server B 는 마이그레이션하지 않는다. A 만 한다 (application-api.yml 참조).
+    #
+    # 이 값은 `api` 프로파일이 뒤에 오면 덮인다 (Spring 은 나중 프로파일이 이긴다).
+    # Server A 는 `api,worker` 순서로 주므로 worker 가 마지막이다 →
+    # A 에서도 꺼진다. 그래서 A 는 `worker,api` 가 아니라 **`api` 를 마지막에** 두거나,
+    # 아래처럼 B 에서만 환경변수로 끄는 편이 안전하다.
+    #
+    # 혼동을 없애기 위해 여기서는 flyway 를 건드리지 않고,
+    # B 컨테이너에서 SPRING_FLYWAY_ENABLED=false 를 직접 준다 (docker-compose 참조).
+    # 프로파일 순서에 의존하는 설정은 조용히 뒤집힌다.
+
+  # Consumer 전용 인스턴스도 Actuator 는 살아 있어야 한다 —
+  # compose healthcheck 와 Gateway 집계가 /actuator/health 를 부른다.
+  # web-application-type=none 으로 만들면 healthcheck 가 불가능해진다.
+  main:
+    web-application-type: servlet
+
+apseogage:
+  kafka:
+    consumer:
+      # SIMULATION_JOB_REQUESTED · FINANCIAL_TWIN_UPDATED 를 소비한다.
+      # A·B 가 **같은 Consumer Group** 이라 Kafka 가 파티션을 나눠준다.
+      # 파티션 3개이므로 유효 병렬도는 최대 3 — 2대 확장에 충분하다.
+      enabled: true
+
+# ⚠ Controller 가 생기면 여기서 막아야 한다.
+#
+# 지금 simulation-service 에는 도메인 REST Controller 가 없다 (GlobalExceptionHandler 만).
+# 그래서 "Server B 는 API OFF" 가 자동으로 충족된다.
+#
+# Scenario/Card CRUD · Job API 를 구현하는 순간, Controller 에 @Profile("api") 를 붙여
+# worker 전용 인스턴스에서 등록되지 않게 해야 한다. 안 그러면 B 가 Gateway 를 우회하는
+# 두 번째 진입점이 되어 NFR-009(Public Endpoint 를 API Server 로 제한)를 깬다.
+#
+# compose 에서 B 의 host port 를 열지 않고 Nginx upstream 에도 넣지 않는 것이 1차 방어선이고,
+# @Profile 이 2차 방어선이다.

@@ -1,0 +1,3 @@
+# Audit inputs must retain their original bytes and hashes across clones.
+# Original trailing whitespace is evidence, not an editable formatting defect.
+* -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

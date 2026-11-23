@@ -1,0 +1,90 @@
+{
+  "seedVersion": "2.2.20260926",
+  "inputSchemaVersion": 2,
+  "generatorRuleVersion": "restaurant-auto-baseline-1",
+  "generatedBy": "infra/seed/tools/generate_cafe_auto_baseline.py",
+  "period": {
+    "start": "2024-09-01",
+    "end": "2026-09-25"
+  },
+  "timeZone": "Asia/Seoul",
+  "baseMonth": "2026-09",
+  "planningBaseDate": "2026-09-26",
+  "planningMonthlyEnd": "2027-08-31",
+  "storeCode": "SSAFY-RESTAURANT-01",
+  "disclaimer": "가상 식당 시연 원장. 실제 금융 이력·사용자 확인이 아닙니다.",
+  "requiredInputs": [
+    "raw/accounts.json",
+    "raw/bank-transactions.json",
+    "raw/pos-sales.json",
+    "raw/settlements.json",
+    "raw/planned-expenses.json",
+    "raw/held-cards.json",
+    "raw/held-card-transactions.json",
+    "raw/held-card-bills.json",
+    "raw/business-evidence.json",
+    "calendar.json"
+  ],
+  "files": [
+    {
+      "path": "calendar.json",
+      "scope": "INPUT",
+      "sha256": "e517f071d9046b829841738500c0481f738aad31ec8c1a996c4998413b43a489",
+      "bytes": 802
+    },
+    {
+      "path": "raw/accounts.json",
+      "scope": "INPUT",
+      "sha256": "582131da1e061cb00c3a5a9b7420038a8fb83f9485cdbaf5e95f0ec3651d0984",
+      "bytes": 1154
+    },
+    {
+      "path": "raw/bank-transactions.json",
+      "scope": "INPUT",
+      "sha256": "5afcf5570e15e131ab24ad02400b3bfeba87aa4a7b21eafb86e983236ed077d1",
+      "bytes": 410587
+    },
+    {
+      "path": "raw/business-evidence.json",
+      "scope": "INPUT",
+      "sha256": "75fcd95f0344090c3f6b461c84ebc5bd7a71313e84e720778d0accb960f84977",
+      "bytes": 7818
+    },
+    {
+      "path": "raw/held-card-bills.json",
+      "scope": "INPUT",
+      "sha256": "e252c0fa5379bda2ea48098cdcabc7ac5da46723f50e0054cd7d02c87b37216a",
+      "bytes": 19646
+    },
+    {
+      "path": "raw/held-card-transactions.json",
+      "scope": "INPUT",
+      "sha256": "4d43a30cb74674e0c59b28d58943960ae922aec626dbdb68fbcd422e7f8bfee2",
+      "bytes": 277554
+    },
+    {
+      "path": "raw/held-cards.json",
+      "scope": "INPUT",
+      "sha256": "9a3740a6ae272e9980fa56a5565357e685bf1ffd5f18e128d96aae4d565365e7",
+      "bytes": 729
+    },
+    {
+      "path": "raw/planned-expenses.json",
+      "scope": "INPUT",
+      "sha256": "5dcf16ce7106249046ed5d23541dcd6fb2d7a1f7157ac418b70e28379eafdff9",
+      "bytes": 231
+    },
+    {
+      "path": "raw/pos-sales.json",
+      "scope": "INPUT",
+      "sha256": "17cbf86273af885ff41a50499648ed98771b581d933741eb2f92716c89229299",
+      "bytes": 889413
+    },
+    {
+      "path": "raw/settlements.json",
+      "scope": "INPUT",
+      "sha256": "45f6cf10612f72e3fb6c4b3ea4daaf6b1185881633c4ca57c125d470a8aeacef",
+      "bytes": 102606
+    }
+  ]
+}

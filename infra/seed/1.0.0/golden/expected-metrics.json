@@ -1,0 +1,229 @@
+{
+  "note": "역사 구간(2025-09~2026-08) 집계다. 시연용 합성 데이터이며 실제 점포 성능이 아니다.",
+  "monthly": {
+    "2025-09": {
+      "posGrossSales": 21320600,
+      "posCancel": 17500,
+      "posRefund": 27000,
+      "posNetSales": 21276100,
+      "posNetSalesByMethod": {
+        "CARD": 10149200,
+        "CASH": 2149300,
+        "EASY_PAY": 3485700,
+        "DELIVERY_APP": 5491900
+      },
+      "businessDays": 25,
+      "bankInflow": 13956600,
+      "bankOutflow": 14939300,
+      "netCashflow": -982700
+    },
+    "2025-10": {
+      "posGrossSales": 21261400,
+      "posCancel": 32400,
+      "posRefund": 28700,
+      "posNetSales": 21200300,
+      "posNetSalesByMethod": {
+        "CARD": 10105900,
+        "CASH": 2143700,
+        "EASY_PAY": 3475900,
+        "DELIVERY_APP": 5474800
+      },
+      "businessDays": 26,
+      "bankInflow": 21338200,
+      "bankOutflow": 18087900,
+      "netCashflow": 3250300
+    },
+    "2025-11": {
+      "posGrossSales": 20218100,
+      "posCancel": 29100,
+      "posRefund": 20700,
+      "posNetSales": 20168300,
+      "posNetSalesByMethod": {
+        "CARD": 9611600,
+        "CASH": 2038300,
+        "EASY_PAY": 3305500,
+        "DELIVERY_APP": 5212900
+      },
+      "businessDays": 26,
+      "bankInflow": 18011600,
+      "bankOutflow": 21508900,
+      "netCashflow": -3497300
+    },
+    "2025-12": {
+      "posGrossSales": 19792300,
+      "posCancel": 16000,
+      "posRefund": 27500,
+      "posNetSales": 19748800,
+      "posNetSalesByMethod": {
+        "CARD": 9421800,
+        "CASH": 1995500,
+        "EASY_PAY": 3235700,
+        "DELIVERY_APP": 5095800
+      },
+      "businessDays": 25,
+      "bankInflow": 20928200,
+      "bankOutflow": 18024600,
+      "netCashflow": 2903600
+    },
+    "2026-01": {
+      "posGrossSales": 18797400,
+      "posCancel": 12200,
+      "posRefund": 0,
+      "posNetSales": 18785200,
+      "posNetSalesByMethod": {
+        "CARD": 8951100,
+        "CASH": 1895200,
+        "EASY_PAY": 3073200,
+        "DELIVERY_APP": 4865700
+      },
+      "businessDays": 26,
+      "bankInflow": 16058700,
+      "bankOutflow": 17766300,
+      "netCashflow": -1707600
+    },
+    "2026-02": {
+      "posGrossSales": 15514600,
+      "posCancel": 27600,
+      "posRefund": 18700,
+      "posNetSales": 15468300,
+      "posNetSalesByMethod": {
+        "CARD": 7370200,
+        "CASH": 1564400,
+        "EASY_PAY": 2536400,
+        "DELIVERY_APP": 3997300
+      },
+      "businessDays": 22,
+      "bankInflow": 15343700,
+      "bankOutflow": 17914800,
+      "netCashflow": -2571100
+    },
+    "2026-03": {
+      "posGrossSales": 20183100,
+      "posCancel": 31900,
+      "posRefund": 21500,
+      "posNetSales": 20129700,
+      "posNetSalesByMethod": {
+        "CARD": 9592400,
+        "CASH": 2034900,
+        "EASY_PAY": 3299600,
+        "DELIVERY_APP": 5202800
+      },
+      "businessDays": 26,
+      "bankInflow": 17256100,
+      "bankOutflow": 16830400,
+      "netCashflow": 425700
+    },
+    "2026-04": {
+      "posGrossSales": 20983000,
+      "posCancel": 30300,
+      "posRefund": 29900,
+      "posNetSales": 20922800,
+      "posNetSalesByMethod": {
+        "CARD": 9975300,
+        "CASH": 2115600,
+        "EASY_PAY": 3430300,
+        "DELIVERY_APP": 5401600
+      },
+      "businessDays": 26,
+      "bankInflow": 21322600,
+      "bankOutflow": 18168900,
+      "netCashflow": 3153700
+    },
+    "2026-05": {
+      "posGrossSales": 23381200,
+      "posCancel": 31700,
+      "posRefund": 22700,
+      "posNetSales": 23326800,
+      "posNetSalesByMethod": {
+        "CARD": 11117400,
+        "CASH": 2357200,
+        "EASY_PAY": 3822800,
+        "DELIVERY_APP": 6029400
+      },
+      "businessDays": 26,
+      "bankInflow": 19116400,
+      "bankOutflow": 21090600,
+      "netCashflow": -1974200
+    },
+    "2026-06": {
+      "posGrossSales": 23400000,
+      "posCancel": 19600,
+      "posRefund": 30200,
+      "posNetSales": 23350200,
+      "posNetSalesByMethod": {
+        "CARD": 11138300,
+        "CASH": 2358900,
+        "EASY_PAY": 3825700,
+        "DELIVERY_APP": 6027300
+      },
+      "businessDays": 25,
+      "bankInflow": 21751000,
+      "bankOutflow": 19876500,
+      "netCashflow": 1874500
+    },
+    "2026-07": {
+      "posGrossSales": 26729900,
+      "posCancel": 36200,
+      "posRefund": 35800,
+      "posNetSales": 26657900,
+      "posNetSalesByMethod": {
+        "CARD": 12709700,
+        "CASH": 2695100,
+        "EASY_PAY": 4369900,
+        "DELIVERY_APP": 6883200
+      },
+      "businessDays": 27,
+      "bankInflow": 26143200,
+      "bankOutflow": 20186200,
+      "netCashflow": 5957000
+    },
+    "2026-08": {
+      "posGrossSales": 24687900,
+      "posCancel": 37800,
+      "posRefund": 26900,
+      "posNetSales": 24623200,
+      "posNetSalesByMethod": {
+        "CARD": 11734400,
+        "CASH": 2488800,
+        "EASY_PAY": 4036200,
+        "DELIVERY_APP": 6363800
+      },
+      "businessDays": 25,
+      "bankInflow": 21704400,
+      "bankOutflow": 20428400,
+      "netCashflow": 1276000
+    }
+  },
+  "monthEndBalanceByAccount": {
+    "seed-acct-main": {
+      "2025-09": 6502900,
+      "2025-10": 9753200,
+      "2025-11": 6255900,
+      "2025-12": 9145000,
+      "2026-01": 7437400,
+      "2026-02": 4866300,
+      "2026-03": 5277400,
+      "2026-04": 8431100,
+      "2026-05": 6456900,
+      "2026-06": 8316700,
+      "2026-07": 14273700,
+      "2026-08": 15549700
+    },
+    "seed-acct-reserve": {
+      "2025-09": 2414400,
+      "2025-12": 2428900,
+      "2026-03": 2443500,
+      "2026-06": 2458200
+    }
+  },
+  "totals": {
+    "posGrossSales": 256269500,
+    "posNetSales": 255657600,
+    "bankInflow": 232930700,
+    "bankOutflow": 224822800,
+    "netCashflow": 8107900,
+    "settlementCount": 76,
+    "posRowCount": 1460,
+    "bankTransactionCount": 226
+  }
+}

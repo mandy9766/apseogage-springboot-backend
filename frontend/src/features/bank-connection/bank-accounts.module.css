@@ -1,0 +1,203 @@
+.root { display: flex; flex-direction: column; gap: 10px; }
+.caption { font: var(--fw-regular) var(--fs-xs)/1.6 var(--font-ui); color: var(--text-muted); }
+.row { display: flex; align-items: center; gap: 12px; padding: 20px 2px; border-top: 1px solid var(--line); }
+.row input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--brand); }
+.name { flex: 1; min-width: 0; font: var(--fw-bold) var(--fs-sm)/1.3 var(--font-ui); color: var(--text-title); }
+.balance { font: var(--fw-bold) 14px/1 var(--font-num); color: var(--text-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/*
+  버튼은 두 갈래뿐이다. 앞으로 나아가는 동작(primary)만 색면을 채우고, 되돌아보는 동작
+  (다시 조회·다시 확인)은 줄 하나로 둔다. 둘이 같은 모양이면 무엇을 눌러야 할지 흐려진다.
+*/
+.primary {
+  box-sizing: border-box; width: 100%; height: 54px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 12px; background: var(--brand); color: var(--white);
+  font: 700 16px/1 var(--font-ui);
+  transition: background var(--dur) var(--ease);
+}
+.primary:disabled { background: var(--ink-200); color: var(--ink-300); cursor: not-allowed; }
+
+.secondary {
+  box-sizing: border-box; align-self: center; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--text-muted);
+  font: var(--fw-regular) 13px/1 var(--font-ui);
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.secondary:hover:not(:disabled) { color: var(--text-body); background: var(--surface-sunken); }
+.secondary:disabled { opacity: .45; cursor: not-allowed; }
+
+.code { display: flex; flex-direction: column; gap: 8px; font: var(--fw-regular) 14px/1.5 var(--font-ui); }
+.code input, .code select { min-width: 0; max-width: 100%; padding: 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--white); color: var(--text-title); }
+
+/* 수집만 남은 상태에서 "무엇을 가져오는지" 한 줄 */
+.summary { margin: 0; padding: 18px 16px; border-radius: 12px; background: var(--surface-sunken); font: var(--fw-regular) 14px/1.6 var(--font-ui); color: var(--text-body); }
+
+/* 기다리는 동안 덮는 화면 — 누를 것을 같이 보여주지 않는다. */
+.waitScrim {
+  position: fixed; inset: 0; z-index: 100; padding: 24px;
+  background: var(--scrim);
+  display: flex; align-items: center; justify-content: center;
+}
+.waitCard {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  min-width: 240px; padding: 36px 44px;
+  background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-modal);
+  animation: waitRise var(--dur) var(--ease);
+}
+.spinner {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--brand);
+  animation: waitSpin .7s linear infinite;
+}
+.waitLabel { font: var(--fw-bold) 15px/1.5 var(--font-ui); color: var(--text-title); text-align: center; }
+
+/* 전역 키프레임을 모듈에서 부르면 이름이 해시로 바뀌어 가리킬 것이 없어진다 — 여기서 정의한다. */
+@keyframes waitSpin { to { transform: rotate(360deg); } }
+@keyframes waitRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/*
+  소유 확인에 들어가면 고르기 목록을 접는다. 방금 고른 목록이 그대로 펼쳐져 있으면
+  "또 고르라는 건가" 로 읽히고, 지금 무엇을 확인하는 중인지가 묻힌다.
+  details/summary 라 여닫는 상태를 따로 들고 있지 않는다.
+*/
+.picked { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.picked > summary {
+  cursor: pointer; list-style: none; padding: 16px 2px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font: var(--fw-regular) var(--fs-xs)/1.5 var(--font-ui); color: var(--text-muted);
+}
+.picked > summary::-webkit-details-marker { display: none; }
+.picked > summary::after { content: '▾'; transition: transform .16s; }
+.picked[open] > summary::after { transform: rotate(180deg); }
+/* 접힌 안쪽에서는 위 경계선이 겹친다. */
+.picked .row:first-of-type { border-top: 1px solid var(--line-soft); }
+
+/* 지금 확인 중인 계좌. 접힌 목록보다 앞에 세워 무엇에 1원이 갔는지 분명히 한다. */
+/*
+  지금 확인할 계좌. 채운 박스를 하나 더 얹으면 화면이 회색 덩어리로 읽히므로
+  왼쪽 선 하나로만 짚는다. 색을 쓰는 곳은 눌러야 할 버튼 하나로 남긴다.
+*/
+.target { margin: 0; display: flex; align-items: baseline; gap: 10px; padding: 2px 0 2px 12px; border-left: 3px solid var(--brand); }
+.targetName { flex: 1; min-width: 0; font: var(--fw-bold) 15px/1.4 var(--font-num); color: var(--text-title); }
+.targetStep { flex: 0 0 auto; font: var(--fw-regular) var(--fs-xs)/1.4 var(--font-ui); color: var(--text-muted); }
+
+/* 소유 확인 한 덩어리. 목록과 구분되는 표면 위에 올려 지금 할 일을 분명히 한다. */
+.verify {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 22px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+}
+.verifyTitle { margin: 0; font: var(--fw-bold) 17px/1.4 var(--font-ui); color: var(--text-title); }
+.verifyHelp { margin: 0; font: var(--fw-regular) 14px/1.7 var(--font-ui); color: var(--text-body); word-break: keep-all; }
+/* 네 자리를 한 자씩 또박또박. 자동으로 찍히는 것이 보이는 자리다. */
+.verify .code input {
+  font: var(--fw-bold) 22px/1.2 var(--font-num); letter-spacing: .38em; text-align: center; padding: 14px 12px;
+}
+
+/*
+  기다리는 동안의 장면.
+
+  시간을 줄일 수 없으면 그 시간에 무엇을 얻게 되는지를 보여준다. 설명 네 줄을 글로만 돌리면
+  읽히지 않으므로, 네 면을 가진 3D 카루셀로 만들어 설명이 바뀔 때마다 한 면씩 돌아간다.
+  각 면에는 그 문장이 말하는 것이 그대로 움직인다 — 막대가 서고, 선이 바닥을 뚫고,
+  두 기둥이 갈리고, 숫자가 카드로 흘러든다.
+
+  3D 엔진은 쓰지 않는다. perspective 와 preserve-3d 로 전부 된다.
+*/
+.stage { width: 232px; height: 172px; perspective: 780px; display: flex; align-items: center; justify-content: center; }
+.scene { position: relative; width: 168px; height: 128px; transform-style: preserve-3d; animation: waitSway 9s ease-in-out infinite; }
+
+/* 바닥 빛무리. 회전하는 conic 이라 가장자리가 계속 흐른다. */
+.halo {
+  position: absolute; left: 50%; top: 50%; width: 196px; height: 196px; margin: -98px 0 0 -98px;
+  border-radius: 50%; transform: rotateX(76deg) translateZ(-30px);
+  background: conic-gradient(from 0deg, transparent 0deg,
+    color-mix(in srgb, var(--brand) 50%, transparent) 70deg, transparent 150deg,
+    color-mix(in srgb, var(--ink-900) 32%, transparent) 250deg, transparent 340deg);
+  filter: blur(10px); opacity: .6; animation: waitOrbit 5.5s linear infinite;
+}
+/* 궤도를 도는 점들. 장면 뒤에서 계속 흐른다. */
+.orbit {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d; transform: rotateX(74deg); animation: waitOrbit 4.2s linear infinite;
+}
+.orbitDot {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--brand); box-shadow: 0 0 10px color-mix(in srgb, var(--brand) 70%, transparent);
+  transform: rotateY(var(--dot-at)) translateZ(92px);
+}
+.orbitDot:nth-child(even) { background: var(--ink-900); box-shadow: none; opacity: .5; }
+
+/* 네 면을 가진 카루셀. 설명이 바뀌면 한 면씩 돌아간다. */
+.deck {
+  position: absolute; left: 50%; top: 50%; width: 144px; height: 96px; margin: -48px 0 0 -72px;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--face) * -90deg));
+  transition: transform .9s cubic-bezier(.22, .9, .2, 1);
+}
+.face {
+  position: absolute; inset: 0; border-radius: 13px;
+  border: 1.5px solid var(--line); background: var(--white);
+  box-shadow: 0 18px 30px -22px rgb(0 0 0 / .7);
+  transform: rotateY(var(--face-at)) translateZ(72px);
+  display: flex; align-items: flex-end; justify-content: center; gap: 7px; padding: 14px;
+  overflow: hidden; backface-visibility: hidden;
+}
+
+/* ① 월별로 정리 — 막대가 차례로 선다. */
+.bar { width: 14px; border-radius: 3px 3px 0 0; background: var(--ink-900); transform-origin: 50% 100%; animation: waitBar 2.2s ease-in-out var(--bar-delay) infinite; }
+@keyframes waitBar { 0%, 100% { height: 14%; opacity: .45; } 45% { height: var(--bar-h); opacity: 1; } }
+
+/* ② 부족해지는 시점 — 선이 내려와 바닥선을 뚫는다. */
+.line { position: absolute; inset: 14px; }
+.line svg { width: 100%; height: 100%; overflow: visible; }
+.linePath { fill: none; stroke: var(--ink-900); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 150; animation: waitDraw 2.6s ease-in-out infinite; }
+.lineFloor { stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .8; }
+.lineDot { fill: var(--brand); animation: waitBlink 2.6s ease-in-out infinite; }
+@keyframes waitDraw { 0% { stroke-dashoffset: 150; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes waitBlink { 0%, 55% { opacity: 0; r: 2; } 70% { opacity: 1; r: 5; } 100% { opacity: 1; r: 3.5; } }
+
+/* ③ 비교 — 두 기둥이 서로 다르게 자란다. */
+.tower { width: 26px; border-radius: 4px 4px 0 0; transform-origin: 50% 100%; animation: waitTower 2.4s cubic-bezier(.3,.7,.3,1) var(--tower-delay) infinite; }
+@keyframes waitTower { 0%, 100% { height: 18%; } 50% { height: var(--tower-h); } }
+
+/* ④ 계산이 판정하고 AI 는 설명만 — 숫자가 카드로 흘러든다. */
+.flow { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.num { position: absolute; font: var(--fw-bold) 13px/1 var(--font-num); color: var(--ink-900); animation: waitFlow 2.4s ease-in var(--num-delay) infinite both; }
+.note { width: 58px; height: 34px; border-radius: 7px; border: 1.5px solid var(--brand); background: color-mix(in srgb, var(--brand) 10%, var(--white)); }
+@keyframes waitFlow {
+  0%   { opacity: 0; transform: translate3d(var(--num-x), -38px, 40px) scale(1.15); }
+  25%  { opacity: 1; }
+  70%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); }
+}
+
+@keyframes waitSway { 0%, 100% { transform: rotateY(-7deg); } 50% { transform: rotateY(7deg); } }
+@keyframes waitOrbit { to { transform: rotateX(74deg) rotateY(360deg); } }
+
+/* 설명 문구. 면이 돌 때 아래에서 올라오며 바뀐다. */
+.tip {
+  max-width: 264px; min-height: 34px;
+  font: var(--fw-regular) 13px/1.6 var(--font-ui); color: var(--text-muted);
+  text-align: center; word-break: keep-all;
+  animation: waitTip .5s ease-out both;
+}
+@keyframes waitTip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 세 구간 중 지금 어디인지. 끝난 것·지금 것·남은 것을 구분한다. */
+.phases { display: flex; align-items: center; gap: 6px; }
+.phase { font: var(--fw-regular) 11px/1.4 var(--font-ui); color: var(--text-muted); padding: 4px 9px; border-radius: 999px; background: var(--surface-sunken); }
+.phaseNow { font-weight: var(--fw-bold); color: var(--white); background: var(--ink-900); }
+.phaseDone { color: var(--text-body); }
+.phaseDone::before { content: '✓ '; }
+
+/* 움직임을 줄이라고 한 사람에게는 멈춘 장면만 보여준다. */
+@media (prefers-reduced-motion: reduce) {
+  .scene, .halo, .orbit, .bar, .linePath, .lineDot, .tower, .num, .tip { animation: none; }
+  .deck { transition: none; }
+  .bar { height: var(--bar-h); }
+  .tower { height: var(--tower-h); }
+  .linePath { stroke-dashoffset: 0; }
+  .num { opacity: 1; transform: none; }
+}

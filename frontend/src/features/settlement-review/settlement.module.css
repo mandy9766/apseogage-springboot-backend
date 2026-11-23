@@ -1,0 +1,187 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.filters label,
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: var(--fs-xs)/1.6 var(--font-ui);
+}
+.filters input,
+.filters select,
+.statusFilter select,
+.reason input {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-body);
+  background: var(--white);
+  font: inherit;
+}
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font: var(--fs-sm)/1.4 var(--font-ui);
+}
+.table th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  padding: 0 2px 9px;
+}
+.table td {
+  padding: 13px 2px;
+  border-top: 1px solid var(--line-soft);
+}
+.table tbody tr:first-child td {
+  border-top-color: var(--line);
+}
+.table tbody tr:last-child td {
+  border-bottom: 1px solid var(--line);
+}
+.table td:nth-child(1) {
+  width: 90px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.table td:nth-child(3) {
+  width: 145px;
+}
+.table td:nth-child(4),
+.table th:nth-child(4) {
+  text-align: right;
+  width: 115px;
+  font-variant-numeric: tabular-nums;
+}
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+  width: 115px;
+  padding-left: 14px;
+}
+.table small,
+.candidates small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.notice {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-soft);
+  font: var(--fs-sm)/1.6 var(--font-ui);
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim, #0006);
+  z-index: 100;
+}
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 101;
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--white, #fff);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--shadow-modal);
+  color: var(--text-title);
+  font: var(--fs-sm)/1.6 var(--font-ui);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dialogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.dialogHeader h2 {
+  margin: 0;
+  font: 700 22px/1.35 var(--font-ui);
+}
+.dialogHeader button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 22px;
+}
+.facts {
+  margin: 0;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.facts dt {
+  color: var(--text-muted);
+}
+.facts dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.candidates {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.candidates label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+}
+.candidates input {
+  margin-top: 5px;
+}
+.dialog button:focus-visible,
+.dialog input:focus-visible,
+.filters :focus-visible,
+.statusFilter :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .filters label {
+    flex: 1;
+    min-width: 130px;
+  }
+  .filters button {
+    width: 100%;
+  }
+  .dialog {
+    padding: 18px;
+  }
+}

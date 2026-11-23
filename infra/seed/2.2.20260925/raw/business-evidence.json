@@ -1,0 +1,284 @@
+{
+  "storeCode": "SSAFY-RESTAURANT-01",
+  "sourceType": "SYNTHETIC_DOCUMENTED_TEST_FIXTURE",
+  "basis": "SOURCE_DOCUMENTED",
+  "provenance": "TEST_FIXTURE",
+  "observationPeriod": {
+    "start": "2024-09-01",
+    "end": "2026-09-24"
+  },
+  "observationCutoff": "2026-09-24",
+  "accountScope": {
+    "includedAccountRefs": [
+      "restaurant-operating",
+      "restaurant-reserve"
+    ],
+    "heldCardRefs": [
+      "materials",
+      "operations"
+    ],
+    "cashSalesDepositRule": "same-day operating-account deposit",
+    "exclusions": [
+      "personal accounts",
+      "cash held outside stated deposits"
+    ]
+  },
+  "taxNotices": [
+    {
+      "noticeId": "tax-2024-10",
+      "dueDate": "2024-10-15",
+      "amount": 540000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2025-01",
+      "dueDate": "2025-01-15",
+      "amount": 720000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2025-04",
+      "dueDate": "2025-04-15",
+      "amount": 540000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2025-07",
+      "dueDate": "2025-07-15",
+      "amount": 720000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2025-10",
+      "dueDate": "2025-10-15",
+      "amount": 540000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2026-01",
+      "dueDate": "2026-01-15",
+      "amount": 720000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2026-04",
+      "dueDate": "2026-04-15",
+      "amount": 540000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2026-07",
+      "dueDate": "2026-07-15",
+      "amount": 720000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "PAID"
+    },
+    {
+      "noticeId": "tax-2026-10",
+      "dueDate": "2026-10-15",
+      "amount": 540000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "SCHEDULED"
+    },
+    {
+      "noticeId": "tax-2027-01",
+      "dueDate": "2027-01-15",
+      "amount": 720000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "SCHEDULED"
+    },
+    {
+      "noticeId": "tax-2027-04",
+      "dueDate": "2027-04-15",
+      "amount": 540000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "SCHEDULED"
+    },
+    {
+      "noticeId": "tax-2027-07",
+      "dueDate": "2027-07-15",
+      "amount": 720000,
+      "title": "부가가치세 예정고지",
+      "classification": "SYNTHETIC_NOTICE",
+      "status": "SCHEDULED"
+    }
+  ],
+  "cardBillingRules": [
+    {
+      "cardRef": "materials",
+      "closeDay": 25,
+      "paymentDayNextMonth": 12,
+      "weekendAdjustment": "next banking day",
+      "withdrawalAccountRef": "restaurant-operating"
+    },
+    {
+      "cardRef": "operations",
+      "closeDay": 25,
+      "paymentDayNextMonth": 15,
+      "weekendAdjustment": "next banking day",
+      "withdrawalAccountRef": "restaurant-operating"
+    }
+  ],
+  "settlementRules": [
+    {
+      "channel": "CARD",
+      "group": "Monday-Sunday sales",
+      "lagBusinessDays": 3,
+      "deductionBasisPoints": 22
+    },
+    {
+      "channel": "DELIVERY",
+      "group": "Monday-Sunday sales",
+      "lagBusinessDays": 5,
+      "deductionBasisPoints": 180
+    }
+  ],
+  "futureLoanSchedule": {
+    "asOfDate": "2026-09-24",
+    "contractualOpeningPrincipal": 22723762,
+    "installments": [
+      {
+        "dueDate": "2026-10-20",
+        "principal": 559105,
+        "interest": 90895,
+        "remainingPrincipal": 22164657,
+        "sourceRef": "loan-restaurant-2026-10-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2026-11-20",
+        "principal": 561341,
+        "interest": 88659,
+        "remainingPrincipal": 21603316,
+        "sourceRef": "loan-restaurant-2026-11-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2026-12-20",
+        "principal": 563587,
+        "interest": 86413,
+        "remainingPrincipal": 21039729,
+        "sourceRef": "loan-restaurant-2026-12-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-01-20",
+        "principal": 565841,
+        "interest": 84159,
+        "remainingPrincipal": 20473888,
+        "sourceRef": "loan-restaurant-2027-01-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-02-20",
+        "principal": 568104,
+        "interest": 81896,
+        "remainingPrincipal": 19905784,
+        "sourceRef": "loan-restaurant-2027-02-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-03-20",
+        "principal": 570377,
+        "interest": 79623,
+        "remainingPrincipal": 19335407,
+        "sourceRef": "loan-restaurant-2027-03-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-04-20",
+        "principal": 572658,
+        "interest": 77342,
+        "remainingPrincipal": 18762749,
+        "sourceRef": "loan-restaurant-2027-04-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-05-20",
+        "principal": 574949,
+        "interest": 75051,
+        "remainingPrincipal": 18187800,
+        "sourceRef": "loan-restaurant-2027-05-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-06-20",
+        "principal": 577249,
+        "interest": 72751,
+        "remainingPrincipal": 17610551,
+        "sourceRef": "loan-restaurant-2027-06-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-07-20",
+        "principal": 579558,
+        "interest": 70442,
+        "remainingPrincipal": 17030993,
+        "sourceRef": "loan-restaurant-2027-07-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-08-20",
+        "principal": 581876,
+        "interest": 68124,
+        "remainingPrincipal": 16449117,
+        "sourceRef": "loan-restaurant-2027-08-20",
+        "status": "SCHEDULED"
+      },
+      {
+        "dueDate": "2027-09-20",
+        "principal": 584204,
+        "interest": 65796,
+        "remainingPrincipal": 15864913,
+        "sourceRef": "loan-restaurant-2027-09-20",
+        "status": "SCHEDULED"
+      }
+    ]
+  },
+  "expenseRecognitionNote": "식자재 구매는 포장 단위 보충의 카드 지출이며 일별 소비원가와 다를 수 있습니다.",
+  "taxNote": "가상 납부 고지 일정; 실제 세법 계산이나 세무 자문이 아닙니다.",
+  "cashCalendarPolicy": "SYNTHETIC_WEEKEND_ONLY",
+  "futureScheduleCoveredThrough": "2027-08-31",
+  "documentedScheduleCoverage": {
+    "from": "2026-09-25",
+    "through": "2027-08-31",
+    "tax": "ALL_SYNTHETIC_NOTICES_LISTED",
+    "loan": "ALL_SYNTHETIC_INSTALLMENTS_LISTED"
+  },
+  "futureOtherPayments": [
+    {
+      "sourceRef": "plan-insurance",
+      "dueDate": "2026-10-15",
+      "amount": 560000,
+      "sourceCategory": "보험료",
+      "category": "OPERATING_COST",
+      "status": "PLANNED",
+      "recognition": "ONE_TIME_ON_DUE_DATE"
+    }
+  ],
+  "internalTransfers": [
+    {
+      "sourceRef": "reserve-funding-2025-06-30",
+      "outgoingBankRef": "tx-transfer-OUT",
+      "incomingBankRef": "tx-transfer-IN"
+    }
+  ]
+}

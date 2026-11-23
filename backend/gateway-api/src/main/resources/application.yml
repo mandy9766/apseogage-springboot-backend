@@ -1,0 +1,91 @@
+# ── 로그 추적 (S15P21A308-341) ──────────────────────────────
+#
+# RequestIdFilter 가 MDC 에 requestId 를 넣지만, 그것만으로는 로그에 나오지 않는다.
+# Spring Boot 기본 콘솔 패턴은 MDC 를 출력하지 않고, micrometer-tracing 이 없어
+# correlation 패턴도 비어 있다. 이 설정이 없으면 로그에서 요청을 특정할 수 없다.
+#
+# 5개 서비스에 모두 넣는다. requestId 는 Gateway -> 도메인 서비스로 전파되는
+# 추적 축이라 한 곳만 빠지면 그 구간에서 끊긴다.
+#
+# correlation 을 쓰는 이유: Boot 가 기본 패턴 안의 정해진 자리에 끼워 넣으므로
+# 전체 패턴을 복사해 유지보수할 필요가 없다. Boot 가 패턴을 바꿔도 따라간다.
+#
+# 값이 없을 때 빈 문자열이 아니라 `-` 를 찍는다. 빈 칸이면 "필터를 안 탄 로그"와
+# "ID 가 비어 있는 로그"를 구분할 수 없다.
+#
+# 실제 출력 여부는 simulation-service 의 RequestIdLoggingTest 가 표준 출력을
+# 가로채 확인한다 — 설정값만 단언하면 Boot 가 그것을 쓰는지 알 수 없다.
+logging:
+  pattern:
+    correlation: "[${spring.application.name:-},%X{requestId:--}] "
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  application:
+    name: gateway-api
+  jackson:
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+
+  # DataSource · Flyway · JPA 설정이 없다. 의도된 것이다.
+  #
+  # 이 서비스는 스키마를 소유하지 않는다 (Spec 2026-09-07-auth-service-split).
+  # core 는 auth-service 가 소유하고, Ownership 판정은 DB 조회가 아니라
+  #   ① JWT 서명·만료 로컬 검증 (공개키)
+  #   ② Redis 권한 캐시 조회 (writer 는 Auth 단독, 이 서비스는 read-only)
+  #   ③ 캐시 miss 시 Auth Internal REST
+  # 로 한다. NFR-011 이 검증 주체를 API Server 로 지정한 것을 그대로 구현한 것이다.
+  #
+  # 캐시 miss 를 DB 로 fallback 하지 않는다 — 그러면 남의 스키마를 직접 조회하는 것이고
+  # CLAUDE.md §6 위반이다.
+  #
+  # JPA 가 classpath 에 없으므로 루트 build.gradle 의 subprojects 에서
+  # data-jpa / postgresql / flyway 를 빼두었다. 되돌리면
+  # "Failed to configure a DataSource: url attribute is not specified" 로 기동에 실패한다.
+
+server:
+  port: ${EDGE_PORT:8080}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+apseogage:
+  notification:
+    base-url: ${NOTIFICATION_INTERNAL_BASE_URL:http://notification-service:8083}
+  financial:
+    base-url: ${FINANCIAL_INTERNAL_BASE_URL:http://financial-service:8081}
+  auth:
+    base-url: ${AUTH_INTERNAL_BASE_URL}
+  gateway:
+    jwt:
+      # Auth 개인키는 Gateway에 주입하지 않는다. 공개키로 검증만 한다.
+      public-key-base64: ${JWT_PUBLIC_KEY_BASE64:}
+
+# API 문서 — 기본은 켜두고 운영 프로파일에서 끈다
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  # 명세에 담는 것은 외부 공개 API 뿐이다.
+  #
+  # 두 가지를 동시에 막는다.
+  #   1) /internal/** — 서비스 간 전용이다. 프론트 계약이 아니고 Nginx 도 외부에서 차단한다
+  #   2) 테스트 전용 Controller — @SpringBootTest 는 테스트 classpath 까지 스캔하므로
+  #      GlobalExceptionHandlerTest 의 TestController(/test/**) 가 명세에 섞인다.
+  #      그대로 두면 frontend/src/api/schema.d.ts 에 테스트 경로가 생성된다
+  #
+  # 이 값이 있어야 로컬(`npm run api:types`, 기동 중인 앱)과 CI(테스트가 뽑은 파일)가
+  # 같은 명세를 만든다. 다르면 드리프트 검사가 상시 실패한다.
+  paths-to-match: /api/**

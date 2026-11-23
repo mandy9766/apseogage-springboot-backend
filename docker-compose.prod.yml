@@ -1,0 +1,583 @@
+# 운영(EC2) Compose.
+#
+# 로컬과의 차이:
+#   - Host Port 는 Nginx 80/443 만 (NFR-009, NFR-010)
+#   - MinIO 는 로컬과 마찬가지로 띄우되 Host Port 를 열지 않는다.
+#     배포 대상이 SSAFY 소유 인스턴스라 버킷 생성도 IAM Role 부착도 불가능하다
+#     (docs/specs/2026-09-21-prod-object-storage-minio.md §2)
+#   - 이미지는 Registry 에서 pull, 태그는 Commit SHA 로 고정 (latest 금지)
+#   - Actuator 는 health,info 만 노출 (application-prod.yml)
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-jvm-env: &jvm-env
+  TZ: Asia/Seoul
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k -Duser.timezone=Asia/Seoul"
+  # docker → 컨테이너 호스트명(postgres/redis/kafka) 기반 접속 정보
+  # prod   → Actuator 축소 · 로그 레벨 · API 문서 차단 (뒤 프로파일이 이긴다)
+  #
+  # docker 를 빼면 안 된다. datasource.url/username 은 application-docker.yml 에만 있고
+  # application-prod.yml 에는 없다. prod 단독이면 4개 서비스가 전부
+  # "Failed to configure a DataSource: url attribute is not specified" 로 기동 실패한다.
+  SPRING_PROFILES_ACTIVE: docker,prod
+
+# INF-001 외부 연동 — financial-service / financial-batch 에만 준다.
+#
+# .env 는 compose 의 ${VAR} 치환에만 자동으로 쓰인다. 컨테이너 안 환경변수는
+# 여기 적은 것만 들어간다 (.env.example 머리말 참고).
+#
+# Credential 을 gateway·auth·simulation 컨테이너에 주지 않는다 —
+# 그 컨테이너들은 외부 금융 API 를 부르지 않는다.
+x-financial-integration-env: &financial-integration-env
+  # Explicit fixture version; shared by Financial API and batch.
+  SEED_VERSION: ${SEED_VERSION-1.0.0}
+  # BE-009 Private Import Bucket. 같은 호스트의 MinIO 를 S3 endpoint 로 쓴다.
+  #
+  # IAM Role 을 쓰지 않는 이유: 인스턴스 역할이 AmazonLightsailInstanceRole(AWS 기본값)이고
+  # 계정 콘솔 접근 수단이 없어 버킷 생성도 Role 수정도 불가능하다
+  # (docs/specs/2026-09-21-prod-object-storage-minio.md §2).
+  AWS_REGION: ${AWS_REGION:-ap-northeast-2}
+  S3_BUCKET_NAME: ${S3_BUCKET_NAME:-apseogage-import}
+  S3_ENDPOINT: http://minio:9000
+  # MinIO 는 virtual-host 스타일(bucket.host)을 쓰지 않는다. 로컬과 같은 true 다.
+  S3_PATH_STYLE_ACCESS: "true"
+  # minio 서비스의 root 자격증명과 같은 값이어야 한다.
+  #
+  # `:?` 로 필수화한다. 비워두면 S3ImportObjectStorage 가 client=null 로 조용히 떠서
+  # 업로드마다 503 을 낸다 — 2026-09-21 운영에서 실제로 그 상태였다.
+  # 기동 단계에서 멈추는 편이 낫다.
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID 가 필요합니다 (MinIO root user)}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY 가 필요합니다 (MinIO root password)}
+
+  # Adapter 전환. 기본은 mock 이다. 설정을 빠뜨렸을 때 외부를 실제로 호출하지 않는다.
+  # 운영에서는 값을 반드시 명시한다. 빠뜨렸을 때 조용히 시연 데이터로 뜨는 것을 막는다
+  # (FR-DATA-021 — MOCK 은 REAL 이력과 섞이지 않아야 하고, 그 선택은 명시적이어야 한다).
+  # 시연 배포라면 .env 에 mock 이라고 '적어서' 의도를 남긴다.
+  ADAPTER_FINANCIAL: ${ADAPTER_FINANCIAL:?ADAPTER_FINANCIAL 을 mock 또는 real 로 명시해야 합니다}
+  ADAPTER_POS: ${ADAPTER_POS:?ADAPTER_POS 를 mock 또는 real 로 명시해야 합니다}
+  ADAPTER_SETTLEMENT: ${ADAPTER_SETTLEMENT:?ADAPTER_SETTLEMENT 를 mock 또는 real 로 명시해야 합니다}
+  # Only these internal business IDs use the explicitly mounted synthetic dataset.
+  DEMO_SEED_BUSINESS_IDS: ${DEMO_SEED_BUSINESS_IDS:-}
+  DEMO_SEED_VERSION: ${DEMO_SEED_VERSION:-}
+  DEMO_SEED_DIRECTORY: ${DEMO_SEED_DIRECTORY:-}
+  # Extra per-business routes: `id=version@directory;...` (directories under /opt/apseogage/demo-seed-routes).
+  DEMO_SEED_ROUTES: ${DEMO_SEED_ROUTES:-}
+
+
+  # SSAFY 금융망 API. ADAPTER_FINANCIAL=real 일 때만 실제로 쓰인다.
+  # 값이 비어 있는데 real 이면 기동에 실패한다 — 조용히 mock 으로 떨어지지 않는다.
+  SSAFY_FINANCE_BASE_URL: ${SSAFY_FINANCE_BASE_URL:-https://finopenapi.ssafy.io/ssafy/api/v1}
+  SSAFY_FINANCE_API_KEY: ${SSAFY_FINANCE_API_KEY:-}
+  SSAFY_FINANCE_USER_KEY: ${SSAFY_FINANCE_USER_KEY:-}
+  SSAFY_FINANCE_USER_ID: ${SSAFY_FINANCE_USER_ID:-}
+  SSAFY_FINANCE_INSTITUTION_CODE: ${SSAFY_FINANCE_INSTITUTION_CODE:-00100}
+  SSAFY_FINANCE_FINTECH_APP_NO: ${SSAFY_FINANCE_FINTECH_APP_NO:-001}
+  SSAFY_FINANCE_CONNECT_TIMEOUT_SECONDS: ${SSAFY_FINANCE_CONNECT_TIMEOUT_SECONDS:-5}
+  SSAFY_FINANCE_READ_TIMEOUT_SECONDS: ${SSAFY_FINANCE_READ_TIMEOUT_SECONDS:-60}
+
+  # 계좌번호 -> external_account_id 결정적 토큰 키 (NFR-006).
+  # ADAPTER_FINANCIAL=real 일 때 필수다.
+  ACCOUNT_TOKEN_SECRET: ${ACCOUNT_TOKEN_SECRET:-}
+
+  # Toss Place POS. 2026-09-08 기준 접근 수단 미확보 (open-issues OI-001).
+  # auth-service 의 TOSS_CLIENT_* 와 다른 것이다.
+  TOSS_PLACE_BASE_URL: ${TOSS_PLACE_BASE_URL:-}
+  TOSS_PLACE_CLIENT_ID: ${TOSS_PLACE_CLIENT_ID:-}
+  TOSS_PLACE_CLIENT_SECRET: ${TOSS_PLACE_CLIENT_SECRET:-}
+
+x-restart: &restart
+  restart: unless-stopped
+
+networks:
+  public-network:
+    driver: bridge
+  private-network:
+    driver: bridge
+    # internal: true 를 쓰지 않는다.
+    #
+    # internal 은 아웃바운드까지 막는다. 그러면 다음이 전부 불가능해진다.
+    #   financial-service → SSAFY 금융 API · Toss POS · S3
+    #   ai-service        → 외부 LLM
+    #   notification      → FCM (Stretch)
+    #   auth-service      → 소셜 OAuth 토큰 교환 · PortOne 본인인증 조회
+    #
+    # NFR-009 / NFR-010 이 요구하는 것은 "인터넷에서 들어올 수 없을 것"이지
+    # "인터넷으로 나갈 수 없을 것"이 아니다.
+    # Host Port 를 열지 않으면 외부에서 접근할 수 없으므로 요구사항은 이미 충족된다.
+
+volumes:
+  postgres-data:
+  kafka-data:
+  # Redis 이미지가 /data 에 VOLUME 을 선언하므로 우리가 안 적어도 익명 볼륨이 생긴다.
+  # 익명이면 `docker volume ls` 에 609df9ab... 같은 해시로만 보여 무엇인지 알 수 없고,
+  # 정리할 때 무엇을 지우는지 판단할 수 없다. 이름을 준다.
+  #
+  # 참고: --appendonly no 는 AOF 만 끈다. RDB 스냅샷(save 3600 1 300 100 60 10000)은
+  # 기본값으로 켜져 있어 graceful 재기동 시 데이터가 남는다.
+  # Redis 는 영속 SoT 가 아니므로(CLAUDE.md §6) 유실돼도 서비스는 동작해야 한다.
+  redis-data:
+  # Import 원본 파일. 볼륨이 없으면 재배포로 컨테이너를 다시 만들 때마다 전부 사라진다.
+  minio-data:
+
+services:
+  nginx:
+    <<: *restart
+    image: ${REGISTRY}/frontend:${IMAGE_TAG}
+    environment:
+      TZ: Asia/Seoul
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # 인증서 발급 전 최초 기동에는 nginx.conf(HTTP 전용)를 쓴다.
+      # 인증서 없이 TLS 설정을 올리면 nginx 가 기동 실패하고, 발급에 필요한 80 번까지 죽는다.
+      # 절차: docs/environment/EC2-배포-런북.md 5장
+      - ./infra/nginx/nginx-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    depends_on:
+      gateway-api:
+        condition: service_healthy
+    healthcheck:
+      # HTTP 는 301 리다이렉트다. curl -f 는 3xx 를 성공으로 보지 않으므로
+      # HTTPS 를 직접 확인한다. -k 는 localhost 로 붙어 SNI 가 도메인과 달라서다.
+      test: ["CMD", "curl", "-fk", "https://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    mem_limit: 128m
+    logging: *default-logging
+    networks: [public-network]
+
+  gateway-api:
+    <<: *restart
+    image: ${REGISTRY}/gateway-api:${IMAGE_TAG}
+    environment:
+      <<: *jvm-env
+      # 앱 컨테이너는 Compose 의 environment 로 준 것만 받는다.
+      # .env 는 Compose 파일 안의 ${...} 치환에만 쓰이고 컨테이너로 자동 전달되지 않는다.
+      # env_file: .env 로 통째로 넣지 않는다 — LLM 키·JWT 키까지 모든 컨테이너가 갖게 된다.
+      # 서비스는 자기 계정 비밀번호 하나만 받는다 (CLAUDE.md 9).
+      #
+      # DB 비밀번호가 없다. 이 서비스는 스키마를 소유하지 않는다
+      # (Spec 2026-09-07-auth-service-split, NFR-011).
+      # JWT 는 **공개키만** 받는다 — 개인키는 auth-service 에만 있다.
+      JWT_PUBLIC_KEY_BASE64: ${JWT_PUBLIC_KEY_BASE64:?JWT_PUBLIC_KEY_BASE64 가 필요합니다 (RS256 공개키. 개인키는 주지 않는다)}
+      AUTH_INTERNAL_BASE_URL: ${AUTH_INTERNAL_BASE_URL:-http://auth-service:8084}
+      NOTIFICATION_INTERNAL_BASE_URL: ${NOTIFICATION_INTERNAL_BASE_URL:-http://notification-service:8083}
+      FINANCIAL_INTERNAL_BASE_URL: ${FINANCIAL_INTERNAL_BASE_URL:-http://financial-service:8081}
+      OWNERSHIP_CACHE_TTL_SECONDS: ${OWNERSHIP_CACHE_TTL_SECONDS:-300}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+    depends_on:
+      # postgres 의존이 없다 — DB 커넥션을 갖지 않는다.
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      auth-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    logging: *default-logging
+    networks: [public-network, private-network]
+
+  # Auth — 인증/인가 전용. core 스키마 소유자 (NFR-011).
+  # 외부에 공개하지 않는다 (NFR-009, NFR-010). host port 를 열지 않고 private-network 만 붙는다.
+  auth-service:
+    <<: *restart
+    image: ${REGISTRY}/auth-service:${IMAGE_TAG}
+    environment:
+      <<: *jvm-env
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+      # 개인키는 여기에만 있다. gateway 는 공개키만 받는다.
+      JWT_PRIVATE_KEY_BASE64: ${JWT_PRIVATE_KEY_BASE64:?JWT_PRIVATE_KEY_BASE64 가 필요합니다 (RS256 개인키)}
+      JWT_PUBLIC_KEY_BASE64: ${JWT_PUBLIC_KEY_BASE64:?JWT_PUBLIC_KEY_BASE64 가 필요합니다}
+      OWNERSHIP_CACHE_TTL_SECONDS: ${OWNERSHIP_CACHE_TTL_SECONDS:-300}
+      # 소셜 로그인 자격증명 (AUTH-04). 비어 있으면 그 제공자만 502 다 — 기동은 막지 않는다.
+      KAKAO_CLIENT_ID: ${KAKAO_CLIENT_ID:-}
+      KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET:-}
+      TOSS_CLIENT_ID: ${TOSS_CLIENT_ID:-}
+      TOSS_CLIENT_SECRET: ${TOSS_CLIENT_SECRET:-}
+      # 토스는 엔드포인트·응답 필드 경로까지 받아야 한다 (규격 미확인).
+      TOSS_TOKEN_URI: ${TOSS_TOKEN_URI:-}
+      TOSS_USER_INFO_URI: ${TOSS_USER_INFO_URI:-}
+      TOSS_USER_ID_PATH: ${TOSS_USER_ID_PATH:-}
+      TOSS_EMAIL_PATH: ${TOSS_EMAIL_PATH:-}
+      TOSS_NICKNAME_PATH: ${TOSS_NICKNAME_PATH:-}
+      # PortOne V2 본인인증 (AUTH-08·09). 비어 있으면 본인인증 경로만 502 다.
+      PORTONE_API_BASE_URL: ${PORTONE_API_BASE_URL:-https://api.portone.io}
+      PORTONE_API_SECRET: ${PORTONE_API_SECRET:-}
+      PORTONE_STORE_ID: ${PORTONE_STORE_ID:-}
+      PORTONE_CHANNEL_KEY: ${PORTONE_CHANNEL_KEY:-}
+      # CI 원문을 저장하지 않기 위한 HMAC 키 (NFR-032). 비면 본인인증 검증이 502 다.
+      CI_HASH_SECRET: ${CI_HASH_SECRET:-}
+      # 비밀번호 재설정 메일 발송 (S15P21A308-452). 비어 있으면 기동은 정상이고 발송만
+      # 조용히 실패한다 (PasswordResetMailSender 가 예외를 흡수).
+      MAIL_SMTP_HOST: ${MAIL_SMTP_HOST:-smtp.gmail.com}
+      MAIL_SMTP_PORT: ${MAIL_SMTP_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      # PORTONE_SHARED_CI_TEST_MODE · PASSWORD_RESET_EXPOSE_TOKEN_TEST_MODE 는 전달하지 않는다.
+      # 운영은 application-prod.yml 이 둘을 false 로 고정한다 — 켜면 동일인 다중 계정·
+      # 타인 비밀번호 재설정이 가능해진다.
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8084/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    logging: *default-logging
+    networks: [private-network]
+
+  # Financial 은 배포 단위가 2개다. 서비스는 하나이고 프로파일만 다르다 —
+  # 같은 이미지·같은 모듈·같은 DB 계정(financial_app)을 쓴다 (CLAUDE.md §6 스키마 공유 조건).
+  #   api   → 조회 API · Sync Job 접수 · Scheduler · Flyway 실행
+  #   batch → Kafka 소비 · 수집·정규화 · Twin 갱신 · **Outbox 발행**
+  financial-service:
+    <<: *restart
+    image: ${REGISTRY}/financial-service:${IMAGE_TAG}
+    volumes:
+      - ${DEMO_SEED_HOST_DIRECTORY:-./infra/seed}:/opt/apseogage/demo-seed:ro
+      - ${DEMO_SEED_ROUTES_HOST_DIRECTORY:-./infra/seed}:/opt/apseogage/demo-seed-routes:ro
+    environment:
+      <<: [*jvm-env, *financial-integration-env]
+      # x-jvm-env 의 docker,prod 에 api 를 더한다. 나중 프로파일이 이긴다.
+      SPRING_PROFILES_ACTIVE: docker,prod,api
+      FINANCIAL_DB_PASSWORD: ${FINANCIAL_DB_PASSWORD:?FINANCIAL_DB_PASSWORD 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      AUTOMATIC_REEVALUATION_SERVICE_TOKEN: ${AUTOMATIC_REEVALUATION_SERVICE_TOKEN:-}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+      # 주지 않으면 진단 요약이 UNAVAILABLE + 수치로 동작한다 (OQ-016).
+      AI_INTERNAL_BASE_URL: ${AI_INTERNAL_BASE_URL:-http://ai-service:8000}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      # 버킷이 만들어진 뒤에 떠야 첫 업로드가 실패하지 않는다.
+      # financial-batch 는 financial-service 를 기다리므로 전이적으로 보장된다.
+      minio-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    logging: *default-logging
+    networks: [private-network]
+
+  financial-batch:
+    <<: *restart
+    # api 와 **같은 이미지**다. 프로파일만 다르다.
+    image: ${REGISTRY}/financial-service:${IMAGE_TAG}
+    volumes:
+      - ${DEMO_SEED_HOST_DIRECTORY:-./infra/seed}:/opt/apseogage/demo-seed:ro
+      - ${DEMO_SEED_ROUTES_HOST_DIRECTORY:-./infra/seed}:/opt/apseogage/demo-seed-routes:ro
+    environment:
+      <<: [*jvm-env, *financial-integration-env]
+      SPRING_PROFILES_ACTIVE: docker,prod,batch
+      APSEOGAGE_TWIN_REFRESH_ENABLED: ${APSEOGAGE_TWIN_REFRESH_ENABLED:-false}
+      AI_INTERNAL_BASE_URL: ${AI_INTERNAL_BASE_URL:-http://ai-service:8000}
+      FINANCIAL_DB_PASSWORD: ${FINANCIAL_DB_PASSWORD:?FINANCIAL_DB_PASSWORD 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+      # 컨테이너 내부 포트를 바꿔 api 와 구분한다. 같은 이미지라 기본값이 8081 이다.
+      FINANCIAL_PORT: 8085
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      # api 가 Flyway 를 먼저 돌려야 한다. batch 는 flyway.enabled=false 이고
+      # ddl-auto=validate 라, 스키마가 없으면 기동에 실패한다.
+      financial-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: ${FINANCIAL_BATCH_MEMORY_LIMIT:-1g}
+    logging: *default-logging
+    networks: [private-network]
+
+  # Simulation Server A — 기본 인스턴스. API + Worker 를 함께 수행한다.
+  simulation-service:
+    <<: *restart
+    image: ${REGISTRY}/simulation-service:${IMAGE_TAG}
+    environment:
+      <<: *jvm-env
+      # api 를 **마지막에** 둔다. worker 프로파일이 뒤에 오면 그쪽 설정이 이긴다.
+      SPRING_PROFILES_ACTIVE: docker,prod,worker,api
+      AUTOMATIC_REEVALUATION_ENABLED: ${AUTOMATIC_REEVALUATION_ENABLED:-false}
+      AUTOMATIC_REEVALUATION_ALLOWED_BUSINESS_IDS: ${AUTOMATIC_REEVALUATION_ALLOWED_BUSINESS_IDS:-}
+      AUTOMATIC_REEVALUATION_CONSUMER_GROUP_ID: ${AUTOMATIC_REEVALUATION_CONSUMER_GROUP_ID:-}
+      AUTOMATIC_REEVALUATION_SERVICE_TOKEN: ${AUTOMATIC_REEVALUATION_SERVICE_TOKEN:-}
+      SIMULATION_DB_PASSWORD: ${SIMULATION_DB_PASSWORD:?SIMULATION_DB_PASSWORD 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+      # 챗봇의 금융 질문이 FIN-I02 로 간다.
+      # 주지 않으면 그 Tool 만 CAPABILITY_NOT_INTEGRATED 로 남는다.
+      FINANCIAL_INTERNAL_BASE_URL: ${FINANCIAL_INTERNAL_BASE_URL:-http://financial-service:8081}
+      # AI-11 챗봇의 AI-I01 Tool 계획 · AI-I02 문장 생성이 이 주소로 간다.
+      # 주지 않으면 두 빈이 없어 모든 질문이 UNAVAILABLE 로 답한다.
+      # Server B(worker 전용)는 챗봇을 서빙하지 않으므로 필요 없다.
+      AI_INTERNAL_BASE_URL: ${AI_INTERNAL_BASE_URL:-http://ai-service:8000}
+      # 챗봇 ALERT_READ(최근 알림)가 NOTI-I01 을 읽는다. 주지 않으면 그 기능만 미연동이다.
+      NOTIFICATION_INTERNAL_BASE_URL: ${NOTIFICATION_INTERNAL_BASE_URL:-http://notification-service:8083}
+      # 서울 상권 OpenAPI 적재 키. 값은 운영 .env 에만 둔다 — 비면 API 적재만 꺼지고 CSV 적재는 된다.
+      # 적재 절차: docs/runbooks/commercial-area-load.md
+      SEOUL_OPEN_DATA_API_KEY: ${SEOUL_OPEN_DATA_API_KEY:-}
+    volumes:
+      # 서울시 상권 CSV(점포·추정매출) 1회 적재용. 읽기 전용이다. 파일이 없으면 CSV 적재만 거절된다.
+      - ${COMMERCIAL_AREA_CSV_HOST_DIRECTORY:-./infra/commercial-area}:/data/commercial-area:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      # Simulation 은 단기 Job 상태를 Redis 에 둔다 (redis-cache SKILL 허용 용도 "공통").
+      # starter-data-redis 가 classpath 에 있으므로 RedisHealthIndicator 가 자동 등록된다 —
+      # redis 보다 먼저 뜨면 health 가 DOWN 이 되어 컨테이너가 unhealthy 로 남는다.
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    logging: *default-logging
+    networks: [private-network]
+
+  # Simulation Server B — 확장 Worker Only.
+  #
+  # 평시에는 뜨지 않는다. 부하 검증·시연 때만 띄운다.
+  #   docker compose -f docker-compose.prod.yml --profile scale up -d simulation-b
+  #   docker compose -f docker-compose.prod.yml stop simulation-b      # 안정화되면 종료
+  #
+  # 확장 판단 지표: Kafka Consumer Lag · CPU · 평균 처리시간.
+  # 자동 판단 체계는 NFR-030(Medium)이라 이번 범위가 아니다 — 사람이 보고 띄운다.
+  #
+  # deploy.sh 는 `-ge` 로 세므로 이걸 켜도(12개) 배포 판정이 깨지지 않는다.
+  # Gateway 집계 Health 에서도 optional 로 등록돼 있어 꺼져 있어도 status 를 떨어뜨리지 않는다.
+  simulation-b:
+    <<: *restart
+    profiles: ["scale"]
+    # Server A 와 **같은 이미지**다. 프로파일만 다르다 (v53: 동일 Image / Worker 전용 모드).
+    image: ${REGISTRY}/simulation-service:${IMAGE_TAG}
+    environment:
+      <<: *jvm-env
+      # worker 만. api 를 주지 않는다 → REST 를 담당하지 않는다.
+      SPRING_PROFILES_ACTIVE: docker,prod,worker
+      AUTOMATIC_REEVALUATION_ENABLED: ${AUTOMATIC_REEVALUATION_ENABLED:-false}
+      AUTOMATIC_REEVALUATION_ALLOWED_BUSINESS_IDS: ${AUTOMATIC_REEVALUATION_ALLOWED_BUSINESS_IDS:-}
+      AUTOMATIC_REEVALUATION_CONSUMER_GROUP_ID: ${AUTOMATIC_REEVALUATION_CONSUMER_GROUP_ID:-}
+      AUTOMATIC_REEVALUATION_SERVICE_TOKEN: ${AUTOMATIC_REEVALUATION_SERVICE_TOKEN:-}
+      FINANCIAL_INTERNAL_BASE_URL: ${FINANCIAL_INTERNAL_BASE_URL:-http://financial-service:8081}
+      SIMULATION_DB_PASSWORD: ${SIMULATION_DB_PASSWORD:?SIMULATION_DB_PASSWORD 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+      # 마이그레이션은 Server A 만 한다. 프로파일 순서에 의존하지 않도록 여기서 못박는다.
+      SPRING_FLYWAY_ENABLED: "false"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      # A 가 Flyway 를 끝낸 뒤에 붙는다.
+      simulation-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    logging: *default-logging
+    # host port 를 열지 않는다. Nginx upstream 에도 넣지 않는다 —
+    # 열면 Gateway 를 우회하는 두 번째 진입점이 되어 NFR-009 를 깬다.
+    networks: [private-network]
+
+  notification-service:
+    <<: *restart
+    image: ${REGISTRY}/notification-service:${IMAGE_TAG}
+    environment:
+      <<: *jvm-env
+      NOTIFICATION_DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD:?NOTIFICATION_DB_PASSWORD 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD 가 필요합니다 (Redis 가 --requirepass 로 뜬다)}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    logging: *default-logging
+    networks: [private-network]
+
+  ai-service:
+    <<: *restart
+    image: ${REGISTRY}/ai-service:${IMAGE_TAG}
+    environment:
+      TZ: Asia/Seoul
+      # 운영은 키를 필수로 건다. 비어 있으면 AI 기능 전체가 503 이 되는데,
+      # 그 상태로 배포되면 사용자가 "AI 를 쓸 수 없습니다"만 보게 된다.
+      LLM_API_KEY: ${LLM_API_KEY:?LLM_API_KEY 가 필요합니다 (.env 또는 배포 환경에서 주입)}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://gms.ssafy.io/gmsapi/api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-2048}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    mem_limit: 384m
+    logging: *default-logging
+    networks: [private-network]
+
+  postgres:
+    <<: *restart
+    image: postgres:17.11
+    environment:
+      TZ: Asia/Seoul
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+      # 03-roles.sh 가 읽는다. 이게 없으면 최초 기동 시 init 이 중단되어
+      # auth_app/financial_app/simulation_app/notification_app 계정이 생기지 않고
+      # 스키마 소유 서비스 4개가 전부 인증 실패한다.
+      #
+      # ⚠ init 스크립트는 **빈 볼륨에서만** 실행된다. 이미 배포된 환경에
+      # auth_app 을 추가하려면 볼륨을 지우고 재기동해야 한다(데이터가 사라진다).
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD 가 필요합니다}
+      FINANCIAL_DB_PASSWORD: ${FINANCIAL_DB_PASSWORD:?FINANCIAL_DB_PASSWORD 가 필요합니다}
+      SIMULATION_DB_PASSWORD: ${SIMULATION_DB_PASSWORD:?SIMULATION_DB_PASSWORD 가 필요합니다}
+      NOTIFICATION_DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD:?NOTIFICATION_DB_PASSWORD 가 필요합니다}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    mem_limit: 768m
+    logging: *default-logging
+    networks: [private-network]
+
+  redis:
+    <<: *restart
+    image: redis:7.4.11
+    command: ["redis-server", "--appendonly", "no", "--requirepass", "${REDIS_PASSWORD}"]
+    environment:
+      TZ: Asia/Seoul
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    mem_limit: 192m
+    logging: *default-logging
+    networks: [private-network]
+
+  kafka:
+    <<: *restart
+    image: apache/kafka:4.1.2
+    environment:
+      TZ: Asia/Seoul
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+      # 운영에는 호스트 리스너가 없다 — 컨테이너끼리만 통신한다
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xmx512m -Xms512m"
+      # 이 줄이 없으면 아래 kafka-data 볼륨은 마운트만 되고 아무도 쓰지 않는다.
+      # 기본 log.dirs 가 /tmp/kafka-logs(컨테이너 쓰기 레이어)라 재배포로 컨테이너를
+      # 다시 만들 때마다 토픽과 **아직 소비되지 않은 이벤트가 사라진다** (2026-09-02 실측).
+      #
+      # 볼륨이 KAFKA_CLUSTER_ID 로 포맷된 뒤 그 값을 바꾸면 cluster id mismatch 로
+      # 기동에 실패한다. .env 의 KAFKA_CLUSTER_ID 를 바꾸려면 볼륨을 먼저 비워야 한다.
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    mem_limit: 896m
+    logging: *default-logging
+    networks: [private-network]
+
+  # Import 원본 저장소 (NFR-027). 로컬과 같은 이미지·같은 구성이다.
+  #
+  # 로컬과 다른 점은 하나뿐이다 — **ports 를 두지 않는다.**
+  # API 9000 · Console 9001 을 호스트에 매핑하면 인터넷에서 업로드 원본 저장소에
+  # 직접 닿는다 (NFR-009, NFR-010 위반). private-network 안에서 minio:9000 으로만 쓴다.
+  minio:
+    <<: *restart
+    # Docker Hub 의 기존 경로가 pull denied 를 반환해 공식 Quay 의 동일 릴리스를 사용한다.
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      TZ: Asia/Seoul
+      MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID 가 필요합니다 (MinIO root user)}
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY 가 필요합니다 (MinIO root password)}
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    mem_limit: 384m
+    logging: *default-logging
+    networks: [private-network]
+
+  # Import 버킷을 최초 1회 만든다. 버킷이 없으면 업로드가 실패한다.
+  # 완료 후 종료하므로 상시 컨테이너 수에 포함되지 않는다.
+  minio-init:
+    image: quay.io/minio/mc:RELEASE.2025-04-16T18-13-26Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Seoul
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${AWS_ACCESS_KEY_ID} ${AWS_SECRET_ACCESS_KEY} &&
+      mc mb --ignore-existing local/${S3_BUCKET_NAME:-apseogage-import} &&
+      mc anonymous set none local/${S3_BUCKET_NAME:-apseogage-import} &&
+      echo 'bucket ready'
+      "
+    restart: "no"
+    logging: *default-logging
+    networks: [private-network]

@@ -1,0 +1,646 @@
+.sim-guide {
+  word-break: keep-all;
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  color: var(--text-title, #171514);
+  font-family: var(--font-ui, sans-serif);
+}
+.sim-guide * {
+  box-sizing: border-box;
+}
+.sim-guide button {
+  font: inherit;
+  cursor: pointer;
+}
+.sim-guide button:focus-visible {
+  outline: 3px solid #4c60d6;
+  outline-offset: 4px;
+}
+.sim-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+}
+.sim-guide-eyebrow {
+  color: var(--brand, #c94d35);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.sim-guide-header h2 {
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  margin: 10px 0 8px;
+}
+.sim-guide-header p {
+  color: var(--text-muted, #77736d);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+.sim-guide-skip,
+.sim-guide-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  flex-shrink: 0;
+  padding: 12px;
+}
+.sim-guide-close {
+  font-size: 30px !important;
+}
+.sim-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line, #dedbd5);
+  border-bottom: 1px solid var(--line, #dedbd5);
+}
+.sim-guide-steps button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-muted, #77736d);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 19px 12px 16px;
+  font-size: 13px;
+}
+.sim-guide-steps button span {
+  font-size: 11px;
+  opacity: 0.65;
+}
+.sim-guide-steps button[aria-current] {
+  border-bottom-color: var(--brand, #c94d35);
+  color: var(--text-title, #171514);
+  font-weight: 700;
+}
+.sim-guide-steps button[aria-current] span {
+  color: var(--brand, #c94d35);
+  opacity: 1;
+}
+.sim-guide-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  padding: 42px 0;
+  align-items: center;
+  min-height: 386px;
+}
+.sim-guide-copy h3 {
+  white-space: pre-line;
+  font-size: 31px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  margin: 14px 0 18px;
+}
+.sim-guide-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text-muted, #77736d);
+  max-width: 380px;
+}
+.sim-guide-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 26px;
+  border-left: 2px solid var(--brand, #c94d35);
+  padding-left: 14px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.sim-guide-tip span {
+  color: var(--text-muted, #77736d);
+}
+.sim-guide-art {
+  background: var(--surface-alt, #f0eee8);
+  min-height: 310px;
+  position: relative;
+  padding: 44px 26px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sim-guide-example {
+  position: absolute;
+  top: 17px;
+  left: 20px;
+  color: #858079;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.sim-guide-cards {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+.sim-guide-card {
+  width: 31%;
+  min-width: 0;
+  background: #fff;
+  padding: 18px 10px;
+  border: 1px solid #d8d4cd;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 0 #e5e1d9;
+}
+.sim-guide-card.card-0 {
+  transform: rotate(-6deg) translateY(12px);
+}
+.sim-guide-card.card-1 {
+  border: 2px solid #c94d35;
+  transform: translateY(-10px);
+  z-index: 1;
+}
+.sim-guide-card.card-2 {
+  transform: rotate(6deg) translateY(12px);
+}
+.sim-guide-card-icon {
+  font-size: 30px;
+}
+.sim-guide-card strong {
+  font-size: 14px;
+}
+.sim-guide-card > span:not(.sim-guide-card-icon) {
+  font-size: 9px;
+  color: #77736d;
+}
+.sim-guide-card b {
+  border-top: 1px solid #e4e0d9;
+  padding-top: 12px;
+  font-size: 10px;
+  color: #c94d35;
+}
+.sim-guide-calendar,
+.sim-guide-result {
+  width: 100%;
+  background: #fff;
+  padding: 22px;
+  border: 1px solid #ddd8cf;
+}
+.sim-guide-calendar-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 26px;
+  font-size: 13px;
+}
+.sim-guide-calendar-title > span {
+  font-size: 10px;
+  color: #77736d;
+}
+.sim-guide-months {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  text-align: center;
+  font-size: 10px;
+  padding-bottom: 12px;
+}
+.sim-guide-grid {
+  min-height: 95px;
+  background: repeating-linear-gradient(
+    to right,
+    #eae7e1 0,
+    #eae7e1 1px,
+    transparent 1px,
+    transparent 16.666%
+  );
+  padding: 12px 0;
+}
+.sim-guide-band {
+  width: 50%;
+  margin-left: 16.666%;
+  background: #d8664e;
+  padding: 10px;
+  font-size: 10px;
+  color: #fff;
+}
+.sim-guide-band.equipment {
+  background: #292724;
+  margin: 10px 0 0 66.666%;
+  width: 33.333%;
+}
+.sim-guide-art-note {
+  display: block;
+  font-size: 10px;
+  color: #77736d;
+  margin-top: 16px;
+  text-align: center;
+}
+.sim-guide-policies {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sim-guide-policies > div {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dedad3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+}
+.sim-guide-policies > div.selected {
+  border: 2px solid #c94d35;
+}
+.sim-guide-policies b {
+  margin-left: auto;
+  color: #c94d35;
+}
+.sim-guide-result > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sim-guide-result strong {
+  font-size: 15px;
+}
+.sim-guide-result > div:first-child > span {
+  color: #77736d;
+  font-size: 10px;
+}
+.sim-guide-bars {
+  height: 115px;
+  border-bottom: 1px solid #dedad3;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.sim-guide-bars span {
+  flex: 1;
+  background: #aaa59c;
+}
+.sim-guide-bars span:last-child {
+  background: #c94d35;
+}
+.sim-guide-result-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-top: 14px;
+}
+.sim-guide-result-footer b {
+  color: #c94d35;
+}
+.sim-guide-footer {
+  border-top: 1px solid var(--line, #dedbd5);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+.sim-guide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.sim-guide-progress {
+  display: flex;
+  gap: 4px;
+}
+.sim-guide-progress button {
+  border: 0;
+  background: transparent;
+  padding: 16px 4px;
+  cursor: pointer;
+}
+.sim-guide-progress button span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: #d8d4ce;
+  transition: background 0.2s;
+}
+.sim-guide-progress button[aria-current] span {
+  background: var(--brand, #c94d35);
+}
+.sim-guide-playback-note,
+.sim-guide-entry-note {
+  color: var(--text-muted, #77736d);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.sim-guide-playback-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+.sim-guide-entry-note {
+  margin-top: 22px;
+}
+.sim-guide-paging .sim-guide-pause {
+  width: auto;
+  padding: 0 12px;
+  font-size: 12px;
+}
+.sim-guide-start:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sim-guide-paging {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+.sim-guide-paging > span > span {
+  color: #88837c;
+}
+.sim-guide-paging button {
+  background: none;
+  border: 1px solid #dedbd5;
+  width: 38px;
+  height: 38px;
+  color: inherit;
+}
+.sim-guide-paging button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.sim-guide-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background: #171514;
+  color: #fff;
+  border: 1px solid #171514;
+  padding: 17px 26px;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+.sim-guide-review {
+  max-width: 960px;
+}
+@media (max-width: 760px) {
+  .sim-guide-header {
+    gap: 8px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sim-guide-header h2 {
+    font-size: 22px;
+  }
+  .sim-guide-skip {
+    font-size: 12px !important;
+    padding: 8px 0;
+  }
+  .sim-guide-steps button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 2px;
+    font-size: 10px;
+  }
+  .sim-guide-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 0;
+  }
+  .sim-guide-copy h3 {
+    font-size: 27px;
+  }
+  .sim-guide-copy p {
+    max-width: none;
+  }
+  .sim-guide-art {
+    min-height: 260px;
+  }
+  .sim-guide-footer {
+    flex-wrap: wrap;
+  }
+  .sim-guide-start {
+    gap: 20px;
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.sim-guide-viewport {
+  overflow: hidden;
+  border-top: 1px solid var(--line, #dedbd5);
+}
+.sim-guide-slide {
+  animation: simGuideSweep 0.65s cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+@keyframes simGuideSweep {
+  from {
+    opacity: 0;
+    transform: translateX(65px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-guide-slide {
+    animation: none;
+  }
+}
+
+/* Prototype SimIntro: centered scene, calm copy, compact navigation and one CTA. */
+.sim-guide-centered {
+  max-width: 760px;
+  padding: 12px 0 28px;
+}
+.sim-guide-centered .sim-guide-header {
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 12px;
+  position: relative;
+}
+.sim-guide-centered .sim-guide-header h2 {
+  font-size: 20px;
+  margin-top: 8px;
+}
+.sim-guide-centered .sim-guide-header p {
+  max-width: 480px;
+  font-size: 13px;
+}
+.sim-guide-centered .sim-guide-close {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.sim-guide-centered .sim-guide-viewport {
+  border: 0;
+}
+.sim-guide-centered .sim-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 16px 12px;
+  min-height: 0;
+}
+.sim-guide-centered .sim-guide-art {
+  order: -1;
+  width: min(100%, 420px);
+  height: 220px;
+  min-height: 220px;
+  box-sizing: border-box;
+  background: transparent;
+  padding: 22px 12px;
+  overflow: visible;
+}
+.sim-guide-centered .sim-guide-example {
+  display: none;
+}
+.sim-guide-centered .sim-guide-card {
+  box-shadow: 0 5px 0 #f0ede7;
+  padding: 14px 10px;
+  gap: 10px;
+}
+.sim-guide-centered .sim-guide-copy {
+  text-align: center;
+  max-width: 540px;
+  min-height: 120px;
+}
+.sim-guide-centered .sim-guide-copy h3 {
+  font-size: 26px;
+  white-space: normal;
+  margin: 10px 0 12px;
+  line-height: 1.4;
+}
+.sim-guide-centered .sim-guide-copy p {
+  max-width: 520px;
+  margin: auto;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.sim-guide-centered .sim-guide-tip {
+  border: 0;
+  padding: 0;
+  margin: 16px auto 0;
+  max-width: 480px;
+  gap: 4px;
+}
+.sim-guide-centered .sim-guide-tip b {
+  color: #6e675f;
+  font-size: 11px;
+}
+.sim-guide-centered .sim-guide-tip span {
+  font-size: 12px;
+}
+.sim-guide-centered .sim-guide-footer {
+  border: 0;
+  padding-top: 0;
+  flex-direction: column;
+  gap: 18px;
+}
+.sim-guide-centered .sim-guide-controls {
+  justify-content: center;
+  gap: 4px 16px;
+}
+.sim-guide-centered .sim-guide-progress {
+  gap: 2px;
+}
+.sim-guide-centered .sim-guide-progress button {
+  padding: 16px 7px;
+}
+.sim-guide-centered .sim-guide-progress button span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+.sim-guide-centered .sim-guide-progress button[aria-current] span {
+  background: #171514;
+  transform: scale(1.4);
+}
+.sim-guide-centered .sim-guide-paging {
+  gap: 6px;
+}
+.sim-guide-centered .sim-guide-paging button {
+  border: 0;
+  width: 34px;
+  height: 34px;
+  color: #77736d;
+  cursor: pointer;
+}
+.sim-guide-centered .sim-guide-paging .sim-guide-pause {
+  width: auto;
+}
+.sim-guide-centered .sim-guide-playback-note {
+  text-align: center;
+  font-size: 11px;
+}
+.sim-guide-centered .sim-guide-start {
+  width: min(100%, 380px);
+  padding: 17px 22px;
+  box-sizing: border-box;
+}
+.sim-guide-entry-note {
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .sim-guide-centered {
+    padding-top: 0;
+  }
+  .sim-guide-centered .sim-guide-header h2 {
+    font-size: 18px;
+  }
+  .sim-guide-centered .sim-guide-header p {
+    max-width: 300px;
+  }
+  .sim-guide-centered .sim-guide-body {
+    padding-inline: 0;
+    gap: 12px;
+  }
+  .sim-guide-centered .sim-guide-copy {
+    min-height: 165px;
+  }
+  .sim-guide-centered .sim-guide-copy h3 {
+    font-size: 23px;
+  }
+  .sim-guide-centered .sim-guide-copy p {
+    font-size: 14px;
+  }
+  .sim-guide-centered .sim-guide-art {
+    height: 245px;
+    min-height: 245px;
+    padding-inline: 4px;
+  }
+  .sim-guide-centered .sim-guide-footer {
+    align-items: center;
+  }
+  .sim-guide-centered .sim-guide-start {
+    flex: none;
+    justify-content: space-between;
+  }
+}
+
+.sim-guide-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.sim-guide-arrow {
+  border: 0;
+  background: transparent;
+  color: #77736d;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.sim-guide-arrow:hover {
+  color: #171514;
+}

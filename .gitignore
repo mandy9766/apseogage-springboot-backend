@@ -1,0 +1,258 @@
+# ============================================================
+# 앞서가게 (S15P21A308) — .gitignore
+# 스택: Java 21 / Spring Boot 4 / Gradle Wrapper(Groovy)
+#       Python 3.12 / FastAPI · Docker Compose v2 · Jenkins
+# ============================================================
+
+
+# ------------------------------------------------------------
+# AI Agent 로컬 설정 — 팀 공유 대상 아님
+# 팀이 공유하는 규칙 본문은 docs/harness/ 에 있고 그쪽은 추적한다.
+# ------------------------------------------------------------
+.claude/
+.agents/
+CLAUDE.md
+AGENTS.md
+.cursor/
+.aider*
+.windsurfrules
+.github/copilot-instructions.md
+
+
+# ------------------------------------------------------------
+# 개인 문서 — 저장소에 올리지 않는다
+# ------------------------------------------------------------
+privateDocs/
+
+
+# ------------------------------------------------------------
+# Secret / 환경변수  ※ .env.example 은 반드시 추적한다
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.truststore
+credentials.json
+service-account*.json
+application-secret.yml
+application-secret.yaml
+
+# application-local.yml 은 무시하지 않는다.
+#
+# 흔한 Spring 관례는 이 파일을 무시하는 것이다. 보통 개인 비밀번호가 들어가기 때문이다.
+# 우리 구조는 다르다 — 접속 정보만 있고 비밀번호는 ${EDGE_DB_PASSWORD} 로 참조만 한다.
+# 값은 .env 에 있고 .env 는 무시된다.
+#
+# 이걸 무시하면 팀원이 clone 후 IDE 로 앱을 띄울 수 없다.
+# 우리 로컬 개발 방식이 "인프라만 Docker, 앱은 IDE(SPRING_PROFILES_ACTIVE=local)" 이므로
+# 이 파일이 없으면 개발을 시작할 수 없다.
+
+
+# ------------------------------------------------------------
+# Java / Gradle
+#   gradlew, gradlew.bat, gradle/wrapper/** 는 반드시 커밋한다.
+#   (아래 *.jar 규칙이 gradle-wrapper.jar 를 삼키지 않도록 예외 처리)
+# ------------------------------------------------------------
+build/
+out/
+bin/
+.gradle/
+gradle-app.setting
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+!gradle/wrapper/*.jar
+
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# 테스트 · 커버리지 리포트
+**/build/reports/
+**/build/test-results/
+.jacoco/
+*.exec
+
+
+# ------------------------------------------------------------
+# Python / FastAPI (ai/ai-service)
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 가상환경
+.venv/
+venv/
+ENV/
+env/
+# .python-version 은 버전 핀 파일이므로 커밋한다 (.nvmrc 와 동일 목적)
+
+# 테스트 · 캐시
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+
+# ------------------------------------------------------------
+# Frontend (frontend/) — 스택 확정 전 공통 항목
+# ------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+
+dist/
+.next/
+.nuxt/
+.svelte-kit/
+.vite/
+.turbo/
+.parcel-cache/
+storybook-static/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+
+# ------------------------------------------------------------
+# Docker / Infra / 운영
+# ------------------------------------------------------------
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# 컨테이너 볼륨이 로컬에 바인드될 때 생기는 데이터
+infra/**/data/
+infra/**/volumes/
+**/pgdata/
+**/kafka-data/
+**/redis-data/
+**/jenkins_home/
+
+# Nginx 인증서 — 서버에서 발급하고 커밋하지 않는다
+infra/nginx/certs/
+infra/nginx/ssl/
+*.crt
+*.csr
+
+# Terraform (도입 시)
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+
+
+# ------------------------------------------------------------
+# 로그 / 임시 파일
+# ------------------------------------------------------------
+logs/
+*.log
+!**/src/**/*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+
+# ------------------------------------------------------------
+# 업로드 원본 — 원본은 S3, 로컬 사본은 커밋 금지
+# 골든 데이터셋 fixture 는 예외로 추적한다 (FR-BT-001)
+# ------------------------------------------------------------
+uploads/
+imports/
+*.local.csv
+*.local.xlsx
+!**/src/test/resources/**
+!**/fixtures/**
+
+
+# ------------------------------------------------------------
+# 외부 연동 API 명세 원문 — 발급처 보안 정책상 비공개, 로컬 배치
+# docs/integration/reference/ 에 직접 배치 (open-issues.md 참고)
+# ------------------------------------------------------------
+docs/integration/reference/
+
+
+# ------------------------------------------------------------
+# IDE
+# ------------------------------------------------------------
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code — 팀 공유 설정만 예외로 추적
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+
+
+# ------------------------------------------------------------
+# OS
+# ------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# 서울시 상권 CSV (docs/runbooks/commercial-area-load.md) — 공개 원자료지만 수백 MB 다
+# ------------------------------------------------------------
+infra/commercial-area/

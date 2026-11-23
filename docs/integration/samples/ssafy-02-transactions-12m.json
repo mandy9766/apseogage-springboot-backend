@@ -1,0 +1,127 @@
+{
+  "Header" : {
+    "responseCode" : "H0000",
+    "responseMessage" : "정상처리 되었습니다.",
+    "apiName" : "inquireTransactionHistoryList",
+    "transmissionDate" : "20260909",
+    "transmissionTime" : "105620",
+    "institutionCode" : "00100",
+    "apiKey" : "****",
+    "apiServiceCode" : "inquireTransactionHistoryList",
+    "institutionTransactionUniqueNo" : "20260909105620112045"
+  },
+  "REC" : {
+    "totalCount" : "10",
+    "list" : [ {
+      "transactionUniqueNo" : "191618",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095220",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "500000",
+      "transactionAfterBalance" : "500000",
+      "transactionSummary" : "PoC probe string",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191620",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095327",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "500000",
+      "transactionAfterBalance" : "1000000",
+      "transactionSummary" : "PoC A입금 0",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191622",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095328",
+      "transactionType" : "2",
+      "transactionTypeName" : "출금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "120000",
+      "transactionAfterBalance" : "880000",
+      "transactionSummary" : "PoC A출금 0",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191624",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095328",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "510000",
+      "transactionAfterBalance" : "1390000",
+      "transactionSummary" : "PoC A입금 1",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191626",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095328",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "520000",
+      "transactionAfterBalance" : "1910000",
+      "transactionSummary" : "PoC A입금 2",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191628",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095328",
+      "transactionType" : "2",
+      "transactionTypeName" : "출금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "120000",
+      "transactionAfterBalance" : "1790000",
+      "transactionSummary" : "PoC A출금 2",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191630",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095328",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "530000",
+      "transactionAfterBalance" : "2320000",
+      "transactionSummary" : "PoC A입금 3",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191632",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095329",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "540000",
+      "transactionAfterBalance" : "2860000",
+      "transactionSummary" : "PoC A입금 4",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191634",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095329",
+      "transactionType" : "2",
+      "transactionTypeName" : "출금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "120000",
+      "transactionAfterBalance" : "2740000",
+      "transactionSummary" : "PoC A출금 4",
+      "transactionMemo" : ""
+    }, {
+      "transactionUniqueNo" : "191636",
+      "transactionDate" : "20260909",
+      "transactionTime" : "095329",
+      "transactionType" : "1",
+      "transactionTypeName" : "입금",
+      "transactionAccountNo" : "",
+      "transactionBalance" : "550000",
+      "transactionAfterBalance" : "3290000",
+      "transactionSummary" : "PoC A입금 5",
+      "transactionMemo" : ""
+    } ]
+  }
+}

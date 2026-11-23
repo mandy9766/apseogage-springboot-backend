@@ -1,0 +1,44 @@
+{
+  "Header" : {
+    "responseCode" : "H0000",
+    "responseMessage" : "정상처리 되었습니다.",
+    "apiName" : "inquireDemandDepositAccountList",
+    "transmissionDate" : "20260909",
+    "transmissionTime" : "105620",
+    "institutionCode" : "00100",
+    "apiKey" : "****",
+    "apiServiceCode" : "inquireDemandDepositAccountList",
+    "institutionTransactionUniqueNo" : "20260909105620332175"
+  },
+  "REC" : [ {
+    "bankCode" : "001",
+    "bankName" : "한국은행",
+    "userName" : "****",
+    "accountNo" : "0012********3603",
+    "accountName" : "한국은행 수시입출금 상품",
+    "accountTypeCode" : "1",
+    "accountTypeName" : "수시입출금",
+    "accountCreatedDate" : "20260909",
+    "accountExpiryDate" : "20310909",
+    "dailyTransferLimit" : "500000000",
+    "oneTimeTransferLimit" : "100000000",
+    "accountBalance" : "3290000",
+    "lastTransactionDate" : "20260909",
+    "currency" : "KRW"
+  }, {
+    "bankCode" : "001",
+    "bankName" : "한국은행",
+    "userName" : "****",
+    "accountNo" : "0013********8074",
+    "accountName" : "한국은행 수시입출금 상품",
+    "accountTypeCode" : "1",
+    "accountTypeName" : "수시입출금",
+    "accountCreatedDate" : "20260909",
+    "accountExpiryDate" : "20310909",
+    "dailyTransferLimit" : "500000000",
+    "oneTimeTransferLimit" : "100000000",
+    "accountBalance" : "1680006",
+    "lastTransactionDate" : "20260909",
+    "currency" : "KRW"
+  } ]
+}

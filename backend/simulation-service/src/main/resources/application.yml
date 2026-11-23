@@ -1,0 +1,215 @@
+# ── 로그 추적 (S15P21A308-341) ──────────────────────────────
+#
+# RequestIdFilter 가 MDC 에 requestId 를 넣지만, 그것만으로는 로그에 나오지 않는다.
+# Spring Boot 기본 콘솔 패턴은 MDC 를 출력하지 않고, micrometer-tracing 이 없어
+# correlation 패턴도 비어 있다. 이 설정이 없으면 감사 로그에서 요청을 특정할 수
+# 없다 — BE-037 완료 기준 "호출·출처·버전·성공·실패를 requestId 로 추적" 이 바로 이것이다.
+#
+# correlation 을 쓰는 이유: Boot 가 기본 패턴 안의 정해진 자리에 끼워 넣으므로
+# 전체 패턴을 복사해 유지보수할 필요가 없다. Boot 가 패턴을 바꿔도 따라간다.
+#
+# 값이 없을 때 빈 문자열이 아니라 `-` 를 찍는다. 빈 칸이면 "필터를 안 탄 로그"와
+# "ID 가 비어 있는 로그"를 구분할 수 없다.
+logging:
+  pattern:
+    correlation: "[${spring.application.name:-},%X{requestId:--}] "
+
+spring:
+  application:
+    name: simulation-service
+  jackson:
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+
+  # DataSource 접속 정보(url/username/password)는 프로파일별 파일에만 둔다.
+  # 여기에는 환경이 달라져도 같아야 하는 값만 둔다 — 그래야 테스트가 운영과 같은 설정을 검증한다.
+  datasource:
+    hikari:
+      pool-name: simulation-service-pool
+      # 배포 단위 6개 x 8 = 48 (Simulation Server B 를 켜면 7개 x 8 = 56).
+      # 스키마 소유 서비스는 4개지만 Financial(api/batch) 과 Simulation(A/B) 은
+      # 배포 단위가 2개씩이라 같은 계정으로 풀도 2개가 뜬다.
+      # PostgreSQL max_connections=100 (기본값) 대비 여유를 남긴다.
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-timeout: 10000
+
+  kafka:
+    consumer:
+      # Consumer Group 명명: {service}-{purpose}-{live|replay}
+      # Replay 를 돌릴 때는 별도 그룹(simulation-twin-replay)을 써서
+      # Live 처리의 offset 을 건드리지 않는다.
+      group-id: simulation-twin-live
+      auto-offset-reset: earliest
+      # 수동 커밋. 자동 커밋은 "처리 전에 커밋" 이 되어 장애 시 이벤트를 잃는다.
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+
+  flyway:
+    # 이 서비스는 자기 Schema 만 마이그레이션한다 (CLAUDE.md 6 Data Ownership).
+    schemas: simulation
+    default-schema: simulation
+    # 4개 서비스가 같은 DB 를 쓴다. 히스토리 테이블을 공유하면
+    # 각자 V1 을 올릴 때 버전 번호가 충돌한다. 서비스별로 분리한다.
+    table: flyway_schema_history_simulation
+    # 스키마는 infra/postgres/init/02-schema.sql 이 미리 만든다.
+    # Flyway 가 만들게 두면 소유자·권한이 우리가 정한 것과 달라진다.
+    create-schemas: false
+    baseline-on-migrate: false
+    # 적용된 Migration 을 고치면 여기서 걸린다. 끄지 않는다.
+    validate-on-migrate: true
+
+  jpa:
+    # 영속성 컨텍스트를 요청 끝까지 열어두지 않는다.
+    # 열어두면 Presentation 계층에서 Lazy 로딩이 일어나 N+1 과 커넥션 점유가 숨는다.
+    open-in-view: false
+    hibernate:
+      # Schema 는 Flyway 가 만든다. Hibernate 가 손대지 못하게 한다.
+      #
+      # validate 는 스키마를 **만들거나 고치지 않는다.** 기동 시 엔티티와 실제 테이블이
+      # 맞는지 대조만 하고, 어긋나면 기동을 거부한다. 소유자는 여전히 Flyway 다.
+      #
+      # none 이 아니라 validate 인 이유:
+      # 롤백으로 "스키마가 앞선" 상태가 되면(예: 배포 N 이 DROP COLUMN 후 N-1 로 롤백)
+      # none 은 그것을 감지하지 못한다. Flyway 도 미래 버전을 경고로만 처리하고,
+      # Health 는 SELECT 1 이라 엔티티 쿼리를 하지 않는다.
+      # 그러면 deploy.sh 가 "롤백 성공" 을 보고하는데 실제로는 깨져 있다 (2026-09-01 실측).
+      #
+      # 이 프로젝트는 금액을 계산한다. 조용히 틀린 값을 내는 것보다
+      # 명확히 기동에 실패해서 사람이 개입하는 편이 낫다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # 이 서비스는 자기 Schema 만 본다 (CLAUDE.md 6 Data Ownership).
+        default_schema: simulation
+        jdbc:
+          time_zone: Asia/Seoul
+
+apseogage:
+  automatic-reevaluation:
+    service-token: ${AUTOMATIC_REEVALUATION_SERVICE_TOKEN:}
+  # Automatic Twin-triggered reevaluation requires separate opt-in and an authenticated actor contract.
+  reevaluation:
+    automatic:
+      enabled: ${AUTOMATIC_REEVALUATION_ENABLED:false}
+      allowed-business-ids: ${AUTOMATIC_REEVALUATION_ALLOWED_BUSINESS_IDS:}
+      consumer-group-id: ${AUTOMATIC_REEVALUATION_CONSUMER_GROUP_ID:}
+  # Worker 실행 (Spec 2026-09-09-inf-004, 계약 §INF-004 Lease·Timeout·취소).
+  # 승인된 초기값이다. 성능 측정 후 환경변수로 조정한다 — 코드 상수로 박지 않는다.
+  job:
+    heartbeat-interval: ${JOB_HEARTBEAT_INTERVAL:10s}
+    lease-duration: ${JOB_LEASE_DURATION:30s}
+    max-attempts: ${JOB_MAX_ATTEMPTS:3}
+    simulation-timeout: ${JOB_SIMULATION_TIMEOUT:60s}
+    # Job 하드 마감 70초 = 탐색 60초 + 저장 유예 10초 (2026-09-21 사용자 결정).
+    #
+    # 예전에는 60초 하나였고 그것을 AI 축소(최대 20초, AI-I04)와 전수 탐색(나머지 40초)이
+    # 나눠 썼다. 축소를 Backend 로 옮기면서(1초 미만) 탐색이 60초를 통째로 쓰게 됐고,
+    # 그 결과 탐색이 BEST_SO_FAR 를 들고 돌아온 순간 이미 마감이라 저장도 못 하고
+    # JOB_EXECUTION_TIMEOUT 으로 죽었다 — 설계상 정상인 부분 결과가 버려졌다.
+    # 그래서 저장 몫을 명시적으로 떼어 둔다.
+    optimization-timeout: ${JOB_OPTIMIZATION_TIMEOUT:70s}
+    # 탐색이 쓰지 않고 남겨 두는 몫. 1등 후보 평가 + 추천안/개선안 재평가 + DB 쓰기가 여기서 돈다.
+    optimization-persistence-margin: ${JOB_OPTIMIZATION_PERSISTENCE_MARGIN:10s}
+    # QA-009 — simulation-timeout 을 재사용하지 않는다. simulation-job-contract.md 가
+    # "Backtest timeout 은 별도 환경설정으로 분리하고 9→3 기준 실측 전 다른 작업의 값을
+    # 재사용하지 않는다"고 정했다. 120초는 실측 전 임시값이다.
+    backtest-timeout: ${JOB_BACKTEST_TIMEOUT:120s}
+    worker-threads: ${JOB_WORKER_THREADS:4}
+    # pool: 전용 스레드 풀 (기본) / direct: 호출 스레드에서 즉시 (테스트)
+    executor: pool
+  # Financial 의 주소. 두 계약이 같은 값을 쓴다 (.env.example 참조).
+  #   FIN-I01 Twin Snapshot   — RestTwinSnapshotClient (Worker)
+  #   FIN-I02 챗봇 금융 조회  — StoreFinancialReadTool
+  #
+  # 값이 비면 StoreFinancialReadTool 빈이 만들어지지 않고 게이트가
+  # CAPABILITY_NOT_INTEGRATED 로 안내한다 (@ConditionalOnExpression).
+  # compose private-network 안에서는 항상 이 주소가 유효하므로 기본값을 채워 둔다.
+  financial:
+    base-url: ${FINANCIAL_INTERNAL_BASE_URL:http://financial-service:8081}
+  # AI Service 의 주소. AI-11 챗봇의 두 단계가 이 값을 쓴다.
+  #   AI-I01 Tool 계획 — AiServiceAnswerPlanner
+  #   AI-I02 문장 생성 — AiServiceAnswerNarrator
+  #
+  # 값이 비면 두 빈이 만들어지지 않고 챗봇은 UNAVAILABLE + 조회한 수치로 답한다
+  # (OQ-016). 판정은 @ConditionalOnExpression 이 값의 공백 여부로 한다 —
+  # @ConditionalOnProperty 는 빈 문자열을 "설정됨" 으로 본다.
+  #
+  # financial 과 달리 기본 주소를 채우지 않는다. AI Service 가 뜨지 않은 환경에서
+  # 주소만 있으면 매 질문이 8s + 20s 타임아웃을 기다린 뒤에야 UNAVAILABLE 이 된다.
+  # 미설정을 곧 미연동으로 떨어뜨리는 편이 빠르고 정확하다.
+  ai:
+    base-url: ${AI_INTERNAL_BASE_URL:}
+  # Notification 의 주소. 챗봇 ALERT_READ 가 NOTI-I01(최근 알림)을 읽는다 (Spec 2026-09-26 C2).
+  # 값이 비면 AlertReadTool 빈이 없고 그 기능만 CAPABILITY_NOT_INTEGRATED 다.
+  # ai 와 같은 이유로 기본 주소를 채우지 않는다 — 뜨지 않은 서비스를 매 질문 기다리지 않는다.
+  notification:
+    base-url: ${NOTIFICATION_INTERNAL_BASE_URL:}
+  # AI-010-2 외부 상권 근거 (Spec 2026-09-16-commercial-area-external-source).
+  #
+  # seoul-api-key 는 적재 경로(SeoulCommercialAreaLoader)에서만 쓴다. 챗봇 조회 경로는
+  # 우리 테이블만 읽으므로 이 값이 없어도 동작한다 — 자료가 비어 있을 뿐이고
+  # 그건 NO_DATA_AVAILABLE 이다. 값이 비면 적재 빈이 만들어지지 않는다.
+  #
+  # 키 값을 여기에 쓰지 않는다 (CLAUDE.md §9). .env 로만 넣는다.
+  commercial-area:
+    seoul-api-key: ${SEOUL_OPEN_DATA_API_KEY:}
+    seoul-base-url: ${SEOUL_OPEN_DATA_BASE_URL:http://openapi.seoul.go.kr:8088}
+    # 자료를 오래됐다고 볼 기준. 서울시 자료는 분기 갱신인데 공개가 2~3분기 지연되므로
+    # 1~2 로 잡으면 정상 자료가 항상 STALE 이 되어 경고가 의미를 잃는다.
+    stale-after-quarters: ${COMMERCIAL_AREA_STALE_AFTER_QUARTERS:3}
+    # OpenAPI 가 막혔을 때 쓰는 서울시 CSV 두 개(점포·추정매출)를 읽을 디렉터리.
+    # 요청은 경로를 받지 않는다 — 이 디렉터리의 고정 파일명만 읽는다 (runbook commercial-area-load).
+    csv-dir: ${COMMERCIAL_AREA_CSV_DIR:/data/commercial-area}
+  # 자동 배치 탐색 용량 (Spec 2026-09-18-optimization-search-capacity §3).
+  # n-max 하나가 축소 여부를 가른다 — 접수 상한·목표치로 나눠 둘 이유가 없다.
+  #   N <= n-max            → AI 를 부르지 않고 바로 완전탐색
+  #   N >  n-max            → AI(AI-I04)에게 "n-max 이하로 줄여라"
+  #   축소 후에도 > n-max   → 거절하지 않는다. 그대로 전수 탐색하고 예산이 다하면 BEST_SO_FAR
+  # 2026-09-18 실측(카드 15장 / 카드당 효과 2개): 40초 1,021,670 개 · 60초 2,584,124 개 평가.
+  # Job 예산이 60초이므로 100만은 약 25~40초에 완주한다. 효과가 무거우면 처리량이 떨어지므로
+  # 무게별 재측정 뒤 조정한다. 벤치마크 전 값이 아니라 실측값이다.
+  optimization:
+    n-max: ${OPTIMIZATION_N_MAX:1000000}
+    # 다양성 하한 — 이 밑으로는 줄이지 않는다(AI-003).
+    n-floor: ${OPTIMIZATION_N_FLOOR:20}
+
+server:
+  port: ${SIMULATION_PORT:8082}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      # metrics 를 함께 연다 — Worker 큐·복구 지표를 읽을 곳이 여기뿐이다 (계약 §INF-004 관측성).
+      # 등록만 하고 노출하지 않으면 아무도 못 본다.
+      #
+      # env / heapdump / beans 와 다르다: 이쪽은 시크릿·힙 내용을 담지만
+      # metrics 는 카운터·게이지 숫자이고, 식별자를 label 로 쓰지 않아 사업장 정보도 새지 않는다.
+      # 외부 노출은 Nginx 가 /actuator/ 를 deny all 로 막는다 (infra/nginx/nginx.conf).
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Phase 2 에서 추가할 것 (지금 넣으면 인프라가 없어 기동 실패한다)
+#   spring.datasource.*  / spring.data.redis.*  / spring.kafka.*
+
+# API 문서 — 기본은 켜두고 운영 프로파일에서 끈다
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  # 이 서비스는 외부 진입점이 아니다. 가진 API 는 서비스 간 전용인 /internal/** 뿐이므로
+  # 그것을 명세에 담는다.
+  #
+  # gateway-api 는 반대로 /api/** 만 담는다 — 그쪽은 프론트와의 계약이고
+  # frontend/src/api/schema.d.ts 가 그 명세에서 생성되기 때문이다.
+  # 두 서비스의 paths-to-match 를 같게 맞추지 않는다.
+  paths-to-match: /internal/**

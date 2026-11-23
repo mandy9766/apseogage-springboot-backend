@@ -1,0 +1,220 @@
+{
+  "months": [
+    {
+      "month": "2024-09",
+      "netSales": 17556500,
+      "cashIn": 14409574,
+      "cashOut": 11080000,
+      "cardApproved": 5384800,
+      "cardCount": 19,
+      "operatingClosing": 19329574
+    },
+    {
+      "month": "2024-10",
+      "netSales": 17500700,
+      "cashIn": 18261566,
+      "cashOut": 16894800,
+      "cardApproved": 5384800,
+      "cardCount": 19,
+      "operatingClosing": 20696340
+    },
+    {
+      "month": "2024-11",
+      "netSales": 16514100,
+      "cashIn": 16373945,
+      "cashOut": 16464800,
+      "cardApproved": 5191000,
+      "cardCount": 19,
+      "operatingClosing": 20605485
+    },
+    {
+      "month": "2024-12",
+      "netSales": 16053100,
+      "cashIn": 15149609,
+      "cashOut": 16461000,
+      "cardApproved": 4947800,
+      "cardCount": 19,
+      "operatingClosing": 19294094
+    },
+    {
+      "month": "2025-01",
+      "netSales": 15781700,
+      "cashIn": 17156102,
+      "cashOut": 16797800,
+      "cardApproved": 4902200,
+      "cardCount": 19,
+      "operatingClosing": 19652396
+    },
+    {
+      "month": "2025-02",
+      "netSales": 12023800,
+      "cashIn": 12019670,
+      "cashOut": 16172200,
+      "cardApproved": 3891400,
+      "cardCount": 19,
+      "operatingClosing": 15499866
+    },
+    {
+      "month": "2025-03",
+      "netSales": 16921300,
+      "cashIn": 15572332,
+      "cashOut": 14971400,
+      "cardApproved": 5236600,
+      "cardCount": 19,
+      "operatingClosing": 16100798
+    },
+    {
+      "month": "2025-04",
+      "netSales": 17200300,
+      "cashIn": 18131652,
+      "cashOut": 16746600,
+      "cardApproved": 5294200,
+      "cardCount": 21,
+      "operatingClosing": 17485850
+    },
+    {
+      "month": "2025-05",
+      "netSales": 19220700,
+      "cashIn": 18320573,
+      "cashOut": 16374200,
+      "cardApproved": 5810400,
+      "cardCount": 19,
+      "operatingClosing": 19432223
+    },
+    {
+      "month": "2025-06",
+      "netSales": 19134900,
+      "cashIn": 19285777,
+      "cashOut": 17890400,
+      "cardApproved": 5764800,
+      "cardCount": 19,
+      "operatingClosing": 19827600
+    },
+    {
+      "month": "2025-07",
+      "netSales": 21565400,
+      "cashIn": 22051690,
+      "cashOut": 18349800,
+      "cardApproved": 6338600,
+      "cardCount": 19,
+      "operatingClosing": 23529490
+    },
+    {
+      "month": "2025-08",
+      "netSales": 21600300,
+      "cashIn": 20707826,
+      "cashOut": 17493600,
+      "cardApproved": 6338600,
+      "cardCount": 19,
+      "operatingClosing": 26743716
+    },
+    {
+      "month": "2025-09",
+      "netSales": 18341300,
+      "cashIn": 18064663,
+      "cashOut": 17418600,
+      "cardApproved": 5673600,
+      "cardCount": 19,
+      "operatingClosing": 27389779
+    },
+    {
+      "month": "2025-10",
+      "netSales": 18728400,
+      "cashIn": 20372826,
+      "cashOut": 17183600,
+      "cardApproved": 5719200,
+      "cardCount": 19,
+      "operatingClosing": 30579005
+    },
+    {
+      "month": "2025-11",
+      "netSales": 18363600,
+      "cashIn": 17077652,
+      "cashOut": 16799200,
+      "cardApproved": 6023600,
+      "cardCount": 20,
+      "operatingClosing": 30857457
+    },
+    {
+      "month": "2025-12",
+      "netSales": 16883200,
+      "cashIn": 18131071,
+      "cashOut": 17293600,
+      "cardApproved": 5236600,
+      "cardCount": 19,
+      "operatingClosing": 31694928
+    },
+    {
+      "month": "2026-01",
+      "netSales": 16929300,
+      "cashIn": 16340667,
+      "cashOut": 17086600,
+      "cardApproved": 5236600,
+      "cardCount": 19,
+      "operatingClosing": 30948995
+    },
+    {
+      "month": "2026-02",
+      "netSales": 13980500,
+      "cashIn": 13884547,
+      "cashOut": 16506600,
+      "cardApproved": 4419600,
+      "cardCount": 19,
+      "operatingClosing": 28326942
+    },
+    {
+      "month": "2026-03",
+      "netSales": 17584500,
+      "cashIn": 16382705,
+      "cashOut": 15499600,
+      "cardApproved": 5494800,
+      "cardCount": 19,
+      "operatingClosing": 29210047
+    },
+    {
+      "month": "2026-04",
+      "netSales": 18348300,
+      "cashIn": 19254181,
+      "cashOut": 17004800,
+      "cardApproved": 5793600,
+      "cardCount": 19,
+      "operatingClosing": 31459428
+    },
+    {
+      "month": "2026-05",
+      "netSales": 20511500,
+      "cashIn": 19462573,
+      "cashOut": 16873600,
+      "cardApproved": 6377400,
+      "cardCount": 19,
+      "operatingClosing": 34048401
+    },
+    {
+      "month": "2026-06",
+      "netSales": 19910400,
+      "cashIn": 19096626,
+      "cashOut": 17457400,
+      "cardApproved": 7278600,
+      "cardCount": 20,
+      "operatingClosing": 35687627
+    },
+    {
+      "month": "2026-07",
+      "netSales": 23170700,
+      "cashIn": 24682735,
+      "cashOut": 19013600,
+      "cardApproved": 6961200,
+      "cardCount": 19,
+      "operatingClosing": 41356762
+    },
+    {
+      "month": "2026-08",
+      "netSales": 21971800,
+      "cashIn": 20500085,
+      "cashOut": 18116200,
+      "cardApproved": 6623800,
+      "cardCount": 20,
+      "operatingClosing": 43740647
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# 통합 테스트용. DataSource 접속 정보는 Testcontainers 가 @ServiceConnection 으로 주입한다.
+# Hikari / JPA 설정은 application.yml 을 그대로 상속한다 — 운영과 같은 설정을 검증하기 위해서다.
+
+logging:
+  level:
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
+
+apseogage:
+  # Kafka 를 띄우지 않는 테스트에서 리스너·스케줄러가 붙으면
+  # 연결 실패 로그가 계속 나고 테스트가 느려진다.
+  # 필요한 테스트는 @SpringBootTest(properties = ...) 로 켠다.
+  kafka:
+    consumer:
+      enabled: false
+  outbox:
+    scheduler:
+      enabled: false

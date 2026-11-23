@@ -1,0 +1,72 @@
+{
+  "seedVersion": "1.1.0",
+  "requirements": [
+    "FR-DATA-021",
+    "FR-NORM-010",
+    "FR-DATA-013"
+  ],
+  "normalization": "NFKC + trim + collapse whitespace; preserve case and punctuation",
+  "sameMerchant": {
+    "normalizedName": "합성 식자재 A",
+    "direction": "OUT",
+    "count": 23,
+    "amount": 74962800,
+    "sourceRecordIds": [
+      "tx-material-2025-09-1",
+      "tx-material-2025-09-2",
+      "tx-material-2025-10-1",
+      "tx-material-2025-10-2",
+      "tx-material-2025-11-1",
+      "tx-material-2025-11-2",
+      "tx-material-2025-12-1",
+      "tx-material-2025-12-2",
+      "tx-material-2026-01-1",
+      "tx-material-2026-01-2",
+      "tx-material-2026-02-1",
+      "tx-material-2026-02-2",
+      "tx-material-2026-03-1",
+      "tx-material-2026-03-2",
+      "tx-material-2026-04-1",
+      "tx-material-2026-04-2",
+      "tx-material-2026-05-1",
+      "tx-material-2026-05-2",
+      "tx-material-2026-06-1",
+      "tx-material-2026-06-2",
+      "tx-material-2026-07-1",
+      "tx-material-2026-07-2",
+      "tx-material-2026-08-1"
+    ]
+  },
+  "otherMerchant": {
+    "normalizedName": "합성 임대인 B",
+    "count": 12,
+    "amount": 34800000
+  },
+  "withoutMerchant": {
+    "sourceRecordId": "tx-cash-2025-09-01",
+    "amount": 521200,
+    "allowedScope": "THIS_ONLY"
+  },
+  "bulkClassification": {
+    "category": "MATERIAL_COST",
+    "affectedCount": 23
+  },
+  "exclude": {
+    "affectedCount": 23,
+    "excludedAmount": 74962800,
+    "deleteOriginalRows": false
+  },
+  "revertWithoutLaterEdits": {
+    "revertedCount": 23,
+    "skippedCount": 0
+  },
+  "revertAfterOneIndividualEdit": {
+    "revertedCount": 22,
+    "skippedCount": 1
+  },
+  "twin": {
+    "oldVersionImmutable": true,
+    "newVersionExcludesSelectedRows": true
+  },
+  "scope": "All history 2025-09-01..2026-08-31, isolated business/store, only Seed 1.1.0"
+}

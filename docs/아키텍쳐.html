@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>앞서가게 Architecture v41 · Requirements v1.5</title>
+<style>
+:root {
+  --bg:#f5f7f9; --ink:#24343c; --muted:#687a83;
+  --rest:#536a75;
+  --flow1:#6d57a8;
+  --event:#2f7a55;
+  --notify:#b64d5b;
+  --external:#b07824;
+  --deploy:#9a7a1e;
+
+  --client:#eaf7ec; --client-b:#8fc39a;
+  --public:#fff3e8; --public-b:#d99b58;
+  --private:#eef7ff; --private-b:#78aeda;
+  --source:#f3f6f4; --source-b:#aebdb5;
+  --ext:#f5f5f7; --ext-b:#b9c1c7;
+
+  --api:#fff8ef; --api-b:#c58a51;
+  --fin:#fff5e9; --fin-b:#db9d61;
+  --sim:#edf7ff; --sim-b:#84b4d3;
+  --ai:#edf9f3; --ai-b:#7db99a;
+  --notifybg:#fff1f2; --notify-b:#dca1a8;
+  --kafka:#eff9f0; --kafka-b:#78ad86;
+  --db:#fffbea; --db-b:#d1ba65;
+  --cache:#f7f2ff; --cache-b:#aa93cf;
+  --ops:#f8f9fa; --ops-b:#c5cdd2;
+  --shadow:0 8px 22px rgba(30,45,55,.09);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif}
+.viewport{padding:28px;overflow:auto}
+.title{width:3900px;margin:0 auto 14px;text-align:center}
+.title h1{margin:0;font-size:40px;letter-spacing:-.04em}
+.title p{margin:8px 0 0;font-size:14px;color:#64767f}
+
+.legend{width:3900px;margin:0 auto 18px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:#5e717b;font-size:13px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{display:block;width:46px;height:3px;background:var(--rest)}
+.legend .flow1{background:repeating-linear-gradient(90deg,var(--flow1) 0 9px,transparent 9px 15px)}
+.legend .event{background:repeating-linear-gradient(90deg,var(--event) 0 11px,transparent 11px 17px)}
+.legend .notify{background:repeating-linear-gradient(90deg,var(--notify) 0 6px,transparent 6px 12px)}
+.legend .external{background:var(--external)}
+.legend .deploy{background:repeating-linear-gradient(90deg,var(--deploy) 0 12px,transparent 12px 18px)}
+
+.canvas{width:3900px;height:2280px;margin:0 auto;position:relative;background:#fff;border:1px solid #d3dce1;border-radius:30px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.07)}
+.group{position:absolute;border:2px solid;border-radius:24px;z-index:0}
+.group-label{position:absolute;left:22px;top:14px;font-size:20px;font-weight:900}
+.group-sub{position:absolute;left:22px;top:45px;font-size:11.5px;color:#687b84}
+
+.node{position:absolute;z-index:3;border-radius:18px;background:rgba(255,255,255,.99);border:1.5px solid #9ba8ae;padding:15px 16px;box-shadow:var(--shadow);overflow:hidden}
+.node h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.node p{margin:6px 0 0;font-size:11.7px;line-height:1.55;color:var(--muted)}
+.role{margin-top:10px;padding:9px 10px;border:1px solid #dde5e8;border-radius:10px;background:#fff;font-size:11px;line-height:1.55;color:#52636b}
+.role b{color:#293b43}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.icon{width:48px;height:48px;border-radius:13px;border:1px solid #dce4e0;background:#f8faf9;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:4px 8px;border-radius:999px;border:1px solid #ccd6da;background:#fff;font-size:10px;color:#53636b;white-space:nowrap}
+.compact-ext{padding:11px 12px}
+.compact-ext .icon{width:38px;height:38px;font-size:20px;margin-bottom:5px}
+.compact-ext h3{font-size:15px}
+.compact-ext p{font-size:10.5px;line-height:1.4;margin-top:4px}
+.identity-ext{padding:8px 10px}
+.identity-ext .icon{width:30px;height:30px;font-size:17px;margin-bottom:3px}
+.identity-ext h3{font-size:14.5px}
+.identity-ext p{font-size:10px;line-height:1.25;margin-top:3px}
+
+
+
+
+
+
+.note{position:absolute;z-index:5;padding:11px 14px;border-radius:14px;background:#fff;border:1px dashed #c7d2d7;font-size:11px;line-height:1.55;color:#5a6d76}
+
+
+.ec2-zone{left:330px;top:225px;width:3235px;height:1675px;background:#f8fbff;border-color:#8fb4d2;border-width:2.5px}
+.ec2-zone .group-label{font-size:22px}
+.ec2-zone .group-sub{top:48px;font-size:12px;line-height:1.55;width:980px;white-space:normal}
+
+/* Zones */
+.client-zone{left:1280px;top:20px;width:1340px;height:185px;background:var(--client);border-color:var(--client-b)}
+.public-zone{left:1090px;top:255px;width:1720px;height:425px;background:var(--public);border-color:var(--public-b)}
+.private-zone{left:360px;top:700px;width:3180px;height:1170px;background:var(--private);border-color:var(--private-b)}
+.sources-zone{left:25px;top:740px;width:280px;height:780px;background:var(--source);border-color:var(--source-b)}
+.external-zone{left:3570px;top:730px;width:300px;height:970px;background:var(--ext);border-color:var(--ext-b)}
+.cicd-zone{left:650px;top:1935px;width:2600px;height:250px;background:#eaf4fb;border-color:#95bad4}
+
+/* Nodes */
+#client{left:1600px;top:72px;width:700px;height:105px}
+#nginx{left:1190px;top:345px;width:360px;height:125px}
+#api{left:1930px;top:315px;width:560px;height:345px}
+
+#financial{left:450px;top:790px;width:600px;height:520px;border-color:var(--fin-b);background:var(--fin)}
+#scenario{left:1390px;top:790px;width:600px;height:520px;border-color:var(--sim-b);background:var(--sim)}
+#ai{left:2310px;top:790px;width:560px;height:520px;border-color:var(--ai-b);background:var(--ai)}
+#notify{left:3070px;top:870px;width:360px;height:400px;border-color:var(--notify-b);background:var(--notifybg)}
+
+#kafka{left:1120px;top:1510px;width:1020px;height:225px;border-color:var(--kafka-b);background:var(--kafka)}
+#postgres{left:2330px;top:1510px;width:680px;height:225px;border-color:var(--db-b);background:var(--db)}
+#redis{left:3090px;top:1370px;width:340px;height:260px;border-color:var(--cache-b);background:var(--cache)}
+
+#pos{left:65px;top:820px;width:200px;height:145px}
+#financeapi{left:65px;top:1120px;width:200px;height:165px}
+
+#llm{left:3615px;top:825px;width:210px;height:145px;z-index:6}
+#authprovider{left:3615px;top:1005px;width:210px;height:120px}
+#filestore{left:3615px;top:1180px;width:210px;height:145px}
+#portone{left:3615px;top:1335px;width:210px;height:100px}
+#ops{left:3575px;top:1450px;width:280px;height:205px}
+
+#gitlab{left:800px;top:2025px;width:240px;height:100px}
+#jenkins{left:1190px;top:2025px;width:240px;height:100px}
+#docker{left:1580px;top:2025px;width:240px;height:100px}
+#compose{left:1970px;top:2025px;width:240px;height:100px}
+#deploy{left:2360px;top:2025px;width:240px;height:100px}
+#health{left:2750px;top:2025px;width:240px;height:100px}
+
+svg{position:absolute;inset:0;width:3900px;height:2280px;z-index:4;pointer-events:none}
+.path-halo{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.rest{fill:none;stroke:var(--rest);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.flow1line{fill:none;stroke:var(--flow1);stroke-width:3.4;stroke-dasharray:9 6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowFlow1)}
+.eventline{fill:none;stroke:var(--event);stroke-width:3.5;stroke-dasharray:11 7;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowEvent)}
+.notifyline{fill:none;stroke:var(--notify);stroke-width:3.5;stroke-dasharray:6 6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowNotify)}
+.externalline{fill:none;stroke:var(--external);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowExternal)}
+.deployline{fill:none;stroke:var(--deploy);stroke-width:2.8;stroke-dasharray:12 7;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowDeploy)}
+
+.label,.flabel,.elabel,.nlabel,.xlabel,.small{font-weight:850;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.label{font-size:11.5px;fill:#52656e}
+.flabel{font-size:11.5px;fill:#65509b}
+.elabel{font-size:11.5px;fill:#347c59}
+.nlabel{font-size:11.5px;fill:#a44852}
+.xlabel{font-size:11.5px;fill:#936419}
+.small{font-size:11px;fill:#6a7c84}
+</style>
+</head>
+<body>
+<div class="viewport">
+
+<div class="title">
+  <h1>앞서가게 Architecture · v41</h1>
+  <p>요구사항 v1.5 정합화 · 서버 책임과 단일 Amazon EC2 배포 범위 표시</p>
+</div>
+
+<div class="legend">
+  <span><i></i> REST / DB / Cache 호출</span>
+  <span><i class="flow1"></i> 사용자 Simulation Job</span>
+  <span><i class="event"></i> 현실 변화 Domain Event</span>
+  <span><i class="notify"></i> Risk / Notification</span>
+  <span><i class="external"></i> External Server-to-Server</span>
+  <span><i class="deploy"></i> CI/CD</span>
+</div>
+
+<div class="canvas">
+
+  <div class="group client-zone"><div class="group-label">Client</div><div class="group-sub">내부 Business Service 직접 접근 금지</div></div>
+  <div class="group ec2-zone"><div class="group-label">Amazon EC2 · 단일 배포 서버</div><div class="group-sub">Nginx / Edge API / Financial / Scenario / AI / Notification<br>Kafka / PostgreSQL / Redis · Docker Compose 함께 실행 · Health는 Edge API에서 집계</div></div>
+  <div class="group public-zone"><div class="group-label">PUBLIC EDGE / DMZ</div><div class="group-sub">443만 Public · Nginx → Edge API 단일 진입</div></div>
+  <div class="group private-zone"><div class="group-label">PRIVATE APPLICATION NETWORK</div><div class="group-sub">Financial / Scenario / AI / Notification / Kafka / PostgreSQL / Redis · 직접 Public Endpoint 없음</div></div>
+  <div class="group sources-zone"><div class="group-label">External Data</div><div class="group-sub">Backend Server-to-Server</div></div>
+  <div class="group external-zone"><div class="group-label">External</div><div class="group-sub">LLM · 로그인 · 본인인증 · S3 · 운영</div></div>
+  <div class="group cicd-zone"><div class="group-label">CI / CD</div><div class="group-sub">GitLab → Jenkins → Image → Compose → Deploy → Health Check</div></div>
+<div id="client" class="node center">
+    <h3>Web Client · 사용자 화면</h3>
+    <p>카드 직접 구성 · 실행 월 선택 · 시뮬레이션 실행 · 진행상태/결과 확인 · AI 질의응답</p>
+    <div class="chips"><span class="chip">HTTPS</span><span class="chip">JWT 로그인</span><span class="chip">202 Accepted</span></div>
+  </div>
+
+  <div id="nginx" class="node center">
+    <div class="icon">↪</div><h3>Nginx · 외부 요청 입구</h3>
+    <p>HTTPS 처리 · Edge API로 요청 전달<br><b>외부에는 80/443만 공개</b></p>
+  </div>
+
+  <div id="api" class="node" style="border-color:var(--api-b);background:var(--api)">
+    <h3>Edge API Server · 사용자 요청 접수 서버</h3>
+    <p><b>클라이언트 요청을 가장 먼저 받고 내부 서버로 전달</b></p>
+    <div class="role"><b>인증/인가 · 계정 통합</b><br>JWT · Kakao/Toss OAuth · PortOne CI 확인 · 사업장/매장 권한 · 요청 검증</div>
+    <div class="role"><b>요청 전달 / 비동기 작업 접수</b><br>Financial · Scenario · AI · Notification 호출<br>시뮬레이션 실행은 Kafka에 <b>SIMULATION_JOB_REQUESTED</b> 등록</div>
+    <div class="role"><b>서비스 Health 단일 확인 창구</b><br><code>/health</code>에서 Financial · Scenario · AI · Notification 상태를 내부적으로 확인/집계</div>
+  </div>
+
+  <div id="financial" class="node">
+    <h3>Financial Data Service · 금융/POS 데이터 처리 서버</h3>
+    <p><b>현실의 돈 흐름을 수집하고 Financial Twin을 최신 상태로 유지</b></p>
+    <div class="role"><b>① 데이터 수집·정합성</b><br>POS/금융 API · CSV/Excel Import · Ledger · 중복 제거 · 정산 매칭</div>
+    <div class="role"><b>② 현실 변화 판단</b><br>Twin Snapshot 갱신 · 미래에 영향 주는 변화(Material Change) 판단 · 이상변화(Anomaly) 탐지</div>
+    <div class="role"><b>③ Kafka 이벤트 발행 · Transactional Outbox</b><br>현실 변화 → <b>FINANCIAL_TWIN_UPDATED</b><br>이상 탐지 → <b>ANOMALY_DETECTED</b></div>
+    <div class="role"><b>④ Spring Batch / Scheduler</b><br>Initial Sync · Incremental Sync · Reconciliation · Import Job</div>
+  </div>
+
+  <div id="scenario" class="node">
+    <h3>Scenario Engine · 미래 시뮬레이션 서버</h3>
+    <p><b>사용자 계획의 Cashflow를 계산하고 ACTIVE 미래를 최신 현실 기준으로 재평가</b></p>
+    <div class="role"><b>① 사용자 시뮬레이션</b><br><b>SIMULATION_JOB_REQUESTED</b> 수신 → Hard Constraint 검증 → USER_SELECTED는 고정 입력으로 바로 계산 / AUTO_PLACED·탐색 변수는 허용 월 내 제한 전수조사와 Preference 순위 적용 → Cashflow Simulation 실행</div>
+    <div class="role"><b>② 자동 재시뮬레이션</b><br><b>FINANCIAL_TWIN_UPDATED</b> 수신 → ACTIVE Scenario만 새 Twin 기준으로 재계산</div>
+    <div class="role"><b>③ 결과 처리</b><br>Run/Result 저장 · Safe Context 생성 · <b>위험지표가 유의미하게 변할 때 SCENARIO_RISK_CHANGED</b></div>
+    <div class="role"><b>④ 계산 검증</b><br>Golden Dataset · BacktestRun · 동일 입력 결과 재현성 검증</div>
+  </div>
+
+  <div id="ai" class="node">
+    <h3>AI Orchestrator · AI 요약/설명 서버</h3>
+    <p><b>사용자가 직접 입력한 카드와 Engine 결과를 근거 안에서 설명</b></p>
+    <div class="role"><b>① 카드 영향 요약</b><br>직접 입력한 복수 효과를 새 금액·날짜를 만들지 않고 종합 요약</div>
+    <div class="role"><b>② 결과·추천 월 설명</b><br>Optimization · Simulation Tool 결과의 차이·제약 미충족 사유·Trade-off 설명</div>
+    <div class="role"><b>③ 근거 기반 질의응답</b><br>권한이 확인된 내 가게·저장 계획·허용된 상권 데이터 조회<br><b>※ 금융 숫자 계산·상태 직접 변경은 하지 않음</b></div>
+  </div>
+
+  <div id="notify" class="node">
+    <div class="icon">📨</div><h3>Notification Service · 인앱 알림 관리 서버</h3>
+    <p><b>이상변화와 시나리오 위험변화를 인앱 Alert로 저장·조회·관리</b></p>
+    <div class="role"><b>Kafka에서 받는 이벤트</b><br>ANOMALY_DETECTED · SCENARIO_RISK_CHANGED</div>
+    <div class="role"><b>Redis</b><br>같은 알림을 반복해서 보내지 않도록 Dedup / Cooldown 관리</div>
+    <div class="role"><b>PostgreSQL</b><br>Alert · 읽음 상태 · 알림설정 · 연결 대상 · 생성/조회 이력 저장</div>
+  </div>
+
+  <div id="kafka" class="node">
+    <h3>Kafka · 비동기 작업/이벤트 전달 통로</h3>
+    <p><b>작업이 몰려도 서버가 감당 가능한 만큼 처리하고, 현실 변화 이벤트를 여러 서버에 전달</b></p>
+    <div class="chips">
+      <span class="chip">시뮬레이션 작업 요청</span>
+      <span class="chip">Financial Twin 변경</span>
+      <span class="chip">이상변화 탐지</span>
+      <span class="chip">Scenario 위험변화</span>
+    </div>
+    <div class="role"><b>기술 포인트</b> · businessId 기준 순서 보장 · Retry/DLT · 중복 처리 방지(Idempotency) · 필요 시 Replay</div>
+  </div>
+
+  <div id="postgres" class="node">
+    <h3>PostgreSQL · 영속 데이터 저장소</h3>
+    <p><b>서버가 재시작돼도 남아 있어야 하는 원본/결과 데이터를 저장</b></p>
+    <div class="chips"><span class="chip">회원/사업장</span><span class="chip">금융/Twin</span><span class="chip">Scenario 결과</span><span class="chip">알림</span></div>
+    <div class="role"><b>core</b> · User / SocialAccount / Identity(CI Hash) / Business / 접근권한<br>
+    <b>financial</b> · 거래원장 / Twin / 외부 API 연결정보 / Import 메타데이터<br>
+    <b>simulation</b> · Scenario / SimulationRun / Result / BacktestRun<br>
+    <b>notification</b> · Alert / Read Status / Preference / History</div>
+  </div>
+
+  <div id="redis" class="node">
+    <h3>Redis · 빠른 임시 캐시</h3>
+    <p><b>자주 확인하는 값과 일정 시간이 지나면 지워져도 되는 상태를 빠르게 저장</b></p>
+    <div class="role"><b>Edge API</b> → 사용자/사업장 권한 캐시<br>
+    <b>Financial</b> → 외부 API Access Token 캐시<br>
+    <b>Notification</b> → 중복 알림 방지(Dedup) / Cooldown<br>
+    <b>※ 원본 데이터는 PostgreSQL</b></div>
+  </div>
+
+  <div id="pos" class="node center"><div class="icon">🧾</div><h3>Toss Place POS</h3><p>매장에서 발생한 주문 · 매출 · 취소 원본</p></div>
+  <div id="financeapi" class="node center"><div class="icon">🏦</div><h3>Finance API</h3><p>실제 현금 흐름: 계좌 · 잔액 · 거래 · 대출</p></div>
+
+  <div id="llm" class="node center"><div class="icon">✦</div><h3>External LLM · 생성형 AI</h3><p>가공된 Safe Context만 전달</p></div>
+  <div id="authprovider" class="node center compact-ext"><div class="icon">🔐</div><h3>Social Login</h3><p>Kakao / Toss OAuth</p></div>
+  <div id="filestore" class="node center compact-ext"><div class="icon">📁</div><h3>Amazon S3</h3><p><b>Private Import Bucket</b><br>POS CSV · 정산 Excel 원본<br>Block Public Access</p></div>
+  <div id="portone" class="node center identity-ext"><div class="icon">🪪</div><h3>PortOne · 본인인증</h3><p>서버 검증 CI 일치 확인<br>사용자 동의 후 로그인 수단 연결</p></div>
+  <div id="ops" class="node center">
+    <h3>운영 상태 확인</h3>
+    <p><b>Service Health</b> → Edge API <code>/health</code><br>
+    <b>로그 / requestId</b> → Docker logs<br>
+    <b>Job / Batch 상태</b> → 실행 성공·실패 추적<br>
+    <b>CPU / Memory / Disk</b> → EC2 Host<br>
+    <b>Backup / Restore</b> → PostgreSQL + S3 Import Files<br>
+    <b>배포 성공/실패</b> → Jenkins</p>
+  </div>
+
+  <div id="gitlab" class="node center"><h3>GitLab</h3><p>코드 Push / Merge Request</p></div>
+  <div id="jenkins" class="node center"><h3>Jenkins</h3><p>자동 테스트 · 빌드 · 배포 파이프라인</p></div>
+  <div id="docker" class="node center"><h3>Docker Image</h3><p>각 서버 실행 이미지를 생성</p></div>
+  <div id="compose" class="node center"><h3>Docker Compose</h3><p>서버들을 한 환경에서 실행 · 내부망 구성</p></div>
+  <div id="deploy" class="node center"><h3>EC2 Deploy</h3><p>Nginx만 외부 공개 · 내부 서버는 Private</p></div>
+  <div id="health" class="node center"><h3>Health Check</h3><p>배포 후 Edge API <b>/health</b> 호출<br>내부 서비스 상태 집계 확인</p></div>
+
+<svg viewBox="0 0 3900 2280">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#536a75"/>
+      </marker>
+      <marker id="arrowFlow1" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#6d57a8"/>
+      </marker>
+      <marker id="arrowEvent" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2f7a55"/>
+      </marker>
+      <marker id="arrowNotify" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#b64d5b"/>
+      </marker>
+      <marker id="arrowExternal" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#b07824"/>
+      </marker>
+      <marker id="arrowDeploy" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#9a7a1e"/>
+      </marker>
+    </defs>
+
+    <!-- PUBLIC ENTRY -->
+    <path class="path-halo" d="M1885 177 V345 H1550"/>
+    <path class="rest" d="M1885 177 V345 H1550"/>
+    <text x="1580" y="329" class="label">HTTPS</text>
+
+    <path class="path-halo" d="M1550 407 H1930"/>
+    <path class="rest" d="M1550 407 H1930"/>
+    <text x="1650" y="391" class="label">Reverse Proxy</text>
+
+    <!-- Edge API -> Financial: dashboard/sync/current financial data -->
+    <path class="path-halo" d="M1930 500 H1120 V740 H900 V790"/>
+    <path class="rest" d="M1930 500 H1120 V740 H900 V790"/>
+    <text x="980" y="682" class="label">Dashboard / Sync / Import / Financial REST</text>
+
+    <!-- Edge API -> PostgreSQL core: ownership source of truth -->
+    <path class="path-halo" d="M2440 660 V700 H3035 V1470 H3000 V1510"/>
+    <path class="rest" d="M2440 660 V700 H3035 V1470 H3000 V1510"/>
+    <text x="2580" y="690" class="label">Account Linking / Ownership SoT · core schema</text>
+
+    <!-- FLOW 1A: AI summary, explanation, and read-only Q&A -->
+    <path class="path-halo" d="M2300 660 V705 H2590 V790"/>
+    <path class="rest" d="M2300 660 V705 H2590 V790"/>
+    <text x="2390" y="696" class="label">카드 요약 / 결과 설명 / 질의응답 REST</text>
+
+    <!-- FLOW 1B: Edge API produces simulation job -->
+    <path class="path-halo" d="M2050 660 V720 H1310 V1510"/>
+    <path class="flow1line" d="M2050 660 V720 H1310 V1510"/>
+    <text x="1490" y="704" class="flabel">PRODUCE · SIMULATION_JOB_REQUESTED</text>
+
+    <!-- FLOW 1: Kafka -> Scenario Consumer -->
+    <path class="path-halo" d="M1600 1510 V1390 H1680 V1310"/>
+    <path class="flow1line" d="M1600 1510 V1390 H1680 V1310"/>
+    
+
+    <!-- FLOW 1: Scenario -> Financial snapshot -->
+    <path class="path-halo" d="M1390 1015 H1050"/>
+    <path class="rest" d="M1390 1015 H1050"/>
+    <text x="1070" y="997" class="label">GET Twin Snapshot · Run당 1회</text>
+
+    <!-- FLOW 1: Scenario -> DB result -->
+    <path class="path-halo" d="M1840 1310 V1410 H2480 V1510"/>
+    <path class="rest" d="M1840 1310 V1410 H2480 V1510"/>
+    <text x="1920" y="1394" class="label">SimulationRun / Result · JPA/SQL R/W</text>
+
+    <!-- FLOW 1: Client status/result polling via API -> Scenario -->
+    <path class="path-halo" d="M2180 660 V735 H1840 V790"/>
+    <path class="rest" d="M2180 660 V735 H1840 V790"/>
+    <text x="1910" y="704" class="label" text-anchor="middle">
+      <tspan x="1910" dy="0">Scenario / Card CRUD</tspan>
+      <tspan x="1910" dy="16">Job Status / Result REST · Polling</tspan>
+    </text>
+
+    <!-- Redis -->
+    <path class="path-halo" d="M2490 405 H3000 V1370 H3090"/>
+    <path class="rest" d="M2490 405 H3000 V1370 H3090"/>
+    <text x="2630" y="389" class="label">Ownership / Authorization Cache</text>
+
+
+    <!-- Edge API -> Notification: in-app alert list/read/preference APIs -->
+    <path class="path-halo" d="M2490 555 H3500 V920 H3430"/>
+    <path class="rest" d="M2490 555 H3500 V920 H3430"/>
+    <text x="2700" y="539" class="label">Alert List / Read Status / Preference REST</text>
+
+
+    <!-- Edge API -> Social Login provider -->
+    <path class="path-halo" d="M2490 430 H3555 V1072 H3615"/>
+    <path class="externalline" d="M2490 430 H3555 V1072 H3615"/>
+    <text x="3110" y="465" class="xlabel" text-anchor="middle">Social Login · Kakao / Toss OAuth</text>
+
+
+    <!-- Edge API -> PortOne: CI-based identity verification for account linking -->
+    <path class="path-halo" d="M2490 335 H3850 V1385 H3825"/>
+    <path class="externalline" d="M2490 335 H3850 V1385 H3825"/>
+    <text x="3110" y="309" class="xlabel" text-anchor="middle">Identity Verify · PortOne CI</text>
+
+    <!-- Financial -> External APIs: caller/dependency direction -->
+    <path class="path-halo" d="M450 900 H340 V892 H265"/>
+    <path class="externalline" d="M450 900 H340 V892 H265"/>
+    <text x="285" y="875" class="xlabel">S2S API Request · Provider Credential</text>
+
+    <path class="path-halo" d="M450 1110 H365 V1200 H265"/>
+    <path class="externalline" d="M450 1110 H365 V1200 H265"/>
+    <text x="285" y="1182" class="xlabel">S2S API Request · Provider Credential</text>
+
+    <!-- Financial -> DB -->
+    <path class="path-halo" d="M900 1310 V1410 H2350 V1510"/>
+    <path class="rest" d="M900 1310 V1410 H2350 V1510"/>
+    <text x="1130" y="1408" class="label">Financial → PostgreSQL · Ledger / Twin / ExternalConnection</text>
+
+    <!-- Financial -> Redis conditional external access-token cache -->
+    <path class="path-halo" d="M1000 1310 V1770 H3260 V1630"/>
+    <path class="rest" d="M1000 1310 V1770 H3260 V1630"/>
+    <text x="2200" y="1752" class="small">External Access Token Cache · 만료형 Token 사용 시 · MISS 시 PostgreSQL/Provider 인증</text>
+
+
+    <!-- Financial -> Private File Storage: uploaded POS/settlement files -->
+    <path class="path-halo" d="M520 1310 V1830 H3500 V1252 H3615"/>
+    <path class="rest" d="M520 1310 V1830 H3500 V1252 H3615"/>
+    <text x="2490" y="1813" class="label">CSV / Excel 원본 · S3 R/W</text>
+
+    <!-- FLOW 2A: Financial producer -> Kafka -->
+    <path class="path-halo" d="M620 1310 V1420 H1200 V1510"/>
+    <path class="eventline" d="M620 1310 V1420 H1200 V1510"/>
+    <text x="650" y="1404" class="elabel">via Outbox · FINANCIAL_TWIN_UPDATED</text>
+
+    <!-- FLOW 2A: Kafka -> Scenario -->
+    <path class="path-halo" d="M1540 1510 V1360 H1600 V1310"/>
+    <path class="eventline" d="M1540 1510 V1360 H1600 V1310"/>
+    <text x="1560" y="1292" class="elabel">CONSUME · FINANCIAL_TWIN_UPDATED</text>
+
+    <!-- FLOW 2A: Scenario -> Kafka risk changed -->
+    <path class="path-halo" d="M1510 1310 V1330 H1370 V1510"/>
+    <path class="notifyline" d="M1510 1310 V1330 H1370 V1510"/>
+    <text x="1305" y="1312" class="nlabel">PRODUCE · SCENARIO_RISK_CHANGED</text>
+
+    <!-- FLOW 2B: Financial anomaly producer -> Kafka -->
+    <path class="path-halo" d="M760 1310 V1450 H1260 V1510"/>
+    <path class="eventline" d="M760 1310 V1450 H1260 V1510"/>
+    <text x="780" y="1434" class="elabel">via Outbox · ANOMALY_DETECTED</text>
+
+    <!-- Kafka -> Notification consumers -->
+    <path class="path-halo" d="M2140 1650 H2200 V1465 H2960 V950 H3070"/>
+    <path class="notifyline" d="M2140 1650 H2200 V1465 H2960 V950 H3070"/>
+    <text x="2470" y="1408" class="nlabel">CONSUME · ANOMALY / RISK_CHANGED</text>
+
+    <!-- Scenario -> AI: result / safe-context response -->
+    <path class="path-halo" d="M1990 1015 H2310"/>
+    <path class="rest" d="M1990 1015 H2310"/>
+    <text x="2150" y="987" class="label" text-anchor="middle">Result / Safe Context REST</text>
+
+    <!-- AI -> Scenario: reads plus bounded Simulation/Optimization job requests -->
+    <path class="path-halo" d="M2310 1095 H1990"/>
+    <path class="rest" d="M2310 1095 H1990"/>
+    <text x="2150" y="1077" class="label" text-anchor="middle">Read Tool / Bounded Simulation·Optimization Job</text>
+
+    <!-- Notification -> Redis: dedup / cooldown cache -->
+    <path class="path-halo" d="M3205 1270 V1370"/>
+    <path class="rest" d="M3205 1270 V1370"/>
+    <text x="3230" y="1318" class="label">Dedup / Cooldown Cache</text>
+
+    <!-- Notification -> PostgreSQL: alert/read/preference/history -->
+    <path class="path-halo" d="M3070 1180 H2940 V1465 H3000 V1510"/>
+    <path class="rest" d="M3070 1180 H2940 V1465 H3000 V1510"/>
+    <text x="2775" y="1448" class="label">Alert / Read Status / Preference / History</text>
+
+    <!-- AI -> LLM -->
+    <path class="path-halo" d="M2870 850 H3470 V897 H3615"/>
+    <path class="rest" d="M2870 850 H3470 V897 H3615"/>
+    <text x="3120" y="834" class="label">LLM API · Safe DTO</text>
+
+    <!-- CI/CD -->
+    <path class="path-halo" d="M1040 2075 H1190"/><path class="deployline" d="M1040 2075 H1190"/>
+    <path class="path-halo" d="M1430 2075 H1580"/><path class="deployline" d="M1430 2075 H1580"/>
+    <path class="path-halo" d="M1820 2075 H1970"/><path class="deployline" d="M1820 2075 H1970"/>
+    <path class="path-halo" d="M2210 2075 H2360"/><path class="deployline" d="M2210 2075 H2360"/>
+    <path class="path-halo" d="M2600 2075 H2750"/><path class="deployline" d="M2600 2075 H2750"/><text x="2675" y="2058" class="xlabel" text-anchor="middle">배포 후 Edge /health</text>
+      <text x="1642" y="1388" class="flabel" text-anchor="middle">CONSUME · SIMULATION_JOB_REQUESTED</text>
+</svg>
+
+</div>
+</div>
+</body>
+</html>

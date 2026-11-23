@@ -1,0 +1,30 @@
+# Financial API 배포 단위 (아키텍처 v53).
+#
+# 같은 모듈·같은 이미지를 batch 프로파일과 공유한다. 서비스는 하나(Financial)이고
+# 배포 단위만 둘이다 — CLAUDE.md §6 의 "스키마 공유 조건" 4개를 충족한다.
+#
+# 이쪽 책임: 조회 API · Sync Job 접수(SYNC_JOB QUEUED INSERT) · Scheduler
+#            · FINANCIAL_SYNC_REQUESTED 발행
+
+spring:
+  # Flyway 실행 주체는 api 하나다 (공유 조건 2).
+  # batch 프로파일은 끈다 — 양쪽이 동시에 기동하면 마이그레이션 락을 다툰다.
+  # 기본값(application.yml)이 켜져 있으므로 여기서는 손대지 않는다.
+  application:
+    name: financial-api
+
+apseogage:
+  twin:
+    refresh:
+      enabled: false
+
+  outbox:
+    scheduler:
+      # **도메인 이벤트 발행은 batch 만 한다.**
+      #
+      # api 가 FINANCIAL_TWIN_UPDATED 를 발행하면 같은 현실 변화가 두 경로로 전파되어
+      # BR-019(같은 원본 이벤트·데이터 버전은 한 번만 계산·알림 처리)가 깨진다.
+      # OutboxPublishScheduler 가 양쪽에서 돌면 같은 행을 이중 발행하는 문제도 겹친다.
+      #
+      # api 는 Outbox 에 **쓰기만** 한다 (OutboxAppender). 발행은 batch 가 한다.
+      enabled: false

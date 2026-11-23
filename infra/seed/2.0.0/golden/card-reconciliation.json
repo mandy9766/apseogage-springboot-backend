@@ -1,0 +1,1639 @@
+{
+  "bills": [
+    {
+      "billRef": "hcb-materials-2024-09-08",
+      "transactionRefs": [
+        "hc-원두-2024-09-03",
+        "hc-우유-2024-09-03",
+        "hc-시럽-2024-09-03",
+        "hc-포장재-2024-09-03"
+      ],
+      "amount": 1751000,
+      "bankPaymentRef": "tx-hcb-materials-2024-09-08"
+    },
+    {
+      "billRef": "hcb-materials-2024-09-15",
+      "transactionRefs": [
+        "hc-원두-2024-09-10",
+        "hc-우유-2024-09-10",
+        "hc-시럽-2024-09-10",
+        "hc-포장재-2024-09-10"
+      ],
+      "amount": 1739000,
+      "bankPaymentRef": "tx-hcb-materials-2024-09-15"
+    },
+    {
+      "billRef": "hcb-materials-2024-09-22",
+      "transactionRefs": [
+        "hc-원두-2024-09-17",
+        "hc-우유-2024-09-17",
+        "hc-시럽-2024-09-17",
+        "hc-포장재-2024-09-17"
+      ],
+      "amount": 1717000,
+      "bankPaymentRef": "tx-hcb-materials-2024-09-22"
+    },
+    {
+      "billRef": "hcb-materials-2024-09-29",
+      "transactionRefs": [
+        "hc-원두-2024-09-24",
+        "hc-우유-2024-09-24",
+        "hc-시럽-2024-09-24",
+        "hc-포장재-2024-09-24"
+      ],
+      "amount": 1717000,
+      "bankPaymentRef": "tx-hcb-materials-2024-09-29"
+    },
+    {
+      "billRef": "hcb-materials-2024-10-06",
+      "transactionRefs": [
+        "hc-원두-2024-10-03",
+        "hc-우유-2024-10-03",
+        "hc-시럽-2024-10-03",
+        "hc-포장재-2024-10-03"
+      ],
+      "amount": 1806000,
+      "bankPaymentRef": "tx-hcb-materials-2024-10-06"
+    },
+    {
+      "billRef": "hcb-materials-2024-10-13",
+      "transactionRefs": [
+        "hc-원두-2024-10-10",
+        "hc-우유-2024-10-10",
+        "hc-시럽-2024-10-10",
+        "hc-포장재-2024-10-10"
+      ],
+      "amount": 1784000,
+      "bankPaymentRef": "tx-hcb-materials-2024-10-13"
+    },
+    {
+      "billRef": "hcb-materials-2024-10-20",
+      "transactionRefs": [
+        "hc-원두-2024-10-17",
+        "hc-우유-2024-10-17",
+        "hc-시럽-2024-10-17",
+        "hc-포장재-2024-10-17"
+      ],
+      "amount": 1766000,
+      "bankPaymentRef": "tx-hcb-materials-2024-10-20"
+    },
+    {
+      "billRef": "hcb-materials-2024-10-27",
+      "transactionRefs": [
+        "hc-원두-2024-10-24",
+        "hc-우유-2024-10-24",
+        "hc-시럽-2024-10-24",
+        "hc-포장재-2024-10-24"
+      ],
+      "amount": 1751000,
+      "bankPaymentRef": "tx-hcb-materials-2024-10-27"
+    },
+    {
+      "billRef": "hcb-materials-2024-11-03",
+      "transactionRefs": [
+        "hc-원두-2024-11-03",
+        "hc-우유-2024-11-03",
+        "hc-시럽-2024-11-03",
+        "hc-포장재-2024-11-03"
+      ],
+      "amount": 1705000,
+      "bankPaymentRef": "tx-hcb-materials-2024-11-03"
+    },
+    {
+      "billRef": "hcb-materials-2024-11-10",
+      "transactionRefs": [
+        "hc-원두-2024-11-10",
+        "hc-우유-2024-11-10",
+        "hc-시럽-2024-11-10",
+        "hc-포장재-2024-11-10"
+      ],
+      "amount": 1705000,
+      "bankPaymentRef": "tx-hcb-materials-2024-11-10"
+    },
+    {
+      "billRef": "hcb-materials-2024-11-17",
+      "transactionRefs": [
+        "hc-원두-2024-11-17",
+        "hc-우유-2024-11-17",
+        "hc-시럽-2024-11-17",
+        "hc-포장재-2024-11-17"
+      ],
+      "amount": 1687000,
+      "bankPaymentRef": "tx-hcb-materials-2024-11-17"
+    },
+    {
+      "billRef": "hcb-materials-2024-11-24",
+      "transactionRefs": [
+        "hc-원두-2024-11-24",
+        "hc-우유-2024-11-24",
+        "hc-시럽-2024-11-24",
+        "hc-포장재-2024-11-24"
+      ],
+      "amount": 1650000,
+      "bankPaymentRef": "tx-hcb-materials-2024-11-24"
+    },
+    {
+      "billRef": "hcb-materials-2024-12-08",
+      "transactionRefs": [
+        "hc-원두-2024-12-03",
+        "hc-우유-2024-12-03",
+        "hc-시럽-2024-12-03",
+        "hc-포장재-2024-12-03"
+      ],
+      "amount": 1809000,
+      "bankPaymentRef": "tx-hcb-materials-2024-12-08"
+    },
+    {
+      "billRef": "hcb-materials-2024-12-15",
+      "transactionRefs": [
+        "hc-원두-2024-12-10",
+        "hc-우유-2024-12-10",
+        "hc-시럽-2024-12-10",
+        "hc-포장재-2024-12-10"
+      ],
+      "amount": 1806000,
+      "bankPaymentRef": "tx-hcb-materials-2024-12-15"
+    },
+    {
+      "billRef": "hcb-materials-2024-12-22",
+      "transactionRefs": [
+        "hc-원두-2024-12-17",
+        "hc-우유-2024-12-17",
+        "hc-시럽-2024-12-17",
+        "hc-포장재-2024-12-17"
+      ],
+      "amount": 1766000,
+      "bankPaymentRef": "tx-hcb-materials-2024-12-22"
+    },
+    {
+      "billRef": "hcb-materials-2024-12-29",
+      "transactionRefs": [
+        "hc-원두-2024-12-24",
+        "hc-우유-2024-12-24",
+        "hc-시럽-2024-12-24",
+        "hc-포장재-2024-12-24"
+      ],
+      "amount": 1754000,
+      "bankPaymentRef": "tx-hcb-materials-2024-12-29"
+    },
+    {
+      "billRef": "hcb-materials-2025-01-05",
+      "transactionRefs": [
+        "hc-원두-2025-01-03",
+        "hc-우유-2025-01-03",
+        "hc-시럽-2025-01-03",
+        "hc-포장재-2025-01-03"
+      ],
+      "amount": 1632000,
+      "bankPaymentRef": "tx-hcb-materials-2025-01-05"
+    },
+    {
+      "billRef": "hcb-materials-2025-01-12",
+      "transactionRefs": [
+        "hc-원두-2025-01-10",
+        "hc-우유-2025-01-10",
+        "hc-시럽-2025-01-10",
+        "hc-포장재-2025-01-10"
+      ],
+      "amount": 1632000,
+      "bankPaymentRef": "tx-hcb-materials-2025-01-12"
+    },
+    {
+      "billRef": "hcb-materials-2025-01-19",
+      "transactionRefs": [
+        "hc-원두-2025-01-17",
+        "hc-우유-2025-01-17",
+        "hc-시럽-2025-01-17",
+        "hc-포장재-2025-01-17"
+      ],
+      "amount": 1610000,
+      "bankPaymentRef": "tx-hcb-materials-2025-01-19"
+    },
+    {
+      "billRef": "hcb-materials-2025-01-26",
+      "transactionRefs": [
+        "hc-원두-2025-01-24",
+        "hc-우유-2025-01-24",
+        "hc-시럽-2025-01-24",
+        "hc-포장재-2025-01-24"
+      ],
+      "amount": 1610000,
+      "bankPaymentRef": "tx-hcb-materials-2025-01-26"
+    },
+    {
+      "billRef": "hcb-materials-2025-02-09",
+      "transactionRefs": [
+        "hc-원두-2025-02-03",
+        "hc-우유-2025-02-03",
+        "hc-시럽-2025-02-03",
+        "hc-포장재-2025-02-03"
+      ],
+      "amount": 1210000,
+      "bankPaymentRef": "tx-hcb-materials-2025-02-09"
+    },
+    {
+      "billRef": "hcb-materials-2025-02-16",
+      "transactionRefs": [
+        "hc-원두-2025-02-10",
+        "hc-우유-2025-02-10",
+        "hc-시럽-2025-02-10",
+        "hc-포장재-2025-02-10"
+      ],
+      "amount": 1198000,
+      "bankPaymentRef": "tx-hcb-materials-2025-02-16"
+    },
+    {
+      "billRef": "hcb-materials-2025-02-23",
+      "transactionRefs": [
+        "hc-원두-2025-02-17",
+        "hc-우유-2025-02-17",
+        "hc-시럽-2025-02-17",
+        "hc-포장재-2025-02-17"
+      ],
+      "amount": 1195000,
+      "bankPaymentRef": "tx-hcb-materials-2025-02-23"
+    },
+    {
+      "billRef": "hcb-materials-2025-03-02",
+      "transactionRefs": [
+        "hc-원두-2025-02-24",
+        "hc-우유-2025-02-24",
+        "hc-시럽-2025-02-24",
+        "hc-포장재-2025-02-24"
+      ],
+      "amount": 1173000,
+      "bankPaymentRef": "tx-hcb-materials-2025-03-02"
+    },
+    {
+      "billRef": "hcb-materials-2025-03-09",
+      "transactionRefs": [
+        "hc-원두-2025-03-03",
+        "hc-우유-2025-03-03",
+        "hc-시럽-2025-03-03",
+        "hc-포장재-2025-03-03"
+      ],
+      "amount": 1711000,
+      "bankPaymentRef": "tx-hcb-materials-2025-03-09"
+    },
+    {
+      "billRef": "hcb-materials-2025-03-16",
+      "transactionRefs": [
+        "hc-원두-2025-03-10",
+        "hc-우유-2025-03-10",
+        "hc-시럽-2025-03-10",
+        "hc-포장재-2025-03-10"
+      ],
+      "amount": 1711000,
+      "bankPaymentRef": "tx-hcb-materials-2025-03-16"
+    },
+    {
+      "billRef": "hcb-materials-2025-03-23",
+      "transactionRefs": [
+        "hc-원두-2025-03-17",
+        "hc-우유-2025-03-17",
+        "hc-시럽-2025-03-17",
+        "hc-포장재-2025-03-17"
+      ],
+      "amount": 1708000,
+      "bankPaymentRef": "tx-hcb-materials-2025-03-23"
+    },
+    {
+      "billRef": "hcb-materials-2025-03-30",
+      "transactionRefs": [
+        "hc-원두-2025-03-24",
+        "hc-우유-2025-03-24",
+        "hc-시럽-2025-03-24",
+        "hc-포장재-2025-03-24"
+      ],
+      "amount": 1690000,
+      "bankPaymentRef": "tx-hcb-materials-2025-03-30"
+    },
+    {
+      "billRef": "hcb-materials-2025-04-06",
+      "transactionRefs": [
+        "hc-원두-2025-04-03",
+        "hc-우유-2025-04-03",
+        "hc-시럽-2025-04-03",
+        "hc-포장재-2025-04-03"
+      ],
+      "amount": 1736000,
+      "bankPaymentRef": "tx-hcb-materials-2025-04-06"
+    },
+    {
+      "billRef": "hcb-materials-2025-04-13",
+      "transactionRefs": [
+        "hc-원두-2025-04-10",
+        "hc-우유-2025-04-10",
+        "hc-시럽-2025-04-10",
+        "hc-포장재-2025-04-10"
+      ],
+      "amount": 1714000,
+      "bankPaymentRef": "tx-hcb-materials-2025-04-13"
+    },
+    {
+      "billRef": "hcb-materials-2025-04-20",
+      "transactionRefs": [
+        "hc-원두-2025-04-17",
+        "hc-우유-2025-04-17",
+        "hc-시럽-2025-04-17",
+        "hc-포장재-2025-04-17"
+      ],
+      "amount": 1714000,
+      "bankPaymentRef": "tx-hcb-materials-2025-04-20"
+    },
+    {
+      "billRef": "hcb-materials-2025-04-27",
+      "transactionRefs": [
+        "hc-원두-2025-04-24",
+        "hc-우유-2025-04-24",
+        "hc-시럽-2025-04-24",
+        "hc-포장재-2025-04-24"
+      ],
+      "amount": 1714000,
+      "bankPaymentRef": "tx-hcb-materials-2025-04-27"
+    },
+    {
+      "billRef": "hcb-materials-2025-05-04",
+      "transactionRefs": [
+        "hc-원두-2025-05-03",
+        "hc-우유-2025-05-03",
+        "hc-시럽-2025-05-03",
+        "hc-포장재-2025-05-03"
+      ],
+      "amount": 1931000,
+      "bankPaymentRef": "tx-hcb-materials-2025-05-04"
+    },
+    {
+      "billRef": "hcb-materials-2025-05-11",
+      "transactionRefs": [
+        "hc-원두-2025-05-10",
+        "hc-우유-2025-05-10",
+        "hc-시럽-2025-05-10",
+        "hc-포장재-2025-05-10"
+      ],
+      "amount": 1919000,
+      "bankPaymentRef": "tx-hcb-materials-2025-05-11"
+    },
+    {
+      "billRef": "hcb-materials-2025-05-18",
+      "transactionRefs": [
+        "hc-원두-2025-05-17",
+        "hc-우유-2025-05-17",
+        "hc-시럽-2025-05-17",
+        "hc-포장재-2025-05-17"
+      ],
+      "amount": 1919000,
+      "bankPaymentRef": "tx-hcb-materials-2025-05-18"
+    },
+    {
+      "billRef": "hcb-materials-2025-05-25",
+      "transactionRefs": [
+        "hc-원두-2025-05-24",
+        "hc-우유-2025-05-24",
+        "hc-시럽-2025-05-24",
+        "hc-포장재-2025-05-24"
+      ],
+      "amount": 1876000,
+      "bankPaymentRef": "tx-hcb-materials-2025-05-25"
+    },
+    {
+      "billRef": "hcb-materials-2025-06-08",
+      "transactionRefs": [
+        "hc-원두-2025-06-03",
+        "hc-우유-2025-06-03",
+        "hc-시럽-2025-06-03",
+        "hc-포장재-2025-06-03"
+      ],
+      "amount": 1861000,
+      "bankPaymentRef": "tx-hcb-materials-2025-06-08"
+    },
+    {
+      "billRef": "hcb-materials-2025-06-15",
+      "transactionRefs": [
+        "hc-원두-2025-06-10",
+        "hc-우유-2025-06-10",
+        "hc-시럽-2025-06-10",
+        "hc-포장재-2025-06-10"
+      ],
+      "amount": 1861000,
+      "bankPaymentRef": "tx-hcb-materials-2025-06-15"
+    },
+    {
+      "billRef": "hcb-materials-2025-06-22",
+      "transactionRefs": [
+        "hc-원두-2025-06-17",
+        "hc-우유-2025-06-17",
+        "hc-시럽-2025-06-17",
+        "hc-포장재-2025-06-17"
+      ],
+      "amount": 1827000,
+      "bankPaymentRef": "tx-hcb-materials-2025-06-22"
+    },
+    {
+      "billRef": "hcb-materials-2025-06-29",
+      "transactionRefs": [
+        "hc-원두-2025-06-24",
+        "hc-우유-2025-06-24",
+        "hc-시럽-2025-06-24",
+        "hc-포장재-2025-06-24"
+      ],
+      "amount": 1824000,
+      "bankPaymentRef": "tx-hcb-materials-2025-06-29"
+    },
+    {
+      "billRef": "hcb-materials-2025-07-06",
+      "transactionRefs": [
+        "hc-원두-2025-07-03",
+        "hc-우유-2025-07-03",
+        "hc-시럽-2025-07-03",
+        "hc-포장재-2025-07-03"
+      ],
+      "amount": 2069000,
+      "bankPaymentRef": "tx-hcb-materials-2025-07-06"
+    },
+    {
+      "billRef": "hcb-materials-2025-07-13",
+      "transactionRefs": [
+        "hc-원두-2025-07-10",
+        "hc-우유-2025-07-10",
+        "hc-시럽-2025-07-10",
+        "hc-포장재-2025-07-10"
+      ],
+      "amount": 2047000,
+      "bankPaymentRef": "tx-hcb-materials-2025-07-13"
+    },
+    {
+      "billRef": "hcb-materials-2025-07-20",
+      "transactionRefs": [
+        "hc-원두-2025-07-17",
+        "hc-우유-2025-07-17",
+        "hc-시럽-2025-07-17",
+        "hc-포장재-2025-07-17"
+      ],
+      "amount": 2047000,
+      "bankPaymentRef": "tx-hcb-materials-2025-07-20"
+    },
+    {
+      "billRef": "hcb-materials-2025-07-27",
+      "transactionRefs": [
+        "hc-원두-2025-07-24",
+        "hc-우유-2025-07-24",
+        "hc-시럽-2025-07-24",
+        "hc-포장재-2025-07-24"
+      ],
+      "amount": 2035000,
+      "bankPaymentRef": "tx-hcb-materials-2025-07-27"
+    },
+    {
+      "billRef": "hcb-materials-2025-08-03",
+      "transactionRefs": [
+        "hc-원두-2025-08-03",
+        "hc-우유-2025-08-03",
+        "hc-시럽-2025-08-03",
+        "hc-포장재-2025-08-03"
+      ],
+      "amount": 2069000,
+      "bankPaymentRef": "tx-hcb-materials-2025-08-03"
+    },
+    {
+      "billRef": "hcb-materials-2025-08-10",
+      "transactionRefs": [
+        "hc-원두-2025-08-10",
+        "hc-우유-2025-08-10",
+        "hc-시럽-2025-08-10",
+        "hc-포장재-2025-08-10"
+      ],
+      "amount": 2047000,
+      "bankPaymentRef": "tx-hcb-materials-2025-08-10"
+    },
+    {
+      "billRef": "hcb-materials-2025-08-17",
+      "transactionRefs": [
+        "hc-원두-2025-08-17",
+        "hc-우유-2025-08-17",
+        "hc-시럽-2025-08-17",
+        "hc-포장재-2025-08-17"
+      ],
+      "amount": 2047000,
+      "bankPaymentRef": "tx-hcb-materials-2025-08-17"
+    },
+    {
+      "billRef": "hcb-materials-2025-08-24",
+      "transactionRefs": [
+        "hc-원두-2025-08-24",
+        "hc-우유-2025-08-24",
+        "hc-시럽-2025-08-24",
+        "hc-포장재-2025-08-24"
+      ],
+      "amount": 2032000,
+      "bankPaymentRef": "tx-hcb-materials-2025-08-24"
+    },
+    {
+      "billRef": "hcb-materials-2025-09-07",
+      "transactionRefs": [
+        "hc-원두-2025-09-03",
+        "hc-우유-2025-09-03",
+        "hc-시럽-2025-09-03",
+        "hc-포장재-2025-09-03"
+      ],
+      "amount": 1809000,
+      "bankPaymentRef": "tx-hcb-materials-2025-09-07"
+    },
+    {
+      "billRef": "hcb-materials-2025-09-14",
+      "transactionRefs": [
+        "hc-원두-2025-09-10",
+        "hc-우유-2025-09-10",
+        "hc-시럽-2025-09-10",
+        "hc-포장재-2025-09-10"
+      ],
+      "amount": 1806000,
+      "bankPaymentRef": "tx-hcb-materials-2025-09-14"
+    },
+    {
+      "billRef": "hcb-materials-2025-09-21",
+      "transactionRefs": [
+        "hc-원두-2025-09-17",
+        "hc-우유-2025-09-17",
+        "hc-시럽-2025-09-17",
+        "hc-포장재-2025-09-17"
+      ],
+      "amount": 1766000,
+      "bankPaymentRef": "tx-hcb-materials-2025-09-21"
+    },
+    {
+      "billRef": "hcb-materials-2025-09-28",
+      "transactionRefs": [
+        "hc-원두-2025-09-24",
+        "hc-우유-2025-09-24",
+        "hc-시럽-2025-09-24",
+        "hc-포장재-2025-09-24"
+      ],
+      "amount": 1754000,
+      "bankPaymentRef": "tx-hcb-materials-2025-09-28"
+    },
+    {
+      "billRef": "hcb-materials-2025-10-05",
+      "transactionRefs": [
+        "hc-원두-2025-10-03",
+        "hc-우유-2025-10-03",
+        "hc-시럽-2025-10-03",
+        "hc-포장재-2025-10-03"
+      ],
+      "amount": 1885000,
+      "bankPaymentRef": "tx-hcb-materials-2025-10-05"
+    },
+    {
+      "billRef": "hcb-materials-2025-10-12",
+      "transactionRefs": [
+        "hc-원두-2025-10-10",
+        "hc-우유-2025-10-10",
+        "hc-시럽-2025-10-10",
+        "hc-포장재-2025-10-10"
+      ],
+      "amount": 1867000,
+      "bankPaymentRef": "tx-hcb-materials-2025-10-12"
+    },
+    {
+      "billRef": "hcb-materials-2025-10-19",
+      "transactionRefs": [
+        "hc-원두-2025-10-17",
+        "hc-우유-2025-10-17",
+        "hc-시럽-2025-10-17",
+        "hc-포장재-2025-10-17"
+      ],
+      "amount": 1864000,
+      "bankPaymentRef": "tx-hcb-materials-2025-10-19"
+    },
+    {
+      "billRef": "hcb-materials-2025-10-26",
+      "transactionRefs": [
+        "hc-원두-2025-10-24",
+        "hc-우유-2025-10-24",
+        "hc-시럽-2025-10-24",
+        "hc-포장재-2025-10-24"
+      ],
+      "amount": 1852000,
+      "bankPaymentRef": "tx-hcb-materials-2025-10-26"
+    },
+    {
+      "billRef": "hcb-materials-2025-11-09",
+      "transactionRefs": [
+        "hc-원두-2025-11-03",
+        "hc-우유-2025-11-03",
+        "hc-시럽-2025-11-03",
+        "hc-포장재-2025-11-03"
+      ],
+      "amount": 1815000,
+      "bankPaymentRef": "tx-hcb-materials-2025-11-09"
+    },
+    {
+      "billRef": "hcb-materials-2025-11-16",
+      "transactionRefs": [
+        "hc-원두-2025-11-10",
+        "hc-우유-2025-11-10",
+        "hc-시럽-2025-11-10",
+        "hc-포장재-2025-11-10"
+      ],
+      "amount": 1815000,
+      "bankPaymentRef": "tx-hcb-materials-2025-11-16"
+    },
+    {
+      "billRef": "hcb-materials-2025-11-23",
+      "transactionRefs": [
+        "hc-원두-2025-11-17",
+        "hc-우유-2025-11-17",
+        "hc-시럽-2025-11-17",
+        "hc-포장재-2025-11-17"
+      ],
+      "amount": 1812000,
+      "bankPaymentRef": "tx-hcb-materials-2025-11-23"
+    },
+    {
+      "billRef": "hcb-materials-2025-11-30",
+      "transactionRefs": [
+        "hc-원두-2025-11-24",
+        "hc-우유-2025-11-24",
+        "hc-시럽-2025-11-24",
+        "hc-포장재-2025-11-24"
+      ],
+      "amount": 1772000,
+      "bankPaymentRef": "tx-hcb-materials-2025-11-30"
+    },
+    {
+      "billRef": "hcb-materials-2025-12-07",
+      "transactionRefs": [
+        "hc-원두-2025-12-03",
+        "hc-우유-2025-12-03",
+        "hc-시럽-2025-12-03",
+        "hc-포장재-2025-12-03"
+      ],
+      "amount": 1861000,
+      "bankPaymentRef": "tx-hcb-materials-2025-12-07"
+    },
+    {
+      "billRef": "hcb-materials-2025-12-14",
+      "transactionRefs": [
+        "hc-원두-2025-12-10",
+        "hc-우유-2025-12-10",
+        "hc-시럽-2025-12-10",
+        "hc-포장재-2025-12-10"
+      ],
+      "amount": 1861000,
+      "bankPaymentRef": "tx-hcb-materials-2025-12-14"
+    },
+    {
+      "billRef": "hcb-materials-2025-12-21",
+      "transactionRefs": [
+        "hc-원두-2025-12-17",
+        "hc-우유-2025-12-17",
+        "hc-시럽-2025-12-17",
+        "hc-포장재-2025-12-17"
+      ],
+      "amount": 1824000,
+      "bankPaymentRef": "tx-hcb-materials-2025-12-21"
+    },
+    {
+      "billRef": "hcb-materials-2025-12-28",
+      "transactionRefs": [
+        "hc-원두-2025-12-24",
+        "hc-우유-2025-12-24",
+        "hc-시럽-2025-12-24",
+        "hc-포장재-2025-12-24"
+      ],
+      "amount": 1824000,
+      "bankPaymentRef": "tx-hcb-materials-2025-12-28"
+    },
+    {
+      "billRef": "hcb-materials-2026-01-04",
+      "transactionRefs": [
+        "hc-원두-2026-01-03",
+        "hc-우유-2026-01-03",
+        "hc-시럽-2026-01-03",
+        "hc-포장재-2026-01-03"
+      ],
+      "amount": 1708000,
+      "bankPaymentRef": "tx-hcb-materials-2026-01-04"
+    },
+    {
+      "billRef": "hcb-materials-2026-01-11",
+      "transactionRefs": [
+        "hc-원두-2026-01-10",
+        "hc-우유-2026-01-10",
+        "hc-시럽-2026-01-10",
+        "hc-포장재-2026-01-10"
+      ],
+      "amount": 1705000,
+      "bankPaymentRef": "tx-hcb-materials-2026-01-11"
+    },
+    {
+      "billRef": "hcb-materials-2026-01-18",
+      "transactionRefs": [
+        "hc-원두-2026-01-17",
+        "hc-우유-2026-01-17",
+        "hc-시럽-2026-01-17",
+        "hc-포장재-2026-01-17"
+      ],
+      "amount": 1705000,
+      "bankPaymentRef": "tx-hcb-materials-2026-01-18"
+    },
+    {
+      "billRef": "hcb-materials-2026-01-25",
+      "transactionRefs": [
+        "hc-원두-2026-01-24",
+        "hc-우유-2026-01-24",
+        "hc-시럽-2026-01-24",
+        "hc-포장재-2026-01-24"
+      ],
+      "amount": 1653000,
+      "bankPaymentRef": "tx-hcb-materials-2026-01-25"
+    },
+    {
+      "billRef": "hcb-materials-2026-02-08",
+      "transactionRefs": [
+        "hc-원두-2026-02-03",
+        "hc-우유-2026-02-03",
+        "hc-시럽-2026-02-03",
+        "hc-포장재-2026-02-03"
+      ],
+      "amount": 1390000,
+      "bankPaymentRef": "tx-hcb-materials-2026-02-08"
+    },
+    {
+      "billRef": "hcb-materials-2026-02-15",
+      "transactionRefs": [
+        "hc-원두-2026-02-10",
+        "hc-우유-2026-02-10",
+        "hc-시럽-2026-02-10",
+        "hc-포장재-2026-02-10"
+      ],
+      "amount": 1375000,
+      "bankPaymentRef": "tx-hcb-materials-2026-02-15"
+    },
+    {
+      "billRef": "hcb-materials-2026-02-22",
+      "transactionRefs": [
+        "hc-원두-2026-02-17",
+        "hc-우유-2026-02-17",
+        "hc-시럽-2026-02-17",
+        "hc-포장재-2026-02-17"
+      ],
+      "amount": 1375000,
+      "bankPaymentRef": "tx-hcb-materials-2026-02-22"
+    },
+    {
+      "billRef": "hcb-materials-2026-03-01",
+      "transactionRefs": [
+        "hc-원두-2026-02-24",
+        "hc-우유-2026-02-24",
+        "hc-시럽-2026-02-24",
+        "hc-포장재-2026-02-24"
+      ],
+      "amount": 1357000,
+      "bankPaymentRef": "tx-hcb-materials-2026-03-01"
+    },
+    {
+      "billRef": "hcb-materials-2026-03-08",
+      "transactionRefs": [
+        "hc-원두-2026-03-03",
+        "hc-우유-2026-03-03",
+        "hc-시럽-2026-03-03",
+        "hc-포장재-2026-03-03"
+      ],
+      "amount": 1834320,
+      "bankPaymentRef": "tx-hcb-materials-2026-03-08"
+    },
+    {
+      "billRef": "hcb-materials-2026-03-15",
+      "transactionRefs": [
+        "hc-원두-2026-03-10",
+        "hc-우유-2026-03-10",
+        "hc-시럽-2026-03-10",
+        "hc-포장재-2026-03-10"
+      ],
+      "amount": 1816320,
+      "bankPaymentRef": "tx-hcb-materials-2026-03-15"
+    },
+    {
+      "billRef": "hcb-materials-2026-03-22",
+      "transactionRefs": [
+        "hc-원두-2026-03-17",
+        "hc-우유-2026-03-17",
+        "hc-시럽-2026-03-17",
+        "hc-포장재-2026-03-17"
+      ],
+      "amount": 1801320,
+      "bankPaymentRef": "tx-hcb-materials-2026-03-22"
+    },
+    {
+      "billRef": "hcb-materials-2026-03-29",
+      "transactionRefs": [
+        "hc-원두-2026-03-24",
+        "hc-우유-2026-03-24",
+        "hc-시럽-2026-03-24",
+        "hc-포장재-2026-03-24"
+      ],
+      "amount": 1801320,
+      "bankPaymentRef": "tx-hcb-materials-2026-03-29"
+    },
+    {
+      "billRef": "hcb-materials-2026-04-05",
+      "transactionRefs": [
+        "hc-원두-2026-04-03",
+        "hc-우유-2026-04-03",
+        "hc-시럽-2026-04-03",
+        "hc-포장재-2026-04-03"
+      ],
+      "amount": 1867080,
+      "bankPaymentRef": "tx-hcb-materials-2026-04-05"
+    },
+    {
+      "billRef": "hcb-materials-2026-04-12",
+      "transactionRefs": [
+        "hc-원두-2026-04-10",
+        "hc-우유-2026-04-10",
+        "hc-시럽-2026-04-10",
+        "hc-포장재-2026-04-10"
+      ],
+      "amount": 1867080,
+      "bankPaymentRef": "tx-hcb-materials-2026-04-12"
+    },
+    {
+      "billRef": "hcb-materials-2026-04-19",
+      "transactionRefs": [
+        "hc-원두-2026-04-17",
+        "hc-우유-2026-04-17",
+        "hc-시럽-2026-04-17",
+        "hc-포장재-2026-04-17"
+      ],
+      "amount": 1825320,
+      "bankPaymentRef": "tx-hcb-materials-2026-04-19"
+    },
+    {
+      "billRef": "hcb-materials-2026-04-26",
+      "transactionRefs": [
+        "hc-원두-2026-04-24",
+        "hc-우유-2026-04-24",
+        "hc-시럽-2026-04-24",
+        "hc-포장재-2026-04-24"
+      ],
+      "amount": 1825320,
+      "bankPaymentRef": "tx-hcb-materials-2026-04-26"
+    },
+    {
+      "billRef": "hcb-materials-2026-05-03",
+      "transactionRefs": [
+        "hc-원두-2026-05-03",
+        "hc-우유-2026-05-03",
+        "hc-시럽-2026-05-03",
+        "hc-포장재-2026-05-03"
+      ],
+      "amount": 2100120,
+      "bankPaymentRef": "tx-hcb-materials-2026-05-03"
+    },
+    {
+      "billRef": "hcb-materials-2026-05-10",
+      "transactionRefs": [
+        "hc-원두-2026-05-10",
+        "hc-우유-2026-05-10",
+        "hc-시럽-2026-05-10",
+        "hc-포장재-2026-05-10"
+      ],
+      "amount": 2085120,
+      "bankPaymentRef": "tx-hcb-materials-2026-05-10"
+    },
+    {
+      "billRef": "hcb-materials-2026-05-17",
+      "transactionRefs": [
+        "hc-원두-2026-05-17",
+        "hc-우유-2026-05-17",
+        "hc-시럽-2026-05-17",
+        "hc-포장재-2026-05-17"
+      ],
+      "amount": 2043360,
+      "bankPaymentRef": "tx-hcb-materials-2026-05-17"
+    },
+    {
+      "billRef": "hcb-materials-2026-05-24",
+      "transactionRefs": [
+        "hc-원두-2026-05-24",
+        "hc-우유-2026-05-24",
+        "hc-시럽-2026-05-24",
+        "hc-포장재-2026-05-24"
+      ],
+      "amount": 2043360,
+      "bankPaymentRef": "tx-hcb-materials-2026-05-24"
+    },
+    {
+      "billRef": "hcb-materials-2026-06-07",
+      "transactionRefs": [
+        "hc-원두-2026-06-03",
+        "hc-우유-2026-06-03",
+        "hc-시럽-2026-06-03",
+        "hc-포장재-2026-06-03"
+      ],
+      "amount": 1977600,
+      "bankPaymentRef": "tx-hcb-materials-2026-06-07"
+    },
+    {
+      "billRef": "hcb-materials-2026-06-14",
+      "transactionRefs": [
+        "hc-원두-2026-06-10",
+        "hc-우유-2026-06-10",
+        "hc-시럽-2026-06-10",
+        "hc-포장재-2026-06-10"
+      ],
+      "amount": 1977600,
+      "bankPaymentRef": "tx-hcb-materials-2026-06-14"
+    },
+    {
+      "billRef": "hcb-materials-2026-06-21",
+      "transactionRefs": [
+        "hc-원두-2026-06-17",
+        "hc-우유-2026-06-17",
+        "hc-시럽-2026-06-17",
+        "hc-포장재-2026-06-17"
+      ],
+      "amount": 1935840,
+      "bankPaymentRef": "tx-hcb-materials-2026-06-21"
+    },
+    {
+      "billRef": "hcb-materials-2026-06-28",
+      "transactionRefs": [
+        "hc-원두-2026-06-24",
+        "hc-우유-2026-06-24",
+        "hc-시럽-2026-06-24",
+        "hc-포장재-2026-06-24"
+      ],
+      "amount": 1935840,
+      "bankPaymentRef": "tx-hcb-materials-2026-06-28"
+    },
+    {
+      "billRef": "hcb-materials-2026-07-05",
+      "transactionRefs": [
+        "hc-원두-2026-07-03",
+        "hc-우유-2026-07-03",
+        "hc-시럽-2026-07-03",
+        "hc-포장재-2026-07-03"
+      ],
+      "amount": 2216640,
+      "bankPaymentRef": "tx-hcb-materials-2026-07-05"
+    },
+    {
+      "billRef": "hcb-materials-2026-07-12",
+      "transactionRefs": [
+        "hc-원두-2026-07-10",
+        "hc-우유-2026-07-10",
+        "hc-시럽-2026-07-10",
+        "hc-포장재-2026-07-10"
+      ],
+      "amount": 2216640,
+      "bankPaymentRef": "tx-hcb-materials-2026-07-12"
+    },
+    {
+      "billRef": "hcb-materials-2026-07-19",
+      "transactionRefs": [
+        "hc-원두-2026-07-17",
+        "hc-우유-2026-07-17",
+        "hc-시럽-2026-07-17",
+        "hc-포장재-2026-07-17"
+      ],
+      "amount": 2216640,
+      "bankPaymentRef": "tx-hcb-materials-2026-07-19"
+    },
+    {
+      "billRef": "hcb-materials-2026-07-26",
+      "transactionRefs": [
+        "hc-원두-2026-07-24",
+        "hc-우유-2026-07-24",
+        "hc-시럽-2026-07-24",
+        "hc-포장재-2026-07-24"
+      ],
+      "amount": 2183640,
+      "bankPaymentRef": "tx-hcb-materials-2026-07-26"
+    },
+    {
+      "billRef": "hcb-materials-2026-08-09",
+      "transactionRefs": [
+        "hc-원두-2026-08-03",
+        "hc-우유-2026-08-03",
+        "hc-시럽-2026-08-03",
+        "hc-포장재-2026-08-03"
+      ],
+      "amount": 2138880,
+      "bankPaymentRef": "tx-hcb-materials-2026-08-09"
+    },
+    {
+      "billRef": "hcb-materials-2026-08-16",
+      "transactionRefs": [
+        "hc-원두-2026-08-10",
+        "hc-우유-2026-08-10",
+        "hc-시럽-2026-08-10",
+        "hc-포장재-2026-08-10"
+      ],
+      "amount": 2138880,
+      "bankPaymentRef": "tx-hcb-materials-2026-08-16"
+    },
+    {
+      "billRef": "hcb-materials-2026-08-23",
+      "transactionRefs": [
+        "hc-원두-2026-08-17",
+        "hc-우유-2026-08-17",
+        "hc-시럽-2026-08-17",
+        "hc-포장재-2026-08-17"
+      ],
+      "amount": 2115120,
+      "bankPaymentRef": "tx-hcb-materials-2026-08-23"
+    },
+    {
+      "billRef": "hcb-materials-2026-08-30",
+      "transactionRefs": [
+        "hc-원두-2026-08-24",
+        "hc-우유-2026-08-24",
+        "hc-시럽-2026-08-24",
+        "hc-포장재-2026-08-24"
+      ],
+      "amount": 2100120,
+      "bankPaymentRef": null
+    },
+    {
+      "billRef": "hcb-operations-2024-09-08",
+      "transactionRefs": [
+        "hc-POS 구독-2024-09"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2024-09-08"
+    },
+    {
+      "billRef": "hcb-operations-2024-09-15",
+      "transactionRefs": [
+        "hc-통신-2024-09"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2024-09-15"
+    },
+    {
+      "billRef": "hcb-operations-2024-09-22",
+      "transactionRefs": [
+        "hc-청소용품-2024-09"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2024-09-22"
+    },
+    {
+      "billRef": "hcb-operations-2024-10-06",
+      "transactionRefs": [
+        "hc-POS 구독-2024-10"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2024-10-06"
+    },
+    {
+      "billRef": "hcb-operations-2024-10-13",
+      "transactionRefs": [
+        "hc-통신-2024-10"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2024-10-13"
+    },
+    {
+      "billRef": "hcb-operations-2024-10-27",
+      "transactionRefs": [
+        "hc-청소용품-2024-10"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2024-10-27"
+    },
+    {
+      "billRef": "hcb-operations-2024-11-10",
+      "transactionRefs": [
+        "hc-POS 구독-2024-11"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2024-11-10"
+    },
+    {
+      "billRef": "hcb-operations-2024-11-17",
+      "transactionRefs": [
+        "hc-통신-2024-11"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2024-11-17"
+    },
+    {
+      "billRef": "hcb-operations-2024-11-24",
+      "transactionRefs": [
+        "hc-청소용품-2024-11"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2024-11-24"
+    },
+    {
+      "billRef": "hcb-operations-2024-12-08",
+      "transactionRefs": [
+        "hc-POS 구독-2024-12"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2024-12-08"
+    },
+    {
+      "billRef": "hcb-operations-2024-12-15",
+      "transactionRefs": [
+        "hc-통신-2024-12"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2024-12-15"
+    },
+    {
+      "billRef": "hcb-operations-2024-12-22",
+      "transactionRefs": [
+        "hc-청소용품-2024-12"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2024-12-22"
+    },
+    {
+      "billRef": "hcb-operations-2025-01-05",
+      "transactionRefs": [
+        "hc-POS 구독-2025-01"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-01-05"
+    },
+    {
+      "billRef": "hcb-operations-2025-01-12",
+      "transactionRefs": [
+        "hc-통신-2025-01"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-01-12"
+    },
+    {
+      "billRef": "hcb-operations-2025-01-26",
+      "transactionRefs": [
+        "hc-청소용품-2025-01"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-01-26"
+    },
+    {
+      "billRef": "hcb-operations-2025-02-09",
+      "transactionRefs": [
+        "hc-POS 구독-2025-02"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-02-09"
+    },
+    {
+      "billRef": "hcb-operations-2025-02-16",
+      "transactionRefs": [
+        "hc-통신-2025-02"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-02-16"
+    },
+    {
+      "billRef": "hcb-operations-2025-02-23",
+      "transactionRefs": [
+        "hc-청소용품-2025-02"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-02-23"
+    },
+    {
+      "billRef": "hcb-operations-2025-03-09",
+      "transactionRefs": [
+        "hc-POS 구독-2025-03"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-03-09"
+    },
+    {
+      "billRef": "hcb-operations-2025-03-16",
+      "transactionRefs": [
+        "hc-통신-2025-03"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-03-16"
+    },
+    {
+      "billRef": "hcb-operations-2025-03-23",
+      "transactionRefs": [
+        "hc-청소용품-2025-03"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-03-23"
+    },
+    {
+      "billRef": "hcb-operations-2025-04-06",
+      "transactionRefs": [
+        "hc-POS 구독-2025-04"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-04-06"
+    },
+    {
+      "billRef": "hcb-operations-2025-04-13",
+      "transactionRefs": [
+        "hc-통신-2025-04",
+        "hc-check-approved"
+      ],
+      "amount": 89000,
+      "bankPaymentRef": "tx-hcb-operations-2025-04-13"
+    },
+    {
+      "billRef": "hcb-operations-2025-04-27",
+      "transactionRefs": [
+        "hc-청소용품-2025-04"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-04-27"
+    },
+    {
+      "billRef": "hcb-operations-2025-05-11",
+      "transactionRefs": [
+        "hc-POS 구독-2025-05"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-05-11"
+    },
+    {
+      "billRef": "hcb-operations-2025-05-18",
+      "transactionRefs": [
+        "hc-통신-2025-05"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-05-18"
+    },
+    {
+      "billRef": "hcb-operations-2025-05-25",
+      "transactionRefs": [
+        "hc-청소용품-2025-05"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-05-25"
+    },
+    {
+      "billRef": "hcb-operations-2025-06-08",
+      "transactionRefs": [
+        "hc-POS 구독-2025-06"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-06-08"
+    },
+    {
+      "billRef": "hcb-operations-2025-06-15",
+      "transactionRefs": [
+        "hc-통신-2025-06"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-06-15"
+    },
+    {
+      "billRef": "hcb-operations-2025-06-22",
+      "transactionRefs": [
+        "hc-청소용품-2025-06"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-06-22"
+    },
+    {
+      "billRef": "hcb-operations-2025-07-06",
+      "transactionRefs": [
+        "hc-POS 구독-2025-07"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-07-06"
+    },
+    {
+      "billRef": "hcb-operations-2025-07-13",
+      "transactionRefs": [
+        "hc-통신-2025-07"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-07-13"
+    },
+    {
+      "billRef": "hcb-operations-2025-07-27",
+      "transactionRefs": [
+        "hc-청소용품-2025-07"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-07-27"
+    },
+    {
+      "billRef": "hcb-operations-2025-08-10",
+      "transactionRefs": [
+        "hc-POS 구독-2025-08"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-08-10"
+    },
+    {
+      "billRef": "hcb-operations-2025-08-17",
+      "transactionRefs": [
+        "hc-통신-2025-08"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-08-17"
+    },
+    {
+      "billRef": "hcb-operations-2025-08-24",
+      "transactionRefs": [
+        "hc-청소용품-2025-08"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-08-24"
+    },
+    {
+      "billRef": "hcb-operations-2025-09-07",
+      "transactionRefs": [
+        "hc-POS 구독-2025-09"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-09-07"
+    },
+    {
+      "billRef": "hcb-operations-2025-09-14",
+      "transactionRefs": [
+        "hc-통신-2025-09"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-09-14"
+    },
+    {
+      "billRef": "hcb-operations-2025-09-28",
+      "transactionRefs": [
+        "hc-청소용품-2025-09"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-09-28"
+    },
+    {
+      "billRef": "hcb-operations-2025-10-05",
+      "transactionRefs": [
+        "hc-POS 구독-2025-10"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-10-05"
+    },
+    {
+      "billRef": "hcb-operations-2025-10-12",
+      "transactionRefs": [
+        "hc-통신-2025-10"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-10-12"
+    },
+    {
+      "billRef": "hcb-operations-2025-10-26",
+      "transactionRefs": [
+        "hc-청소용품-2025-10"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-10-26"
+    },
+    {
+      "billRef": "hcb-operations-2025-11-09",
+      "transactionRefs": [
+        "hc-POS 구독-2025-11",
+        "hc-ad-2025-11-04"
+      ],
+      "amount": 405000,
+      "bankPaymentRef": "tx-hcb-operations-2025-11-09"
+    },
+    {
+      "billRef": "hcb-operations-2025-11-16",
+      "transactionRefs": [
+        "hc-통신-2025-11"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-11-16"
+    },
+    {
+      "billRef": "hcb-operations-2025-11-23",
+      "transactionRefs": [
+        "hc-청소용품-2025-11"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-11-23"
+    },
+    {
+      "billRef": "hcb-operations-2025-12-07",
+      "transactionRefs": [
+        "hc-POS 구독-2025-12"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2025-12-07"
+    },
+    {
+      "billRef": "hcb-operations-2025-12-14",
+      "transactionRefs": [
+        "hc-통신-2025-12"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2025-12-14"
+    },
+    {
+      "billRef": "hcb-operations-2025-12-28",
+      "transactionRefs": [
+        "hc-청소용품-2025-12"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2025-12-28"
+    },
+    {
+      "billRef": "hcb-operations-2026-01-11",
+      "transactionRefs": [
+        "hc-POS 구독-2026-01"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-01-11"
+    },
+    {
+      "billRef": "hcb-operations-2026-01-18",
+      "transactionRefs": [
+        "hc-통신-2026-01"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-01-18"
+    },
+    {
+      "billRef": "hcb-operations-2026-01-25",
+      "transactionRefs": [
+        "hc-청소용품-2026-01"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-01-25"
+    },
+    {
+      "billRef": "hcb-operations-2026-02-08",
+      "transactionRefs": [
+        "hc-POS 구독-2026-02"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-02-08"
+    },
+    {
+      "billRef": "hcb-operations-2026-02-15",
+      "transactionRefs": [
+        "hc-통신-2026-02"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-02-15"
+    },
+    {
+      "billRef": "hcb-operations-2026-02-22",
+      "transactionRefs": [
+        "hc-청소용품-2026-02"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-02-22"
+    },
+    {
+      "billRef": "hcb-operations-2026-03-08",
+      "transactionRefs": [
+        "hc-POS 구독-2026-03"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-03-08"
+    },
+    {
+      "billRef": "hcb-operations-2026-03-15",
+      "transactionRefs": [
+        "hc-통신-2026-03"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-03-15"
+    },
+    {
+      "billRef": "hcb-operations-2026-03-22",
+      "transactionRefs": [
+        "hc-청소용품-2026-03"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-03-22"
+    },
+    {
+      "billRef": "hcb-operations-2026-04-05",
+      "transactionRefs": [
+        "hc-POS 구독-2026-04"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-04-05"
+    },
+    {
+      "billRef": "hcb-operations-2026-04-12",
+      "transactionRefs": [
+        "hc-통신-2026-04"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-04-12"
+    },
+    {
+      "billRef": "hcb-operations-2026-04-26",
+      "transactionRefs": [
+        "hc-청소용품-2026-04"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-04-26"
+    },
+    {
+      "billRef": "hcb-operations-2026-05-10",
+      "transactionRefs": [
+        "hc-POS 구독-2026-05"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-05-10"
+    },
+    {
+      "billRef": "hcb-operations-2026-05-17",
+      "transactionRefs": [
+        "hc-통신-2026-05"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-05-17"
+    },
+    {
+      "billRef": "hcb-operations-2026-05-24",
+      "transactionRefs": [
+        "hc-청소용품-2026-05"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-05-24"
+    },
+    {
+      "billRef": "hcb-operations-2026-06-07",
+      "transactionRefs": [
+        "hc-POS 구독-2026-06"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-06-07"
+    },
+    {
+      "billRef": "hcb-operations-2026-06-14",
+      "transactionRefs": [
+        "hc-통신-2026-06",
+        "hc-grinder-2026-06-09"
+      ],
+      "amount": 1277000,
+      "bankPaymentRef": "tx-hcb-operations-2026-06-14"
+    },
+    {
+      "billRef": "hcb-operations-2026-06-28",
+      "transactionRefs": [
+        "hc-청소용품-2026-06"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-06-28"
+    },
+    {
+      "billRef": "hcb-operations-2026-07-05",
+      "transactionRefs": [
+        "hc-POS 구독-2026-07"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-07-05"
+    },
+    {
+      "billRef": "hcb-operations-2026-07-12",
+      "transactionRefs": [
+        "hc-통신-2026-07"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-07-12"
+    },
+    {
+      "billRef": "hcb-operations-2026-07-26",
+      "transactionRefs": [
+        "hc-청소용품-2026-07"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-07-26"
+    },
+    {
+      "billRef": "hcb-operations-2026-08-09",
+      "transactionRefs": [
+        "hc-POS 구독-2026-08"
+      ],
+      "amount": 55000,
+      "bankPaymentRef": "tx-hcb-operations-2026-08-09"
+    },
+    {
+      "billRef": "hcb-operations-2026-08-16",
+      "transactionRefs": [
+        "hc-통신-2026-08"
+      ],
+      "amount": 77000,
+      "bankPaymentRef": "tx-hcb-operations-2026-08-16"
+    },
+    {
+      "billRef": "hcb-operations-2026-08-23",
+      "transactionRefs": [
+        "hc-청소용품-2026-08"
+      ],
+      "amount": 110000,
+      "bankPaymentRef": "tx-hcb-operations-2026-08-23"
+    }
+  ]
+}

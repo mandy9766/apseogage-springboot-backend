@@ -1,0 +1,107 @@
+{
+  "seedVersion": "2.0.0",
+  "inputSchemaVersion": 2,
+  "generatorRuleVersion": "2.0.0",
+  "generatedBy": "infra/seed/tools/generate_seed_200.py",
+  "period": {
+    "start": "2024-09-01",
+    "end": "2026-08-31"
+  },
+  "timeZone": "Asia/Seoul",
+  "baseMonth": "2026-09",
+  "planningBaseDate": "2026-09-01",
+  "planningMonthlyEnd": "2027-08-31",
+  "storeCode": "CAFE-SEED-02",
+  "disclaimer": "전부 합성 카페 테스트 데이터. 실금융망 이력과 혼합 금지.",
+  "requiredInputs": [
+    "raw/accounts.json",
+    "raw/bank-transactions.json",
+    "raw/pos-sales.json",
+    "raw/settlements.json",
+    "raw/planned-expenses.json",
+    "raw/held-cards.json",
+    "raw/held-card-transactions.json",
+    "raw/held-card-bills.json",
+    "calendar.json"
+  ],
+  "files": [
+    {
+      "path": "calendar.json",
+      "scope": "INPUT",
+      "sha256": "c8fa6ace99028c5530b2267f7099727d4663aab53943b7ccab315cd7547991fc",
+      "bytes": 602
+    },
+    {
+      "path": "golden/card-reconciliation.json",
+      "scope": "GOLDEN",
+      "sha256": "2396eb7b73b95e2a16ceb124461771f091d5dd89bda75bd1ff81f52082bf8669",
+      "bytes": 43912
+    },
+    {
+      "path": "golden/hand-check.md",
+      "scope": "GOLDEN",
+      "sha256": "d3e8e57f920389efd4cc67c7400acabf50b5b4899ffc94f132a8a78e52e1b7ae",
+      "bytes": 1887
+    },
+    {
+      "path": "golden/loan-schedule.json",
+      "scope": "GOLDEN",
+      "sha256": "905e53dfc48edede00b31ebe55d5689e971926b77b195f8782677dc5f29a2d97",
+      "bytes": 2983
+    },
+    {
+      "path": "golden/monthly-ledger.json",
+      "scope": "GOLDEN",
+      "sha256": "7137243c6aa48e34115c66cca717d87ba5cc60ace50bfb5f6b8f4333dce1acb8",
+      "bytes": 5037
+    },
+    {
+      "path": "raw/accounts.json",
+      "scope": "INPUT",
+      "sha256": "499e3eb0aa47f1bc852720cdbe8455a6ada37f3cd2d8b946c00dd00abafe6273",
+      "bytes": 1095
+    },
+    {
+      "path": "raw/bank-transactions.json",
+      "scope": "INPUT",
+      "sha256": "3fe98b1cddd3f13cc4848b02925490e746fc5ccdc347fe424e3639e559d6a57c",
+      "bytes": 401486
+    },
+    {
+      "path": "raw/held-card-bills.json",
+      "scope": "INPUT",
+      "sha256": "8a4c8c7400ace18a9a1859d434c4bb3803331ff0609febe2749b4d5e52365c27",
+      "bytes": 66106
+    },
+    {
+      "path": "raw/held-card-transactions.json",
+      "scope": "INPUT",
+      "sha256": "1cb7c1ef4a44277ab9df57a83ccff2b7d6174c093fda4bce3501730e2291ef88",
+      "bytes": 253377
+    },
+    {
+      "path": "raw/held-cards.json",
+      "scope": "INPUT",
+      "sha256": "daa0290d10e8c1ae8cfe837581a57ed224a6b31b11ca3fd6ed2a6e98f8c3bac3",
+      "bytes": 659
+    },
+    {
+      "path": "raw/planned-expenses.json",
+      "scope": "INPUT",
+      "sha256": "8bc08518a5728e9d1e7d318ec9ab3ff50c87c2d5a147c62faf6097628f945f7c",
+      "bytes": 231
+    },
+    {
+      "path": "raw/pos-sales.json",
+      "scope": "INPUT",
+      "sha256": "5f0804df803eaafb63ee778fe3ae34e26a78b79ab56efddca3bf6d028244d794",
+      "bytes": 859246
+    },
+    {
+      "path": "raw/settlements.json",
+      "scope": "INPUT",
+      "sha256": "f94ccff36a3da5ecd4cfbc26f2dd57ac0474dc9ba3852cab4d7bba6da860545a",
+      "bytes": 99982
+    }
+  ]
+}

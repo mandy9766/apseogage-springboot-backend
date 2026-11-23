@@ -1,0 +1,3492 @@
+{
+  "rows": [
+    {
+      "sourceRecordId": "stl-card-2024-09-01",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-09-01",
+      "salesPeriodEnd": "2024-09-01",
+      "grossAmount": 361000,
+      "deductionAmount": 794,
+      "expectedNetAmount": 360206,
+      "expectedSettlementDate": "2024-09-04",
+      "deductionBreakdown": {
+        "정산공제": 794
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-04"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-09-01",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-09-01",
+      "salesPeriodEnd": "2024-09-01",
+      "grossAmount": 167500,
+      "deductionAmount": 3015,
+      "expectedNetAmount": 164485,
+      "expectedSettlementDate": "2024-09-06",
+      "deductionBreakdown": {
+        "정산공제": 3015
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-06"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-09-02",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-09-02",
+      "salesPeriodEnd": "2024-09-08",
+      "grossAmount": 2708500,
+      "deductionAmount": 5959,
+      "expectedNetAmount": 2702541,
+      "expectedSettlementDate": "2024-09-11",
+      "deductionBreakdown": {
+        "정산공제": 5959
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-11"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-09-02",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-09-02",
+      "salesPeriodEnd": "2024-09-08",
+      "grossAmount": 1315000,
+      "deductionAmount": 23670,
+      "expectedNetAmount": 1291330,
+      "expectedSettlementDate": "2024-09-13",
+      "deductionBreakdown": {
+        "정산공제": 23670
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-13"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-09-09",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-09-09",
+      "salesPeriodEnd": "2024-09-15",
+      "grossAmount": 2669500,
+      "deductionAmount": 5873,
+      "expectedNetAmount": 2663627,
+      "expectedSettlementDate": "2024-09-18",
+      "deductionBreakdown": {
+        "정산공제": 5873
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-18"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-09-09",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-09-09",
+      "salesPeriodEnd": "2024-09-15",
+      "grossAmount": 1308000,
+      "deductionAmount": 23544,
+      "expectedNetAmount": 1284456,
+      "expectedSettlementDate": "2024-09-20",
+      "deductionBreakdown": {
+        "정산공제": 23544
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-20"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-09-16",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-09-16",
+      "salesPeriodEnd": "2024-09-22",
+      "grossAmount": 2711000,
+      "deductionAmount": 5964,
+      "expectedNetAmount": 2705036,
+      "expectedSettlementDate": "2024-09-25",
+      "deductionBreakdown": {
+        "정산공제": 5964
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-25"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-09-16",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-09-16",
+      "salesPeriodEnd": "2024-09-22",
+      "grossAmount": 1341500,
+      "deductionAmount": 24147,
+      "expectedNetAmount": 1317353,
+      "expectedSettlementDate": "2024-09-27",
+      "deductionBreakdown": {
+        "정산공제": 24147
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-09-27"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-09-23",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-09-23",
+      "salesPeriodEnd": "2024-09-29",
+      "grossAmount": 2640500,
+      "deductionAmount": 5809,
+      "expectedNetAmount": 2634691,
+      "expectedSettlementDate": "2024-10-02",
+      "deductionBreakdown": {
+        "정산공제": 5809
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-02"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-09-23",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-09-23",
+      "salesPeriodEnd": "2024-09-29",
+      "grossAmount": 1292000,
+      "deductionAmount": 23256,
+      "expectedNetAmount": 1268744,
+      "expectedSettlementDate": "2024-10-04",
+      "deductionBreakdown": {
+        "정산공제": 23256
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-04"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-09-30",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-09-30",
+      "salesPeriodEnd": "2024-10-06",
+      "grossAmount": 2782000,
+      "deductionAmount": 6120,
+      "expectedNetAmount": 2775880,
+      "expectedSettlementDate": "2024-10-09",
+      "deductionBreakdown": {
+        "정산공제": 6120
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-09"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-09-30",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-09-30",
+      "salesPeriodEnd": "2024-10-06",
+      "grossAmount": 1359000,
+      "deductionAmount": 24462,
+      "expectedNetAmount": 1334538,
+      "expectedSettlementDate": "2024-10-11",
+      "deductionBreakdown": {
+        "정산공제": 24462
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-11"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-10-07",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-10-07",
+      "salesPeriodEnd": "2024-10-13",
+      "grossAmount": 2684000,
+      "deductionAmount": 5905,
+      "expectedNetAmount": 2678095,
+      "expectedSettlementDate": "2024-10-16",
+      "deductionBreakdown": {
+        "정산공제": 5905
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-16"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-10-07",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-10-07",
+      "salesPeriodEnd": "2024-10-13",
+      "grossAmount": 1326500,
+      "deductionAmount": 23877,
+      "expectedNetAmount": 1302623,
+      "expectedSettlementDate": "2024-10-18",
+      "deductionBreakdown": {
+        "정산공제": 23877
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-18"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-10-14",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-10-14",
+      "salesPeriodEnd": "2024-10-20",
+      "grossAmount": 2804000,
+      "deductionAmount": 6169,
+      "expectedNetAmount": 2797831,
+      "expectedSettlementDate": "2024-10-23",
+      "deductionBreakdown": {
+        "정산공제": 6169
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-23"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-10-14",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-10-14",
+      "salesPeriodEnd": "2024-10-20",
+      "grossAmount": 1377500,
+      "deductionAmount": 24795,
+      "expectedNetAmount": 1352705,
+      "expectedSettlementDate": "2024-10-25",
+      "deductionBreakdown": {
+        "정산공제": 24795
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-25"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-10-21",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-10-21",
+      "salesPeriodEnd": "2024-10-27",
+      "grossAmount": 2720500,
+      "deductionAmount": 5985,
+      "expectedNetAmount": 2714515,
+      "expectedSettlementDate": "2024-10-30",
+      "deductionBreakdown": {
+        "정산공제": 5985
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-10-30"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-10-21",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-10-21",
+      "salesPeriodEnd": "2024-10-27",
+      "grossAmount": 1329500,
+      "deductionAmount": 23931,
+      "expectedNetAmount": 1305569,
+      "expectedSettlementDate": "2024-11-01",
+      "deductionBreakdown": {
+        "정산공제": 23931
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-01"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-10-28",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-10-28",
+      "salesPeriodEnd": "2024-11-03",
+      "grossAmount": 2747000,
+      "deductionAmount": 6043,
+      "expectedNetAmount": 2740957,
+      "expectedSettlementDate": "2024-11-06",
+      "deductionBreakdown": {
+        "정산공제": 6043
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-06"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-10-28",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-10-28",
+      "salesPeriodEnd": "2024-11-03",
+      "grossAmount": 1358000,
+      "deductionAmount": 24444,
+      "expectedNetAmount": 1333556,
+      "expectedSettlementDate": "2024-11-08",
+      "deductionBreakdown": {
+        "정산공제": 24444
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-08"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-11-04",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-11-04",
+      "salesPeriodEnd": "2024-11-10",
+      "grossAmount": 2688000,
+      "deductionAmount": 5914,
+      "expectedNetAmount": 2682086,
+      "expectedSettlementDate": "2024-11-13",
+      "deductionBreakdown": {
+        "정산공제": 5914
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-13"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-11-04",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-11-04",
+      "salesPeriodEnd": "2024-11-10",
+      "grossAmount": 1329500,
+      "deductionAmount": 23931,
+      "expectedNetAmount": 1305569,
+      "expectedSettlementDate": "2024-11-15",
+      "deductionBreakdown": {
+        "정산공제": 23931
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-15"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-11-11",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-11-11",
+      "salesPeriodEnd": "2024-11-17",
+      "grossAmount": 2735000,
+      "deductionAmount": 6017,
+      "expectedNetAmount": 2728983,
+      "expectedSettlementDate": "2024-11-20",
+      "deductionBreakdown": {
+        "정산공제": 6017
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-20"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-11-11",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-11-11",
+      "salesPeriodEnd": "2024-11-17",
+      "grossAmount": 1337500,
+      "deductionAmount": 24075,
+      "expectedNetAmount": 1313425,
+      "expectedSettlementDate": "2024-11-22",
+      "deductionBreakdown": {
+        "정산공제": 24075
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-22"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-11-18",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-11-18",
+      "salesPeriodEnd": "2024-11-24",
+      "grossAmount": 2714000,
+      "deductionAmount": 5971,
+      "expectedNetAmount": 2708029,
+      "expectedSettlementDate": "2024-11-27",
+      "deductionBreakdown": {
+        "정산공제": 5971
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-27"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-11-18",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-11-18",
+      "salesPeriodEnd": "2024-11-24",
+      "grossAmount": 1337500,
+      "deductionAmount": 24075,
+      "expectedNetAmount": 1313425,
+      "expectedSettlementDate": "2024-11-29",
+      "deductionBreakdown": {
+        "정산공제": 24075
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-11-29"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-11-25",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-11-25",
+      "salesPeriodEnd": "2024-12-01",
+      "grossAmount": 2730000,
+      "deductionAmount": 6006,
+      "expectedNetAmount": 2723994,
+      "expectedSettlementDate": "2024-12-04",
+      "deductionBreakdown": {
+        "정산공제": 6006
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-04"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-11-25",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-11-25",
+      "salesPeriodEnd": "2024-12-01",
+      "grossAmount": 1319000,
+      "deductionAmount": 23742,
+      "expectedNetAmount": 1295258,
+      "expectedSettlementDate": "2024-12-06",
+      "deductionBreakdown": {
+        "정산공제": 23742
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-06"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-12-02",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-12-02",
+      "salesPeriodEnd": "2024-12-08",
+      "grossAmount": 2856500,
+      "deductionAmount": 6284,
+      "expectedNetAmount": 2850216,
+      "expectedSettlementDate": "2024-12-11",
+      "deductionBreakdown": {
+        "정산공제": 6284
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-11"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-12-02",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-12-02",
+      "salesPeriodEnd": "2024-12-08",
+      "grossAmount": 1408500,
+      "deductionAmount": 25353,
+      "expectedNetAmount": 1383147,
+      "expectedSettlementDate": "2024-12-13",
+      "deductionBreakdown": {
+        "정산공제": 25353
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-13"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-12-09",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-12-09",
+      "salesPeriodEnd": "2024-12-15",
+      "grossAmount": 2841000,
+      "deductionAmount": 6250,
+      "expectedNetAmount": 2834750,
+      "expectedSettlementDate": "2024-12-18",
+      "deductionBreakdown": {
+        "정산공제": 6250
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-18"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-12-09",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-12-09",
+      "salesPeriodEnd": "2024-12-15",
+      "grossAmount": 1400000,
+      "deductionAmount": 25200,
+      "expectedNetAmount": 1374800,
+      "expectedSettlementDate": "2024-12-20",
+      "deductionBreakdown": {
+        "정산공제": 25200
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-20"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-12-16",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-12-16",
+      "salesPeriodEnd": "2024-12-22",
+      "grossAmount": 2940000,
+      "deductionAmount": 6468,
+      "expectedNetAmount": 2933532,
+      "expectedSettlementDate": "2024-12-25",
+      "deductionBreakdown": {
+        "정산공제": 6468
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-25"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-12-16",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-12-16",
+      "salesPeriodEnd": "2024-12-22",
+      "grossAmount": 1427000,
+      "deductionAmount": 25686,
+      "expectedNetAmount": 1401314,
+      "expectedSettlementDate": "2024-12-27",
+      "deductionBreakdown": {
+        "정산공제": 25686
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2024-12-27"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-12-23",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-12-23",
+      "salesPeriodEnd": "2024-12-29",
+      "grossAmount": 2818000,
+      "deductionAmount": 6200,
+      "expectedNetAmount": 2811800,
+      "expectedSettlementDate": "2025-01-01",
+      "deductionBreakdown": {
+        "정산공제": 6200
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-01"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-12-23",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-12-23",
+      "salesPeriodEnd": "2024-12-29",
+      "grossAmount": 1379000,
+      "deductionAmount": 24822,
+      "expectedNetAmount": 1354178,
+      "expectedSettlementDate": "2025-01-03",
+      "deductionBreakdown": {
+        "정산공제": 24822
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-03"
+    },
+    {
+      "sourceRecordId": "stl-card-2024-12-30",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2024-12-30",
+      "salesPeriodEnd": "2025-01-05",
+      "grossAmount": 2632000,
+      "deductionAmount": 5790,
+      "expectedNetAmount": 2626210,
+      "expectedSettlementDate": "2025-01-08",
+      "deductionBreakdown": {
+        "정산공제": 5790
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-08"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2024-12-30",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2024-12-30",
+      "salesPeriodEnd": "2025-01-05",
+      "grossAmount": 1307000,
+      "deductionAmount": 23526,
+      "expectedNetAmount": 1283474,
+      "expectedSettlementDate": "2025-01-10",
+      "deductionBreakdown": {
+        "정산공제": 23526
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-10"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-01-06",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-01-06",
+      "salesPeriodEnd": "2025-01-12",
+      "grossAmount": 2507000,
+      "deductionAmount": 5515,
+      "expectedNetAmount": 2501485,
+      "expectedSettlementDate": "2025-01-15",
+      "deductionBreakdown": {
+        "정산공제": 5515
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-15"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-01-06",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-01-06",
+      "salesPeriodEnd": "2025-01-12",
+      "grossAmount": 1241000,
+      "deductionAmount": 22338,
+      "expectedNetAmount": 1218662,
+      "expectedSettlementDate": "2025-01-17",
+      "deductionBreakdown": {
+        "정산공제": 22338
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-17"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-01-13",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-01-13",
+      "salesPeriodEnd": "2025-01-19",
+      "grossAmount": 2609000,
+      "deductionAmount": 5740,
+      "expectedNetAmount": 2603260,
+      "expectedSettlementDate": "2025-01-22",
+      "deductionBreakdown": {
+        "정산공제": 5740
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-22"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-01-13",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-01-13",
+      "salesPeriodEnd": "2025-01-19",
+      "grossAmount": 1281500,
+      "deductionAmount": 23067,
+      "expectedNetAmount": 1258433,
+      "expectedSettlementDate": "2025-01-24",
+      "deductionBreakdown": {
+        "정산공제": 23067
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-24"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-01-20",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-01-20",
+      "salesPeriodEnd": "2025-01-26",
+      "grossAmount": 2540000,
+      "deductionAmount": 5588,
+      "expectedNetAmount": 2534412,
+      "expectedSettlementDate": "2025-01-29",
+      "deductionBreakdown": {
+        "정산공제": 5588
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-29"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-01-20",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-01-20",
+      "salesPeriodEnd": "2025-01-26",
+      "grossAmount": 1239500,
+      "deductionAmount": 22311,
+      "expectedNetAmount": 1217189,
+      "expectedSettlementDate": "2025-01-31",
+      "deductionBreakdown": {
+        "정산공제": 22311
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-01-31"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-01-27",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-01-27",
+      "salesPeriodEnd": "2025-02-02",
+      "grossAmount": 1254500,
+      "deductionAmount": 2760,
+      "expectedNetAmount": 1251740,
+      "expectedSettlementDate": "2025-02-05",
+      "deductionBreakdown": {
+        "정산공제": 2760
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-05"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-01-27",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-01-27",
+      "salesPeriodEnd": "2025-02-02",
+      "grossAmount": 633000,
+      "deductionAmount": 11394,
+      "expectedNetAmount": 621606,
+      "expectedSettlementDate": "2025-02-07",
+      "deductionBreakdown": {
+        "정산공제": 11394
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-07"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-02-03",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-02-03",
+      "salesPeriodEnd": "2025-02-09",
+      "grossAmount": 2461000,
+      "deductionAmount": 5414,
+      "expectedNetAmount": 2455586,
+      "expectedSettlementDate": "2025-02-12",
+      "deductionBreakdown": {
+        "정산공제": 5414
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-12"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-02-03",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-02-03",
+      "salesPeriodEnd": "2025-02-09",
+      "grossAmount": 1207000,
+      "deductionAmount": 21726,
+      "expectedNetAmount": 1185274,
+      "expectedSettlementDate": "2025-02-14",
+      "deductionBreakdown": {
+        "정산공제": 21726
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-14"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-02-10",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-02-10",
+      "salesPeriodEnd": "2025-02-16",
+      "grossAmount": 2502000,
+      "deductionAmount": 5504,
+      "expectedNetAmount": 2496496,
+      "expectedSettlementDate": "2025-02-19",
+      "deductionBreakdown": {
+        "정산공제": 5504
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-19"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-02-10",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-02-10",
+      "salesPeriodEnd": "2025-02-16",
+      "grossAmount": 1221500,
+      "deductionAmount": 21987,
+      "expectedNetAmount": 1199513,
+      "expectedSettlementDate": "2025-02-21",
+      "deductionBreakdown": {
+        "정산공제": 21987
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-21"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-02-17",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-02-17",
+      "salesPeriodEnd": "2025-02-23",
+      "grossAmount": 2484000,
+      "deductionAmount": 5465,
+      "expectedNetAmount": 2478535,
+      "expectedSettlementDate": "2025-02-26",
+      "deductionBreakdown": {
+        "정산공제": 5465
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-26"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-02-17",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-02-17",
+      "salesPeriodEnd": "2025-02-23",
+      "grossAmount": 1210000,
+      "deductionAmount": 21780,
+      "expectedNetAmount": 1188220,
+      "expectedSettlementDate": "2025-02-28",
+      "deductionBreakdown": {
+        "정산공제": 21780
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-02-28"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-02-24",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-02-24",
+      "salesPeriodEnd": "2025-03-02",
+      "grossAmount": 2495500,
+      "deductionAmount": 5490,
+      "expectedNetAmount": 2490010,
+      "expectedSettlementDate": "2025-03-05",
+      "deductionBreakdown": {
+        "정산공제": 5490
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-05"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-02-24",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-02-24",
+      "salesPeriodEnd": "2025-03-02",
+      "grossAmount": 1215000,
+      "deductionAmount": 21870,
+      "expectedNetAmount": 1193130,
+      "expectedSettlementDate": "2025-03-07",
+      "deductionBreakdown": {
+        "정산공제": 21870
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-07"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-03-03",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-03-03",
+      "salesPeriodEnd": "2025-03-09",
+      "grossAmount": 2642000,
+      "deductionAmount": 5812,
+      "expectedNetAmount": 2636188,
+      "expectedSettlementDate": "2025-03-12",
+      "deductionBreakdown": {
+        "정산공제": 5812
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-12"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-03-03",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-03-03",
+      "salesPeriodEnd": "2025-03-09",
+      "grossAmount": 1294500,
+      "deductionAmount": 23301,
+      "expectedNetAmount": 1271199,
+      "expectedSettlementDate": "2025-03-14",
+      "deductionBreakdown": {
+        "정산공제": 23301
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-14"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-03-10",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-03-10",
+      "salesPeriodEnd": "2025-03-16",
+      "grossAmount": 2642000,
+      "deductionAmount": 5812,
+      "expectedNetAmount": 2636188,
+      "expectedSettlementDate": "2025-03-19",
+      "deductionBreakdown": {
+        "정산공제": 5812
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-19"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-03-10",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-03-10",
+      "salesPeriodEnd": "2025-03-16",
+      "grossAmount": 1288000,
+      "deductionAmount": 23184,
+      "expectedNetAmount": 1264816,
+      "expectedSettlementDate": "2025-03-21",
+      "deductionBreakdown": {
+        "정산공제": 23184
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-21"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-03-17",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-03-17",
+      "salesPeriodEnd": "2025-03-23",
+      "grossAmount": 2673500,
+      "deductionAmount": 5882,
+      "expectedNetAmount": 2667618,
+      "expectedSettlementDate": "2025-03-26",
+      "deductionBreakdown": {
+        "정산공제": 5882
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-26"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-03-17",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-03-17",
+      "salesPeriodEnd": "2025-03-23",
+      "grossAmount": 1301500,
+      "deductionAmount": 23427,
+      "expectedNetAmount": 1278073,
+      "expectedSettlementDate": "2025-03-28",
+      "deductionBreakdown": {
+        "정산공제": 23427
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-03-28"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-03-24",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-03-24",
+      "salesPeriodEnd": "2025-03-30",
+      "grossAmount": 2571000,
+      "deductionAmount": 5656,
+      "expectedNetAmount": 2565344,
+      "expectedSettlementDate": "2025-04-02",
+      "deductionBreakdown": {
+        "정산공제": 5656
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-02"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-03-24",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-03-24",
+      "salesPeriodEnd": "2025-03-30",
+      "grossAmount": 1264500,
+      "deductionAmount": 22761,
+      "expectedNetAmount": 1241739,
+      "expectedSettlementDate": "2025-04-04",
+      "deductionBreakdown": {
+        "정산공제": 22761
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-04"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-03-31",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-03-31",
+      "salesPeriodEnd": "2025-04-06",
+      "grossAmount": 2687000,
+      "deductionAmount": 5911,
+      "expectedNetAmount": 2681089,
+      "expectedSettlementDate": "2025-04-09",
+      "deductionBreakdown": {
+        "정산공제": 5911
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-09"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-03-31",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-03-31",
+      "salesPeriodEnd": "2025-04-06",
+      "grossAmount": 1336000,
+      "deductionAmount": 24048,
+      "expectedNetAmount": 1311952,
+      "expectedSettlementDate": "2025-04-11",
+      "deductionBreakdown": {
+        "정산공제": 24048
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-11"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-04-07",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-04-07",
+      "salesPeriodEnd": "2025-04-13",
+      "grossAmount": 2624500,
+      "deductionAmount": 5774,
+      "expectedNetAmount": 2618726,
+      "expectedSettlementDate": "2025-04-16",
+      "deductionBreakdown": {
+        "정산공제": 5774
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-16"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-04-07",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-04-07",
+      "salesPeriodEnd": "2025-04-13",
+      "grossAmount": 1274500,
+      "deductionAmount": 22941,
+      "expectedNetAmount": 1251559,
+      "expectedSettlementDate": "2025-04-18",
+      "deductionBreakdown": {
+        "정산공제": 22941
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-18"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-04-14",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-04-14",
+      "salesPeriodEnd": "2025-04-20",
+      "grossAmount": 2709500,
+      "deductionAmount": 5961,
+      "expectedNetAmount": 2703539,
+      "expectedSettlementDate": "2025-04-23",
+      "deductionBreakdown": {
+        "정산공제": 5961
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-23"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-04-14",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-04-14",
+      "salesPeriodEnd": "2025-04-20",
+      "grossAmount": 1336000,
+      "deductionAmount": 24048,
+      "expectedNetAmount": 1311952,
+      "expectedSettlementDate": "2025-04-25",
+      "deductionBreakdown": {
+        "정산공제": 24048
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-25"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-04-21",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-04-21",
+      "salesPeriodEnd": "2025-04-27",
+      "grossAmount": 2644000,
+      "deductionAmount": 5817,
+      "expectedNetAmount": 2638183,
+      "expectedSettlementDate": "2025-04-30",
+      "deductionBreakdown": {
+        "정산공제": 5817
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-04-30"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-04-21",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-04-21",
+      "salesPeriodEnd": "2025-04-27",
+      "grossAmount": 1293000,
+      "deductionAmount": 23274,
+      "expectedNetAmount": 1269726,
+      "expectedSettlementDate": "2025-05-02",
+      "deductionBreakdown": {
+        "정산공제": 23274
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-02"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-04-28",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-04-28",
+      "salesPeriodEnd": "2025-05-04",
+      "grossAmount": 2716000,
+      "deductionAmount": 5975,
+      "expectedNetAmount": 2710025,
+      "expectedSettlementDate": "2025-05-07",
+      "deductionBreakdown": {
+        "정산공제": 5975
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-07"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-04-28",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-04-28",
+      "salesPeriodEnd": "2025-05-04",
+      "grossAmount": 1314000,
+      "deductionAmount": 23652,
+      "expectedNetAmount": 1290348,
+      "expectedSettlementDate": "2025-05-09",
+      "deductionBreakdown": {
+        "정산공제": 23652
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-09"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-05-05",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-05-05",
+      "salesPeriodEnd": "2025-05-11",
+      "grossAmount": 2703500,
+      "deductionAmount": 5948,
+      "expectedNetAmount": 2697552,
+      "expectedSettlementDate": "2025-05-14",
+      "deductionBreakdown": {
+        "정산공제": 5948
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-14"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-05-05",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-05-05",
+      "salesPeriodEnd": "2025-05-11",
+      "grossAmount": 1330500,
+      "deductionAmount": 23949,
+      "expectedNetAmount": 1306551,
+      "expectedSettlementDate": "2025-05-16",
+      "deductionBreakdown": {
+        "정산공제": 23949
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-16"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-05-12",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-05-12",
+      "salesPeriodEnd": "2025-05-18",
+      "grossAmount": 2737000,
+      "deductionAmount": 6021,
+      "expectedNetAmount": 2730979,
+      "expectedSettlementDate": "2025-05-21",
+      "deductionBreakdown": {
+        "정산공제": 6021
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-21"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-05-12",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-05-12",
+      "salesPeriodEnd": "2025-05-18",
+      "grossAmount": 1337500,
+      "deductionAmount": 24075,
+      "expectedNetAmount": 1313425,
+      "expectedSettlementDate": "2025-05-23",
+      "deductionBreakdown": {
+        "정산공제": 24075
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-23"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-05-19",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-05-19",
+      "salesPeriodEnd": "2025-05-25",
+      "grossAmount": 2716000,
+      "deductionAmount": 5975,
+      "expectedNetAmount": 2710025,
+      "expectedSettlementDate": "2025-05-28",
+      "deductionBreakdown": {
+        "정산공제": 5975
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-28"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-05-19",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-05-19",
+      "salesPeriodEnd": "2025-05-25",
+      "grossAmount": 1331500,
+      "deductionAmount": 23967,
+      "expectedNetAmount": 1307533,
+      "expectedSettlementDate": "2025-05-30",
+      "deductionBreakdown": {
+        "정산공제": 23967
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-05-30"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-05-26",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-05-26",
+      "salesPeriodEnd": "2025-06-01",
+      "grossAmount": 2662000,
+      "deductionAmount": 5856,
+      "expectedNetAmount": 2656144,
+      "expectedSettlementDate": "2025-06-04",
+      "deductionBreakdown": {
+        "정산공제": 5856
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-04"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-05-26",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-05-26",
+      "salesPeriodEnd": "2025-06-01",
+      "grossAmount": 1341500,
+      "deductionAmount": 24147,
+      "expectedNetAmount": 1317353,
+      "expectedSettlementDate": "2025-06-06",
+      "deductionBreakdown": {
+        "정산공제": 24147
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-06"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-06-02",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-06-02",
+      "salesPeriodEnd": "2025-06-08",
+      "grossAmount": 2644500,
+      "deductionAmount": 5818,
+      "expectedNetAmount": 2638682,
+      "expectedSettlementDate": "2025-06-11",
+      "deductionBreakdown": {
+        "정산공제": 5818
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-11"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-06-02",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-06-02",
+      "salesPeriodEnd": "2025-06-08",
+      "grossAmount": 1293500,
+      "deductionAmount": 23283,
+      "expectedNetAmount": 1270217,
+      "expectedSettlementDate": "2025-06-13",
+      "deductionBreakdown": {
+        "정산공제": 23283
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-13"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-06-09",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-06-09",
+      "salesPeriodEnd": "2025-06-15",
+      "grossAmount": 2627500,
+      "deductionAmount": 5781,
+      "expectedNetAmount": 2621719,
+      "expectedSettlementDate": "2025-06-18",
+      "deductionBreakdown": {
+        "정산공제": 5781
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-18"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-06-09",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-06-09",
+      "salesPeriodEnd": "2025-06-15",
+      "grossAmount": 1263000,
+      "deductionAmount": 22734,
+      "expectedNetAmount": 1240266,
+      "expectedSettlementDate": "2025-06-20",
+      "deductionBreakdown": {
+        "정산공제": 22734
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-20"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-06-16",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-06-16",
+      "salesPeriodEnd": "2025-06-22",
+      "grossAmount": 2646000,
+      "deductionAmount": 5821,
+      "expectedNetAmount": 2640179,
+      "expectedSettlementDate": "2025-06-25",
+      "deductionBreakdown": {
+        "정산공제": 5821
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-25"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-06-16",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-06-16",
+      "salesPeriodEnd": "2025-06-22",
+      "grossAmount": 1300000,
+      "deductionAmount": 23400,
+      "expectedNetAmount": 1276600,
+      "expectedSettlementDate": "2025-06-27",
+      "deductionBreakdown": {
+        "정산공제": 23400
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-06-27"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-06-23",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-06-23",
+      "salesPeriodEnd": "2025-06-29",
+      "grossAmount": 2559500,
+      "deductionAmount": 5631,
+      "expectedNetAmount": 2553869,
+      "expectedSettlementDate": "2025-07-02",
+      "deductionBreakdown": {
+        "정산공제": 5631
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-02"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-06-23",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-06-23",
+      "salesPeriodEnd": "2025-06-29",
+      "grossAmount": 1261500,
+      "deductionAmount": 22707,
+      "expectedNetAmount": 1238793,
+      "expectedSettlementDate": "2025-07-04",
+      "deductionBreakdown": {
+        "정산공제": 22707
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-04"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-06-30",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-06-30",
+      "salesPeriodEnd": "2025-07-06",
+      "grossAmount": 2591000,
+      "deductionAmount": 5700,
+      "expectedNetAmount": 2585300,
+      "expectedSettlementDate": "2025-07-09",
+      "deductionBreakdown": {
+        "정산공제": 5700
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-09"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-06-30",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-06-30",
+      "salesPeriodEnd": "2025-07-06",
+      "grossAmount": 1252000,
+      "deductionAmount": 22536,
+      "expectedNetAmount": 1229464,
+      "expectedSettlementDate": "2025-07-11",
+      "deductionBreakdown": {
+        "정산공제": 22536
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-11"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-07-07",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-07-07",
+      "salesPeriodEnd": "2025-07-13",
+      "grossAmount": 2495000,
+      "deductionAmount": 5489,
+      "expectedNetAmount": 2489511,
+      "expectedSettlementDate": "2025-07-16",
+      "deductionBreakdown": {
+        "정산공제": 5489
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-16"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-07-07",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-07-07",
+      "salesPeriodEnd": "2025-07-13",
+      "grossAmount": 1223500,
+      "deductionAmount": 22023,
+      "expectedNetAmount": 1201477,
+      "expectedSettlementDate": "2025-07-18",
+      "deductionBreakdown": {
+        "정산공제": 22023
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-18"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-07-14",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-07-14",
+      "salesPeriodEnd": "2025-07-20",
+      "grossAmount": 2574500,
+      "deductionAmount": 5664,
+      "expectedNetAmount": 2568836,
+      "expectedSettlementDate": "2025-07-23",
+      "deductionBreakdown": {
+        "정산공제": 5664
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-23"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-07-14",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-07-14",
+      "salesPeriodEnd": "2025-07-20",
+      "grossAmount": 1262500,
+      "deductionAmount": 22725,
+      "expectedNetAmount": 1239775,
+      "expectedSettlementDate": "2025-07-25",
+      "deductionBreakdown": {
+        "정산공제": 22725
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-25"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-07-21",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-07-21",
+      "salesPeriodEnd": "2025-07-27",
+      "grossAmount": 2513500,
+      "deductionAmount": 5530,
+      "expectedNetAmount": 2507970,
+      "expectedSettlementDate": "2025-07-30",
+      "deductionBreakdown": {
+        "정산공제": 5530
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-07-30"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-07-21",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-07-21",
+      "salesPeriodEnd": "2025-07-27",
+      "grossAmount": 1242000,
+      "deductionAmount": 22356,
+      "expectedNetAmount": 1219644,
+      "expectedSettlementDate": "2025-08-01",
+      "deductionBreakdown": {
+        "정산공제": 22356
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-01"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-07-28",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-07-28",
+      "salesPeriodEnd": "2025-08-03",
+      "grossAmount": 2548000,
+      "deductionAmount": 5606,
+      "expectedNetAmount": 2542394,
+      "expectedSettlementDate": "2025-08-06",
+      "deductionBreakdown": {
+        "정산공제": 5606
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-06"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-07-28",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-07-28",
+      "salesPeriodEnd": "2025-08-03",
+      "grossAmount": 1249500,
+      "deductionAmount": 22491,
+      "expectedNetAmount": 1227009,
+      "expectedSettlementDate": "2025-08-08",
+      "deductionBreakdown": {
+        "정산공제": 22491
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-08"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-08-04",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-08-04",
+      "salesPeriodEnd": "2025-08-10",
+      "grossAmount": 2508000,
+      "deductionAmount": 5518,
+      "expectedNetAmount": 2502482,
+      "expectedSettlementDate": "2025-08-13",
+      "deductionBreakdown": {
+        "정산공제": 5518
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-13"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-08-04",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-08-04",
+      "salesPeriodEnd": "2025-08-10",
+      "grossAmount": 1230000,
+      "deductionAmount": 22140,
+      "expectedNetAmount": 1207860,
+      "expectedSettlementDate": "2025-08-15",
+      "deductionBreakdown": {
+        "정산공제": 22140
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-15"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-08-11",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-08-11",
+      "salesPeriodEnd": "2025-08-17",
+      "grossAmount": 2520000,
+      "deductionAmount": 5544,
+      "expectedNetAmount": 2514456,
+      "expectedSettlementDate": "2025-08-20",
+      "deductionBreakdown": {
+        "정산공제": 5544
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-20"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-08-11",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-08-11",
+      "salesPeriodEnd": "2025-08-17",
+      "grossAmount": 1242000,
+      "deductionAmount": 22356,
+      "expectedNetAmount": 1219644,
+      "expectedSettlementDate": "2025-08-22",
+      "deductionBreakdown": {
+        "정산공제": 22356
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-22"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-08-18",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-08-18",
+      "salesPeriodEnd": "2025-08-24",
+      "grossAmount": 2498500,
+      "deductionAmount": 5497,
+      "expectedNetAmount": 2493003,
+      "expectedSettlementDate": "2025-08-27",
+      "deductionBreakdown": {
+        "정산공제": 5497
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-27"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-08-18",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-08-18",
+      "salesPeriodEnd": "2025-08-24",
+      "grossAmount": 1241500,
+      "deductionAmount": 22347,
+      "expectedNetAmount": 1219153,
+      "expectedSettlementDate": "2025-08-29",
+      "deductionBreakdown": {
+        "정산공제": 22347
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-08-29"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-08-25",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-08-25",
+      "salesPeriodEnd": "2025-08-31",
+      "grossAmount": 2514000,
+      "deductionAmount": 5531,
+      "expectedNetAmount": 2508469,
+      "expectedSettlementDate": "2025-09-03",
+      "deductionBreakdown": {
+        "정산공제": 5531
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-03"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-08-25",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-08-25",
+      "salesPeriodEnd": "2025-08-31",
+      "grossAmount": 1225500,
+      "deductionAmount": 22059,
+      "expectedNetAmount": 1203441,
+      "expectedSettlementDate": "2025-09-05",
+      "deductionBreakdown": {
+        "정산공제": 22059
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-05"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-09-01",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-09-01",
+      "salesPeriodEnd": "2025-09-07",
+      "grossAmount": 2856500,
+      "deductionAmount": 6284,
+      "expectedNetAmount": 2850216,
+      "expectedSettlementDate": "2025-09-10",
+      "deductionBreakdown": {
+        "정산공제": 6284
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-10"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-09-01",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-09-01",
+      "salesPeriodEnd": "2025-09-07",
+      "grossAmount": 1371000,
+      "deductionAmount": 24678,
+      "expectedNetAmount": 1346322,
+      "expectedSettlementDate": "2025-09-12",
+      "deductionBreakdown": {
+        "정산공제": 24678
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-12"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-09-08",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-09-08",
+      "salesPeriodEnd": "2025-09-14",
+      "grossAmount": 2802500,
+      "deductionAmount": 6166,
+      "expectedNetAmount": 2796334,
+      "expectedSettlementDate": "2025-09-17",
+      "deductionBreakdown": {
+        "정산공제": 6166
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-17"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-09-08",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-09-08",
+      "salesPeriodEnd": "2025-09-14",
+      "grossAmount": 1378500,
+      "deductionAmount": 24813,
+      "expectedNetAmount": 1353687,
+      "expectedSettlementDate": "2025-09-19",
+      "deductionBreakdown": {
+        "정산공제": 24813
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-19"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-09-15",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-09-15",
+      "salesPeriodEnd": "2025-09-21",
+      "grossAmount": 2848500,
+      "deductionAmount": 6267,
+      "expectedNetAmount": 2842233,
+      "expectedSettlementDate": "2025-09-24",
+      "deductionBreakdown": {
+        "정산공제": 6267
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-24"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-09-15",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-09-15",
+      "salesPeriodEnd": "2025-09-21",
+      "grossAmount": 1394000,
+      "deductionAmount": 25092,
+      "expectedNetAmount": 1368908,
+      "expectedSettlementDate": "2025-09-26",
+      "deductionBreakdown": {
+        "정산공제": 25092
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-09-26"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-09-22",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-09-22",
+      "salesPeriodEnd": "2025-09-28",
+      "grossAmount": 2783000,
+      "deductionAmount": 6123,
+      "expectedNetAmount": 2776877,
+      "expectedSettlementDate": "2025-10-01",
+      "deductionBreakdown": {
+        "정산공제": 6123
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-01"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-09-22",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-09-22",
+      "salesPeriodEnd": "2025-09-28",
+      "grossAmount": 1341000,
+      "deductionAmount": 24138,
+      "expectedNetAmount": 1316862,
+      "expectedSettlementDate": "2025-10-03",
+      "deductionBreakdown": {
+        "정산공제": 24138
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-03"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-09-29",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-09-29",
+      "salesPeriodEnd": "2025-10-05",
+      "grossAmount": 2474000,
+      "deductionAmount": 5443,
+      "expectedNetAmount": 2468557,
+      "expectedSettlementDate": "2025-10-08",
+      "deductionBreakdown": {
+        "정산공제": 5443
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-08"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-09-29",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-09-29",
+      "salesPeriodEnd": "2025-10-05",
+      "grossAmount": 1230500,
+      "deductionAmount": 22149,
+      "expectedNetAmount": 1208351,
+      "expectedSettlementDate": "2025-10-10",
+      "deductionBreakdown": {
+        "정산공제": 22149
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-10"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-10-06",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-10-06",
+      "salesPeriodEnd": "2025-10-12",
+      "grossAmount": 2351500,
+      "deductionAmount": 5173,
+      "expectedNetAmount": 2346327,
+      "expectedSettlementDate": "2025-10-15",
+      "deductionBreakdown": {
+        "정산공제": 5173
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-15"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-10-06",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-10-06",
+      "salesPeriodEnd": "2025-10-12",
+      "grossAmount": 1152500,
+      "deductionAmount": 20745,
+      "expectedNetAmount": 1131755,
+      "expectedSettlementDate": "2025-10-17",
+      "deductionBreakdown": {
+        "정산공제": 20745
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-17"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-10-13",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-10-13",
+      "salesPeriodEnd": "2025-10-19",
+      "grossAmount": 2945500,
+      "deductionAmount": 6480,
+      "expectedNetAmount": 2939020,
+      "expectedSettlementDate": "2025-10-22",
+      "deductionBreakdown": {
+        "정산공제": 6480
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-22"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-10-13",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-10-13",
+      "salesPeriodEnd": "2025-10-19",
+      "grossAmount": 1442500,
+      "deductionAmount": 25965,
+      "expectedNetAmount": 1416535,
+      "expectedSettlementDate": "2025-10-24",
+      "deductionBreakdown": {
+        "정산공제": 25965
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-24"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-10-20",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-10-20",
+      "salesPeriodEnd": "2025-10-26",
+      "grossAmount": 2848500,
+      "deductionAmount": 6267,
+      "expectedNetAmount": 2842233,
+      "expectedSettlementDate": "2025-10-29",
+      "deductionBreakdown": {
+        "정산공제": 6267
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-29"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-10-20",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-10-20",
+      "salesPeriodEnd": "2025-10-26",
+      "grossAmount": 1423500,
+      "deductionAmount": 25623,
+      "expectedNetAmount": 1397877,
+      "expectedSettlementDate": "2025-10-31",
+      "deductionBreakdown": {
+        "정산공제": 25623
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-10-31"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-10-27",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-10-27",
+      "salesPeriodEnd": "2025-11-02",
+      "grossAmount": 2892500,
+      "deductionAmount": 6364,
+      "expectedNetAmount": 2886136,
+      "expectedSettlementDate": "2025-11-05",
+      "deductionBreakdown": {
+        "정산공제": 6364
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-05"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-10-27",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-10-27",
+      "salesPeriodEnd": "2025-11-02",
+      "grossAmount": 1405000,
+      "deductionAmount": 25290,
+      "expectedNetAmount": 1379710,
+      "expectedSettlementDate": "2025-11-07",
+      "deductionBreakdown": {
+        "정산공제": 25290
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-07"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-11-03",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-11-03",
+      "salesPeriodEnd": "2025-11-09",
+      "grossAmount": 2985000,
+      "deductionAmount": 6567,
+      "expectedNetAmount": 2978433,
+      "expectedSettlementDate": "2025-11-12",
+      "deductionBreakdown": {
+        "정산공제": 6567
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-12"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-11-03",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-11-03",
+      "salesPeriodEnd": "2025-11-09",
+      "grossAmount": 1472500,
+      "deductionAmount": 26505,
+      "expectedNetAmount": 1445995,
+      "expectedSettlementDate": "2025-11-14",
+      "deductionBreakdown": {
+        "정산공제": 26505
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-14"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-11-10",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-11-10",
+      "salesPeriodEnd": "2025-11-16",
+      "grossAmount": 3032500,
+      "deductionAmount": 6672,
+      "expectedNetAmount": 3025828,
+      "expectedSettlementDate": "2025-11-19",
+      "deductionBreakdown": {
+        "정산공제": 6672
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-19"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-11-10",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-11-10",
+      "salesPeriodEnd": "2025-11-16",
+      "grossAmount": 1476000,
+      "deductionAmount": 26568,
+      "expectedNetAmount": 1449432,
+      "expectedSettlementDate": "2025-11-21",
+      "deductionBreakdown": {
+        "정산공제": 26568
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-21"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-11-17",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-11-17",
+      "salesPeriodEnd": "2025-11-23",
+      "grossAmount": 3035000,
+      "deductionAmount": 6677,
+      "expectedNetAmount": 3028323,
+      "expectedSettlementDate": "2025-11-26",
+      "deductionBreakdown": {
+        "정산공제": 6677
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-26"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-11-17",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-11-17",
+      "salesPeriodEnd": "2025-11-23",
+      "grossAmount": 1492000,
+      "deductionAmount": 26856,
+      "expectedNetAmount": 1465144,
+      "expectedSettlementDate": "2025-11-28",
+      "deductionBreakdown": {
+        "정산공제": 26856
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-11-28"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-11-24",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-11-24",
+      "salesPeriodEnd": "2025-11-30",
+      "grossAmount": 2997000,
+      "deductionAmount": 6593,
+      "expectedNetAmount": 2990407,
+      "expectedSettlementDate": "2025-12-03",
+      "deductionBreakdown": {
+        "정산공제": 6593
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-03"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-11-24",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-11-24",
+      "salesPeriodEnd": "2025-11-30",
+      "grossAmount": 1461500,
+      "deductionAmount": 26307,
+      "expectedNetAmount": 1435193,
+      "expectedSettlementDate": "2025-12-05",
+      "deductionBreakdown": {
+        "정산공제": 26307
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-05"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-12-01",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-12-01",
+      "salesPeriodEnd": "2025-12-07",
+      "grossAmount": 3019500,
+      "deductionAmount": 6643,
+      "expectedNetAmount": 3012857,
+      "expectedSettlementDate": "2025-12-10",
+      "deductionBreakdown": {
+        "정산공제": 6643
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-10"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-12-01",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-12-01",
+      "salesPeriodEnd": "2025-12-07",
+      "grossAmount": 1496000,
+      "deductionAmount": 26928,
+      "expectedNetAmount": 1469072,
+      "expectedSettlementDate": "2025-12-12",
+      "deductionBreakdown": {
+        "정산공제": 26928
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-12"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-12-08",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-12-08",
+      "salesPeriodEnd": "2025-12-14",
+      "grossAmount": 2980500,
+      "deductionAmount": 6557,
+      "expectedNetAmount": 2973943,
+      "expectedSettlementDate": "2025-12-17",
+      "deductionBreakdown": {
+        "정산공제": 6557
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-17"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-12-08",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-12-08",
+      "salesPeriodEnd": "2025-12-14",
+      "grossAmount": 1491500,
+      "deductionAmount": 26847,
+      "expectedNetAmount": 1464653,
+      "expectedSettlementDate": "2025-12-19",
+      "deductionBreakdown": {
+        "정산공제": 26847
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-19"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-12-15",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-12-15",
+      "salesPeriodEnd": "2025-12-21",
+      "grossAmount": 3057000,
+      "deductionAmount": 6725,
+      "expectedNetAmount": 3050275,
+      "expectedSettlementDate": "2025-12-24",
+      "deductionBreakdown": {
+        "정산공제": 6725
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-24"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-12-15",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-12-15",
+      "salesPeriodEnd": "2025-12-21",
+      "grossAmount": 1484500,
+      "deductionAmount": 26721,
+      "expectedNetAmount": 1457779,
+      "expectedSettlementDate": "2025-12-26",
+      "deductionBreakdown": {
+        "정산공제": 26721
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-26"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-12-22",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-12-22",
+      "salesPeriodEnd": "2025-12-28",
+      "grossAmount": 2947000,
+      "deductionAmount": 6483,
+      "expectedNetAmount": 2940517,
+      "expectedSettlementDate": "2025-12-31",
+      "deductionBreakdown": {
+        "정산공제": 6483
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2025-12-31"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-12-22",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-12-22",
+      "salesPeriodEnd": "2025-12-28",
+      "grossAmount": 1460500,
+      "deductionAmount": 26289,
+      "expectedNetAmount": 1434211,
+      "expectedSettlementDate": "2026-01-02",
+      "deductionBreakdown": {
+        "정산공제": 26289
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-02"
+    },
+    {
+      "sourceRecordId": "stl-card-2025-12-29",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2025-12-29",
+      "salesPeriodEnd": "2026-01-04",
+      "grossAmount": 2801500,
+      "deductionAmount": 6163,
+      "expectedNetAmount": 2795337,
+      "expectedSettlementDate": "2026-01-07",
+      "deductionBreakdown": {
+        "정산공제": 6163
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-07"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2025-12-29",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2025-12-29",
+      "salesPeriodEnd": "2026-01-04",
+      "grossAmount": 1397500,
+      "deductionAmount": 25155,
+      "expectedNetAmount": 1372345,
+      "expectedSettlementDate": "2026-01-09",
+      "deductionBreakdown": {
+        "정산공제": 25155
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-09"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-01-05",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-01-05",
+      "salesPeriodEnd": "2026-01-11",
+      "grossAmount": 2619000,
+      "deductionAmount": 5762,
+      "expectedNetAmount": 2613238,
+      "expectedSettlementDate": "2026-01-14",
+      "deductionBreakdown": {
+        "정산공제": 5762
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-14"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-01-05",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-01-05",
+      "salesPeriodEnd": "2026-01-11",
+      "grossAmount": 1289000,
+      "deductionAmount": 23202,
+      "expectedNetAmount": 1265798,
+      "expectedSettlementDate": "2026-01-16",
+      "deductionBreakdown": {
+        "정산공제": 23202
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-16"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-01-12",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-01-12",
+      "salesPeriodEnd": "2026-01-18",
+      "grossAmount": 2739500,
+      "deductionAmount": 6027,
+      "expectedNetAmount": 2733473,
+      "expectedSettlementDate": "2026-01-21",
+      "deductionBreakdown": {
+        "정산공제": 6027
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-21"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-01-12",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-01-12",
+      "salesPeriodEnd": "2026-01-18",
+      "grossAmount": 1345500,
+      "deductionAmount": 24219,
+      "expectedNetAmount": 1321281,
+      "expectedSettlementDate": "2026-01-23",
+      "deductionBreakdown": {
+        "정산공제": 24219
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-23"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-01-19",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-01-19",
+      "salesPeriodEnd": "2026-01-25",
+      "grossAmount": 2667000,
+      "deductionAmount": 5867,
+      "expectedNetAmount": 2661133,
+      "expectedSettlementDate": "2026-01-28",
+      "deductionBreakdown": {
+        "정산공제": 5867
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-28"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-01-19",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-01-19",
+      "salesPeriodEnd": "2026-01-25",
+      "grossAmount": 1294500,
+      "deductionAmount": 23301,
+      "expectedNetAmount": 1271199,
+      "expectedSettlementDate": "2026-01-30",
+      "deductionBreakdown": {
+        "정산공제": 23301
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-01-30"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-01-26",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-01-26",
+      "salesPeriodEnd": "2026-02-01",
+      "grossAmount": 2690500,
+      "deductionAmount": 5919,
+      "expectedNetAmount": 2684581,
+      "expectedSettlementDate": "2026-02-04",
+      "deductionBreakdown": {
+        "정산공제": 5919
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-04"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-01-26",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-01-26",
+      "salesPeriodEnd": "2026-02-01",
+      "grossAmount": 1311500,
+      "deductionAmount": 23607,
+      "expectedNetAmount": 1287893,
+      "expectedSettlementDate": "2026-02-06",
+      "deductionBreakdown": {
+        "정산공제": 23607
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-06"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-02-02",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-02-02",
+      "salesPeriodEnd": "2026-02-08",
+      "grossAmount": 2580000,
+      "deductionAmount": 5676,
+      "expectedNetAmount": 2574324,
+      "expectedSettlementDate": "2026-02-11",
+      "deductionBreakdown": {
+        "정산공제": 5676
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-11"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-02-02",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-02-02",
+      "salesPeriodEnd": "2026-02-08",
+      "grossAmount": 1279000,
+      "deductionAmount": 23022,
+      "expectedNetAmount": 1255978,
+      "expectedSettlementDate": "2026-02-13",
+      "deductionBreakdown": {
+        "정산공제": 23022
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-13"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-02-09",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-02-09",
+      "salesPeriodEnd": "2026-02-15",
+      "grossAmount": 2624000,
+      "deductionAmount": 5773,
+      "expectedNetAmount": 2618227,
+      "expectedSettlementDate": "2026-02-18",
+      "deductionBreakdown": {
+        "정산공제": 5773
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-18"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-02-09",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-02-09",
+      "salesPeriodEnd": "2026-02-15",
+      "grossAmount": 1281000,
+      "deductionAmount": 23058,
+      "expectedNetAmount": 1257942,
+      "expectedSettlementDate": "2026-02-20",
+      "deductionBreakdown": {
+        "정산공제": 23058
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-20"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-02-16",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-02-16",
+      "salesPeriodEnd": "2026-02-22",
+      "grossAmount": 1738000,
+      "deductionAmount": 3824,
+      "expectedNetAmount": 1734176,
+      "expectedSettlementDate": "2026-02-25",
+      "deductionBreakdown": {
+        "정산공제": 3824
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-25"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-02-16",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-02-16",
+      "salesPeriodEnd": "2026-02-22",
+      "grossAmount": 867000,
+      "deductionAmount": 15606,
+      "expectedNetAmount": 851394,
+      "expectedSettlementDate": "2026-02-27",
+      "deductionBreakdown": {
+        "정산공제": 15606
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-02-27"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-02-23",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-02-23",
+      "salesPeriodEnd": "2026-03-01",
+      "grossAmount": 2595500,
+      "deductionAmount": 5710,
+      "expectedNetAmount": 2589790,
+      "expectedSettlementDate": "2026-03-04",
+      "deductionBreakdown": {
+        "정산공제": 5710
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-04"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-02-23",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-02-23",
+      "salesPeriodEnd": "2026-03-01",
+      "grossAmount": 1277500,
+      "deductionAmount": 22995,
+      "expectedNetAmount": 1254505,
+      "expectedSettlementDate": "2026-03-06",
+      "deductionBreakdown": {
+        "정산공제": 22995
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-06"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-03-02",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-03-02",
+      "salesPeriodEnd": "2026-03-08",
+      "grossAmount": 2778500,
+      "deductionAmount": 6113,
+      "expectedNetAmount": 2772387,
+      "expectedSettlementDate": "2026-03-11",
+      "deductionBreakdown": {
+        "정산공제": 6113
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-11"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-03-02",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-03-02",
+      "salesPeriodEnd": "2026-03-08",
+      "grossAmount": 1356000,
+      "deductionAmount": 24408,
+      "expectedNetAmount": 1331592,
+      "expectedSettlementDate": "2026-03-13",
+      "deductionBreakdown": {
+        "정산공제": 24408
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-13"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-03-09",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-03-09",
+      "salesPeriodEnd": "2026-03-15",
+      "grossAmount": 2769000,
+      "deductionAmount": 6092,
+      "expectedNetAmount": 2762908,
+      "expectedSettlementDate": "2026-03-18",
+      "deductionBreakdown": {
+        "정산공제": 6092
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-18"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-03-09",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-03-09",
+      "salesPeriodEnd": "2026-03-15",
+      "grossAmount": 1352000,
+      "deductionAmount": 24336,
+      "expectedNetAmount": 1327664,
+      "expectedSettlementDate": "2026-03-20",
+      "deductionBreakdown": {
+        "정산공제": 24336
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-20"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-03-16",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-03-16",
+      "salesPeriodEnd": "2026-03-22",
+      "grossAmount": 2808000,
+      "deductionAmount": 6178,
+      "expectedNetAmount": 2801822,
+      "expectedSettlementDate": "2026-03-25",
+      "deductionBreakdown": {
+        "정산공제": 6178
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-25"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-03-16",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-03-16",
+      "salesPeriodEnd": "2026-03-22",
+      "grossAmount": 1366500,
+      "deductionAmount": 24597,
+      "expectedNetAmount": 1341903,
+      "expectedSettlementDate": "2026-03-27",
+      "deductionBreakdown": {
+        "정산공제": 24597
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-03-27"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-03-23",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-03-23",
+      "salesPeriodEnd": "2026-03-29",
+      "grossAmount": 2705500,
+      "deductionAmount": 5952,
+      "expectedNetAmount": 2699548,
+      "expectedSettlementDate": "2026-04-01",
+      "deductionBreakdown": {
+        "정산공제": 5952
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-01"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-03-23",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-03-23",
+      "salesPeriodEnd": "2026-03-29",
+      "grossAmount": 1324500,
+      "deductionAmount": 23841,
+      "expectedNetAmount": 1300659,
+      "expectedSettlementDate": "2026-04-03",
+      "deductionBreakdown": {
+        "정산공제": 23841
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-03"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-03-30",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-03-30",
+      "salesPeriodEnd": "2026-04-05",
+      "grossAmount": 2827500,
+      "deductionAmount": 6221,
+      "expectedNetAmount": 2821279,
+      "expectedSettlementDate": "2026-04-08",
+      "deductionBreakdown": {
+        "정산공제": 6221
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-08"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-03-30",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-03-30",
+      "salesPeriodEnd": "2026-04-05",
+      "grossAmount": 1399500,
+      "deductionAmount": 25191,
+      "expectedNetAmount": 1374309,
+      "expectedSettlementDate": "2026-04-10",
+      "deductionBreakdown": {
+        "정산공제": 25191
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-10"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-04-06",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-04-06",
+      "salesPeriodEnd": "2026-04-12",
+      "grossAmount": 2745000,
+      "deductionAmount": 6039,
+      "expectedNetAmount": 2738961,
+      "expectedSettlementDate": "2026-04-15",
+      "deductionBreakdown": {
+        "정산공제": 6039
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-15"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-04-06",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-04-06",
+      "salesPeriodEnd": "2026-04-12",
+      "grossAmount": 1338000,
+      "deductionAmount": 24084,
+      "expectedNetAmount": 1313916,
+      "expectedSettlementDate": "2026-04-17",
+      "deductionBreakdown": {
+        "정산공제": 24084
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-17"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-04-13",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-04-13",
+      "salesPeriodEnd": "2026-04-19",
+      "grossAmount": 2872500,
+      "deductionAmount": 6320,
+      "expectedNetAmount": 2866180,
+      "expectedSettlementDate": "2026-04-22",
+      "deductionBreakdown": {
+        "정산공제": 6320
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-22"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-04-13",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-04-13",
+      "salesPeriodEnd": "2026-04-19",
+      "grossAmount": 1394000,
+      "deductionAmount": 25092,
+      "expectedNetAmount": 1368908,
+      "expectedSettlementDate": "2026-04-24",
+      "deductionBreakdown": {
+        "정산공제": 25092
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-24"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-04-20",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-04-20",
+      "salesPeriodEnd": "2026-04-26",
+      "grossAmount": 2761500,
+      "deductionAmount": 6075,
+      "expectedNetAmount": 2755425,
+      "expectedSettlementDate": "2026-04-29",
+      "deductionBreakdown": {
+        "정산공제": 6075
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-04-29"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-04-20",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-04-20",
+      "salesPeriodEnd": "2026-04-26",
+      "grossAmount": 1337500,
+      "deductionAmount": 24075,
+      "expectedNetAmount": 1313425,
+      "expectedSettlementDate": "2026-05-01",
+      "deductionBreakdown": {
+        "정산공제": 24075
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-01"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-04-27",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-04-27",
+      "salesPeriodEnd": "2026-05-03",
+      "grossAmount": 2833000,
+      "deductionAmount": 6233,
+      "expectedNetAmount": 2826767,
+      "expectedSettlementDate": "2026-05-06",
+      "deductionBreakdown": {
+        "정산공제": 6233
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-06"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-04-27",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-04-27",
+      "salesPeriodEnd": "2026-05-03",
+      "grossAmount": 1391500,
+      "deductionAmount": 25047,
+      "expectedNetAmount": 1366453,
+      "expectedSettlementDate": "2026-05-08",
+      "deductionBreakdown": {
+        "정산공제": 25047
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-08"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-05-04",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-05-04",
+      "salesPeriodEnd": "2026-05-10",
+      "grossAmount": 2848000,
+      "deductionAmount": 6266,
+      "expectedNetAmount": 2841734,
+      "expectedSettlementDate": "2026-05-13",
+      "deductionBreakdown": {
+        "정산공제": 6266
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-13"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-05-04",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-05-04",
+      "salesPeriodEnd": "2026-05-10",
+      "grossAmount": 1386000,
+      "deductionAmount": 24948,
+      "expectedNetAmount": 1361052,
+      "expectedSettlementDate": "2026-05-15",
+      "deductionBreakdown": {
+        "정산공제": 24948
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-15"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-05-11",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-05-11",
+      "salesPeriodEnd": "2026-05-17",
+      "grossAmount": 2858500,
+      "deductionAmount": 6289,
+      "expectedNetAmount": 2852211,
+      "expectedSettlementDate": "2026-05-20",
+      "deductionBreakdown": {
+        "정산공제": 6289
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-20"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-05-11",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-05-11",
+      "salesPeriodEnd": "2026-05-17",
+      "grossAmount": 1393000,
+      "deductionAmount": 25074,
+      "expectedNetAmount": 1367926,
+      "expectedSettlementDate": "2026-05-22",
+      "deductionBreakdown": {
+        "정산공제": 25074
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-22"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-05-18",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-05-18",
+      "salesPeriodEnd": "2026-05-24",
+      "grossAmount": 2871500,
+      "deductionAmount": 6317,
+      "expectedNetAmount": 2865183,
+      "expectedSettlementDate": "2026-05-27",
+      "deductionBreakdown": {
+        "정산공제": 6317
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-27"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-05-18",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-05-18",
+      "salesPeriodEnd": "2026-05-24",
+      "grossAmount": 1397500,
+      "deductionAmount": 25155,
+      "expectedNetAmount": 1372345,
+      "expectedSettlementDate": "2026-05-29",
+      "deductionBreakdown": {
+        "정산공제": 25155
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-05-29"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-05-25",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-05-25",
+      "salesPeriodEnd": "2026-05-31",
+      "grossAmount": 2815000,
+      "deductionAmount": 6193,
+      "expectedNetAmount": 2808807,
+      "expectedSettlementDate": "2026-06-03",
+      "deductionBreakdown": {
+        "정산공제": 6193
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-03"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-05-25",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-05-25",
+      "salesPeriodEnd": "2026-05-31",
+      "grossAmount": 1405000,
+      "deductionAmount": 25290,
+      "expectedNetAmount": 1379710,
+      "expectedSettlementDate": "2026-06-05",
+      "deductionBreakdown": {
+        "정산공제": 25290
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-05"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-06-01",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-06-01",
+      "salesPeriodEnd": "2026-06-07",
+      "grossAmount": 2763000,
+      "deductionAmount": 6079,
+      "expectedNetAmount": 2756921,
+      "expectedSettlementDate": "2026-06-10",
+      "deductionBreakdown": {
+        "정산공제": 6079
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-10"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-06-01",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-06-01",
+      "salesPeriodEnd": "2026-06-07",
+      "grossAmount": 1330000,
+      "deductionAmount": 23940,
+      "expectedNetAmount": 1306060,
+      "expectedSettlementDate": "2026-06-12",
+      "deductionBreakdown": {
+        "정산공제": 23940
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-12"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-06-08",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-06-08",
+      "salesPeriodEnd": "2026-06-14",
+      "grossAmount": 2765500,
+      "deductionAmount": 6084,
+      "expectedNetAmount": 2759416,
+      "expectedSettlementDate": "2026-06-17",
+      "deductionBreakdown": {
+        "정산공제": 6084
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-17"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-06-08",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-06-08",
+      "salesPeriodEnd": "2026-06-14",
+      "grossAmount": 1339500,
+      "deductionAmount": 24111,
+      "expectedNetAmount": 1315389,
+      "expectedSettlementDate": "2026-06-19",
+      "deductionBreakdown": {
+        "정산공제": 24111
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-19"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-06-15",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-06-15",
+      "salesPeriodEnd": "2026-06-21",
+      "grossAmount": 2783000,
+      "deductionAmount": 6123,
+      "expectedNetAmount": 2776877,
+      "expectedSettlementDate": "2026-06-24",
+      "deductionBreakdown": {
+        "정산공제": 6123
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-24"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-06-15",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-06-15",
+      "salesPeriodEnd": "2026-06-21",
+      "grossAmount": 1365000,
+      "deductionAmount": 24570,
+      "expectedNetAmount": 1340430,
+      "expectedSettlementDate": "2026-06-26",
+      "deductionBreakdown": {
+        "정산공제": 24570
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-06-26"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-06-22",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-06-22",
+      "salesPeriodEnd": "2026-06-28",
+      "grossAmount": 2710000,
+      "deductionAmount": 5962,
+      "expectedNetAmount": 2704038,
+      "expectedSettlementDate": "2026-07-01",
+      "deductionBreakdown": {
+        "정산공제": 5962
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-01"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-06-22",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-06-22",
+      "salesPeriodEnd": "2026-06-28",
+      "grossAmount": 1323500,
+      "deductionAmount": 23823,
+      "expectedNetAmount": 1299677,
+      "expectedSettlementDate": "2026-07-03",
+      "deductionBreakdown": {
+        "정산공제": 23823
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-03"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-06-29",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-06-29",
+      "salesPeriodEnd": "2026-07-05",
+      "grossAmount": 2733500,
+      "deductionAmount": 6014,
+      "expectedNetAmount": 2727486,
+      "expectedSettlementDate": "2026-07-08",
+      "deductionBreakdown": {
+        "정산공제": 6014
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-08"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-06-29",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-06-29",
+      "salesPeriodEnd": "2026-07-05",
+      "grossAmount": 1338000,
+      "deductionAmount": 24084,
+      "expectedNetAmount": 1313916,
+      "expectedSettlementDate": "2026-07-10",
+      "deductionBreakdown": {
+        "정산공제": 24084
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-10"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-07-06",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-07-06",
+      "salesPeriodEnd": "2026-07-12",
+      "grossAmount": 2636500,
+      "deductionAmount": 5800,
+      "expectedNetAmount": 2630700,
+      "expectedSettlementDate": "2026-07-15",
+      "deductionBreakdown": {
+        "정산공제": 5800
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-15"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-07-06",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-07-06",
+      "salesPeriodEnd": "2026-07-12",
+      "grossAmount": 1287500,
+      "deductionAmount": 23175,
+      "expectedNetAmount": 1264325,
+      "expectedSettlementDate": "2026-07-17",
+      "deductionBreakdown": {
+        "정산공제": 23175
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-17"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-07-13",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-07-13",
+      "salesPeriodEnd": "2026-07-19",
+      "grossAmount": 2701500,
+      "deductionAmount": 5943,
+      "expectedNetAmount": 2695557,
+      "expectedSettlementDate": "2026-07-22",
+      "deductionBreakdown": {
+        "정산공제": 5943
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-22"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-07-13",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-07-13",
+      "salesPeriodEnd": "2026-07-19",
+      "grossAmount": 1329000,
+      "deductionAmount": 23922,
+      "expectedNetAmount": 1305078,
+      "expectedSettlementDate": "2026-07-24",
+      "deductionBreakdown": {
+        "정산공제": 23922
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-24"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-07-20",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-07-20",
+      "salesPeriodEnd": "2026-07-26",
+      "grossAmount": 2655000,
+      "deductionAmount": 5841,
+      "expectedNetAmount": 2649159,
+      "expectedSettlementDate": "2026-07-29",
+      "deductionBreakdown": {
+        "정산공제": 5841
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-29"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-07-20",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-07-20",
+      "salesPeriodEnd": "2026-07-26",
+      "grossAmount": 1315000,
+      "deductionAmount": 23670,
+      "expectedNetAmount": 1291330,
+      "expectedSettlementDate": "2026-07-31",
+      "deductionBreakdown": {
+        "정산공제": 23670
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-07-31"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-07-27",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-07-27",
+      "salesPeriodEnd": "2026-08-02",
+      "grossAmount": 2678500,
+      "deductionAmount": 5893,
+      "expectedNetAmount": 2672607,
+      "expectedSettlementDate": "2026-08-05",
+      "deductionBreakdown": {
+        "정산공제": 5893
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-05"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-07-27",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-07-27",
+      "salesPeriodEnd": "2026-08-02",
+      "grossAmount": 1312000,
+      "deductionAmount": 23616,
+      "expectedNetAmount": 1288384,
+      "expectedSettlementDate": "2026-08-07",
+      "deductionBreakdown": {
+        "정산공제": 23616
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-07"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-08-03",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-08-03",
+      "salesPeriodEnd": "2026-08-09",
+      "grossAmount": 2618500,
+      "deductionAmount": 5761,
+      "expectedNetAmount": 2612739,
+      "expectedSettlementDate": "2026-08-12",
+      "deductionBreakdown": {
+        "정산공제": 5761
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-12"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-08-03",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-08-03",
+      "salesPeriodEnd": "2026-08-09",
+      "grossAmount": 1278500,
+      "deductionAmount": 23013,
+      "expectedNetAmount": 1255487,
+      "expectedSettlementDate": "2026-08-14",
+      "deductionBreakdown": {
+        "정산공제": 23013
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-14"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-08-10",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-08-10",
+      "salesPeriodEnd": "2026-08-16",
+      "grossAmount": 2655500,
+      "deductionAmount": 5842,
+      "expectedNetAmount": 2649658,
+      "expectedSettlementDate": "2026-08-19",
+      "deductionBreakdown": {
+        "정산공제": 5842
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-19"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-08-10",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-08-10",
+      "salesPeriodEnd": "2026-08-16",
+      "grossAmount": 1289000,
+      "deductionAmount": 23202,
+      "expectedNetAmount": 1265798,
+      "expectedSettlementDate": "2026-08-21",
+      "deductionBreakdown": {
+        "정산공제": 23202
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-21"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-08-17",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-08-17",
+      "salesPeriodEnd": "2026-08-23",
+      "grossAmount": 2653000,
+      "deductionAmount": 5837,
+      "expectedNetAmount": 2647163,
+      "expectedSettlementDate": "2026-08-26",
+      "deductionBreakdown": {
+        "정산공제": 5837
+      },
+      "delayed": true,
+      "delayDays": 2,
+      "actualSettlementDate": "2026-08-28"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-08-17",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-08-17",
+      "salesPeriodEnd": "2026-08-23",
+      "grossAmount": 1311000,
+      "deductionAmount": 23598,
+      "expectedNetAmount": 1287402,
+      "expectedSettlementDate": "2026-08-28",
+      "deductionBreakdown": {
+        "정산공제": 23598
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-08-28"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-08-24",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-08-24",
+      "salesPeriodEnd": "2026-08-30",
+      "grossAmount": 2632000,
+      "deductionAmount": 5790,
+      "expectedNetAmount": 2626210,
+      "expectedSettlementDate": "2026-09-02",
+      "deductionBreakdown": {
+        "정산공제": 5790
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-02"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-08-24",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-08-24",
+      "salesPeriodEnd": "2026-08-30",
+      "grossAmount": 1278500,
+      "deductionAmount": 23013,
+      "expectedNetAmount": 1255487,
+      "expectedSettlementDate": "2026-09-04",
+      "deductionBreakdown": {
+        "정산공제": 23013
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-04"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-08-31",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-08-31",
+      "salesPeriodEnd": "2026-09-06",
+      "grossAmount": 2863500,
+      "deductionAmount": 6300,
+      "expectedNetAmount": 2857200,
+      "expectedSettlementDate": "2026-09-09",
+      "deductionBreakdown": {
+        "정산공제": 6300
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-09"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-08-31",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-08-31",
+      "salesPeriodEnd": "2026-09-06",
+      "grossAmount": 1377000,
+      "deductionAmount": 24786,
+      "expectedNetAmount": 1352214,
+      "expectedSettlementDate": "2026-09-11",
+      "deductionBreakdown": {
+        "정산공제": 24786
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-11"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-09-07",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-09-07",
+      "salesPeriodEnd": "2026-09-13",
+      "grossAmount": 2799000,
+      "deductionAmount": 6158,
+      "expectedNetAmount": 2792842,
+      "expectedSettlementDate": "2026-09-16",
+      "deductionBreakdown": {
+        "정산공제": 6158
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-16"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-09-07",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-09-07",
+      "salesPeriodEnd": "2026-09-13",
+      "grossAmount": 1379000,
+      "deductionAmount": 24822,
+      "expectedNetAmount": 1354178,
+      "expectedSettlementDate": "2026-09-18",
+      "deductionBreakdown": {
+        "정산공제": 24822
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-18"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-09-14",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-09-14",
+      "salesPeriodEnd": "2026-09-20",
+      "grossAmount": 2842500,
+      "deductionAmount": 6254,
+      "expectedNetAmount": 2836246,
+      "expectedSettlementDate": "2026-09-23",
+      "deductionBreakdown": {
+        "정산공제": 6254
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-23"
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-09-14",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-09-14",
+      "salesPeriodEnd": "2026-09-20",
+      "grossAmount": 1392500,
+      "deductionAmount": 25065,
+      "expectedNetAmount": 1367435,
+      "expectedSettlementDate": "2026-09-25",
+      "deductionBreakdown": {
+        "정산공제": 25065
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": "2026-09-25"
+    },
+    {
+      "sourceRecordId": "stl-card-2026-09-21",
+      "paymentChannel": "CARD",
+      "salesPeriodStart": "2026-09-21",
+      "salesPeriodEnd": "2026-09-27",
+      "grossAmount": 2637500,
+      "deductionAmount": 5803,
+      "expectedNetAmount": 2631697,
+      "expectedSettlementDate": "2026-09-30",
+      "deductionBreakdown": {
+        "정산공제": 5803
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": null
+    },
+    {
+      "sourceRecordId": "stl-delivery-2026-09-21",
+      "paymentChannel": "DELIVERY",
+      "salesPeriodStart": "2026-09-21",
+      "salesPeriodEnd": "2026-09-27",
+      "grossAmount": 1286000,
+      "deductionAmount": 23148,
+      "expectedNetAmount": 1262852,
+      "expectedSettlementDate": "2026-10-02",
+      "deductionBreakdown": {
+        "정산공제": 23148
+      },
+      "delayed": false,
+      "delayDays": 0,
+      "actualSettlementDate": null
+    }
+  ]
+}

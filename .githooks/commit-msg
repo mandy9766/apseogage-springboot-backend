@@ -1,0 +1,19 @@
+#!/bin/sh
+
+COMMIT_MSG_FILE="$1"
+BRANCH_NAME="$(git branch --show-current)"
+JIRA_KEY="$(printf '%s' "$BRANCH_NAME" |
+  grep -oE 'S15P21A308-[0-9]+' |
+  head -n 1)"
+
+[ -z "$JIRA_KEY" ] && exit 0
+
+FIRST_LINE="$(sed -n '1p' "$COMMIT_MSG_FILE")"
+[ -z "$FIRST_LINE" ] && exit 0
+
+# 이미 해당 키가 붙어 있으면 중복 추가하지 않음
+printf '%s' "$FIRST_LINE" |
+  grep -qF "[$JIRA_KEY]" &&
+  exit 0
+
+sed -i "1s/^/[$JIRA_KEY] /" "$COMMIT_MSG_FILE"

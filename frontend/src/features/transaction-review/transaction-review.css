@@ -1,0 +1,781 @@
+/* 앞서가게 v7 · 거래 분류 화면.
+   색·굵기·모서리·간격은 app/styles/prototype-v7.css 의 토큰만 쓴다. 이 화면만 자기 값을
+   들고 있으면 형제 화면(twin · first-flow · settlement-review)과 어긋난다 (S15P21A308-482).
+   프로토타입은 거의 각진 종이 느낌이다 — radius 는 2px(--radius-md)이고 패널에 그림자가 없다. */
+
+.tr {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-family: var(--font-ui);
+  color: var(--text-title);
+}
+
+/* ── 머리말 ───────────────────────────────────────────── */
+.tr-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.tr-head-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tr-head h2 {
+  margin: 0;
+  font: var(--fw-bold) 24px/1.35 var(--font-ui);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-title);
+}
+.tr-head p {
+  margin: 0;
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-body) var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tr-rules-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.tr-rules-head h3 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── 버튼 ────────────────────────────────────────────── */
+.tr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink-700);
+  font: var(--fw-bold) var(--fs-sm) / 1 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.tr-btn:hover:not(:disabled) {
+  background: var(--purple-50);
+  border-color: var(--purple-200);
+}
+.tr-btn-primary {
+  border-color: transparent;
+  background: var(--purple-600);
+  color: var(--white);
+}
+.tr-btn-primary:hover:not(:disabled) {
+  background: var(--purple-700);
+  border-color: transparent;
+}
+.tr-btn-sm {
+  padding: 6px 12px;
+  font-size: var(--fs-xs);
+}
+.tr-btn:disabled,
+.tr-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.tr-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs) / 1.4 var(--font-ui);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tr-link:hover:not(:disabled) {
+  color: var(--text-title);
+}
+.tr-link-brand {
+  color: var(--brand);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+/* ── 조회 조건 ────────────────────────────────────────── */
+.tr-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+.tr-filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: var(--fw-regular) var(--fs-xs) / 1 var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-filter select,
+.tr-filter input {
+  box-sizing: border-box;
+  min-width: 140px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  font: var(--fw-regular) var(--fs-sm) / 1.2 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-filter input {
+  min-width: 200px;
+}
+
+/* ── 합계 밴드 ────────────────────────────────────────── */
+.tr-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tr-kpis > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+}
+.tr-kpis > div + div {
+  border-left: 1px solid var(--line-soft);
+}
+.tr-kpis span {
+  font: var(--fw-regular) var(--fs-xs) / 1.4 var(--font-ui);
+  color: var(--text-muted);
+}
+/* 색은 .tr-in · .tr-out 이 정한다 — 여기서 color 를 잡으면 선택자가 더 세서
+   유입/유출 색을 덮어쓴다. 색을 안 주면 .tr 의 --text-title 을 그대로 물려받는다. */
+.tr-kpis strong {
+  font: var(--fw-bold) 24px/1.2 var(--font-num);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 먼저 확인해주세요 ─────────────────────────────────── */
+.tr-priority {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-strong);
+}
+.tr-priority-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: var(--fw-bold) var(--fs-body) / 1.3 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-count {
+  padding: 3px 7px;
+  border: 1px solid var(--brand);
+  font: var(--fw-bold) 11px/1 var(--font-num);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.tr-priority-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.tr-priority-row:first-of-type {
+  border-top: 0;
+}
+.tr-priority-copy,
+.tr-group-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tr-priority-copy strong,
+.tr-group-copy strong {
+  font: var(--fw-bold) var(--fs-sm) / 1.3 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-priority-copy small,
+.tr-group-copy small {
+  font: var(--fw-regular) 11px/1.3 var(--font-ui);
+  color: var(--text-muted);
+}
+
+/* ── 들어오는 돈 · 나가는 돈 ─────────────────────────────── */
+.tr-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+.tr-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tr-column > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  padding-bottom: 8px;
+  font: var(--fw-bold) 12px/1 var(--font-ui);
+  letter-spacing: var(--ls-wide);
+}
+.tr-column > h3 span {
+  font: var(--fw-regular) 11px/1 var(--font-num);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tr-column-in > h3 {
+  color: var(--money-in);
+}
+.tr-column-out > h3 {
+  color: var(--money-out);
+}
+.tr-column-end {
+  border-top: 1px solid var(--line);
+}
+.tr-group {
+  border-top: 1px solid var(--line-soft);
+}
+.tr-group:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.tr-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 2px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.tr-chevron {
+  width: 12px;
+  text-align: center;
+  font: var(--fw-bold) 10px/1 var(--font-ui);
+  color: var(--text-muted);
+  transition: transform var(--dur) var(--ease);
+}
+.tr-group-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+}
+.tr-group-title strong {
+  overflow-wrap: anywhere;
+}
+.tr-cost-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  box-sizing: border-box;
+  border: 1px solid #e6e2da;
+  border-radius: 7px;
+  background: #f5f3ee;
+  color: #625c50;
+  text-align: center;
+  font: var(--fw-bold) 12px/1.2 var(--font-ui);
+  white-space: nowrap;
+}
+.tr-cost-category[data-category='PAYROLL'] {
+  color: #66558b;
+  background: #f3eff9;
+  border-color: #e6def2;
+}
+.tr-cost-category[data-category='MATERIAL_COST'] {
+  color: #427359;
+  background: #eef6f0;
+  border-color: #dcebdd;
+}
+.tr-cost-category[data-category='DEBT_PRINCIPAL'] {
+  color: #4d6882;
+  background: #eef3f8;
+  border-color: #dde6ef;
+}
+.tr-group-head[aria-expanded='true'] .tr-chevron {
+  transform: rotate(180deg);
+}
+.tr-group-body {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+  animation: lfCollapse 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tr-txn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 8px 14px;
+}
+.tr-txn-date {
+  width: 40px;
+  flex: 0 0 auto;
+  font: var(--fw-regular) 11px/1 var(--font-num);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tr-txn-name {
+  flex: 1;
+  min-width: 0;
+  font: var(--fw-regular) 12px/1.4 var(--font-ui);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+.tr-txn-amount {
+  font: var(--fw-regular) 12px/1 var(--font-num);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── 금액 ────────────────────────────────────────────── */
+.tr-money {
+  font: var(--fw-bold) 15px/1.2 var(--font-num);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tr-in {
+  color: var(--money-in);
+}
+.tr-out {
+  color: var(--money-out);
+}
+.tr-flag {
+  padding: 2px 6px;
+  border: 1px solid var(--danger-line);
+  background: var(--danger-bg);
+  font: var(--fw-bold) 10px/1.3 var(--font-ui);
+  font-style: normal;
+  color: var(--danger-text);
+  white-space: nowrap;
+}
+
+/* ── 안내문 ──────────────────────────────────────────── */
+.tr-notice {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--cream-100);
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-body) var(--font-ui);
+  color: var(--text-body);
+}
+.tr-notice button {
+  margin-left: 8px;
+}
+
+/* ── 페이지 이동 ───────────────────────────────────────── */
+.tr-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  font: var(--fw-regular) var(--fs-xs) / 1 var(--font-num);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 분류 규칙 ────────────────────────────────────────── */
+.tr-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.tr-rules h3 {
+  margin: 0;
+  font: var(--fw-bold) var(--fs-h3) / var(--lh-snug) var(--font-ui);
+  color: var(--text-title);
+}
+.tr-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.tr-rule:first-of-type {
+  border-top: 0;
+}
+.tr-rule-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tr-rule-copy strong {
+  font: var(--fw-bold) var(--fs-sm) / 1.3 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-rule-copy small {
+  font: var(--fw-regular) 11px/1.3 var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-rules small.tr-rule-locked {
+  font: var(--fw-regular) 11px/1 var(--font-ui);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.tr-empty {
+  margin: 0;
+  padding: 14px 0;
+  font: var(--fw-regular) var(--fs-xs) / 1.6 var(--font-ui);
+  color: var(--text-muted);
+}
+
+/* ── 분류 모달 ────────────────────────────────────────── */
+.tr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--scrim);
+}
+.tr-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  width: min(620px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  box-shadow: var(--shadow-modal);
+  color: var(--text-title);
+  font-family: var(--font-ui);
+  animation: lf-rise var(--dur) var(--ease);
+}
+.tr-dialog button,
+.tr-dialog input,
+.tr-dialog select {
+  box-sizing: border-box;
+  font: inherit;
+}
+.tr-dialog button {
+  cursor: pointer;
+}
+.tr-dialog button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.tr-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 18px 12px;
+}
+.tr-dialog-header h2 {
+  flex: 1;
+  margin: 0;
+  font: var(--fw-bold) var(--fs-h2) / 1.2 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-dialog-header button {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font: var(--fw-bold) 16px/1 var(--font-ui);
+  color: var(--ink-400);
+}
+.tr-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 18px 16px;
+}
+.tr-dialog-body > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: var(--fw-regular) var(--fs-xs) / 1 var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-dialog-body > label input:not([type='checkbox']),
+.tr-dialog-body > label select {
+  width: 100%;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink-900);
+  background: var(--white);
+  font: var(--fw-regular) var(--fs-body) / 1.4 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-dialog h3 {
+  margin: 0;
+  font: var(--fw-bold) var(--fs-h4) / 1.3 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-help {
+  margin: 0;
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-body) var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-label {
+  font: var(--fw-regular) var(--fs-xs) / 1 var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-alert {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--danger-line);
+  background: var(--danger-bg);
+  font: var(--fw-regular) var(--fs-xs) / 1.6 var(--font-ui);
+  color: var(--danger-text);
+}
+.tr-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  font: var(--fw-regular) var(--fs-sm) / 1.4 var(--font-ui) !important;
+  color: var(--text-body) !important;
+}
+
+/* 거래처 카드 */
+.tr-merchant {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+.tr-merchant > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.tr-merchant strong {
+  font: var(--fw-bold) var(--fs-h4) / 1.4 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-merchant small {
+  display: block;
+  font: var(--fw-regular) var(--fs-xs) / 1.5 var(--font-ui);
+  color: var(--text-muted);
+}
+.tr-merchant-amount {
+  text-align: right;
+  white-space: nowrap;
+}
+.tr-merchant-amount small {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.tr-merchant-amount strong {
+  font: var(--fw-bold) var(--fs-h4) / 1.4 var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.tr-px {
+  flex: 0 0 auto;
+  image-rendering: pixelated;
+}
+
+/* 분류 선택 */
+.tr-category-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+.tr-category-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--text-body);
+  font: var(--fw-bold) var(--fs-xs) / 1.2 var(--font-ui);
+  text-align: center;
+}
+.tr-category-options button[aria-pressed='true'] {
+  border: 2px solid var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+.tr-category-more {
+  color: var(--text-muted) !important;
+  border-style: dashed !important;
+}
+
+/* 분류 제안 */
+.tr-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border: 1px solid var(--line-strong);
+}
+.tr-suggest-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tr-suggest-head h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+}
+.tr-proposal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+}
+.tr-proposal-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.tr-proposal-head strong {
+  font: var(--fw-bold) var(--fs-h4) / 1.3 var(--font-ui);
+  color: var(--text-title);
+}
+.tr-proposal-head span {
+  font: var(--fw-regular) 11px/1.4 var(--font-ui);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* 신뢰도가 낮으면 확인하라는 말이 눈에 들어와야 한다 — 색 없이 적으면 그냥 지나친다. */
+.tr-proposal-head span.tr-proposal-weak {
+  color: var(--warn-text);
+}
+.tr-proposal-reason {
+  margin: 0;
+  font: var(--fw-regular) var(--fs-xs) / 1.6 var(--font-ui);
+  color: var(--text-body);
+}
+
+/* 적용 대상 */
+.tr-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-soft);
+}
+.tr-scope-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tr-scope-head h3 {
+  flex: 1;
+  min-width: 0;
+}
+.tr-scope-summary {
+  margin: 0;
+  font: var(--fw-regular) var(--fs-xs) / 1.6 var(--font-ui);
+  color: var(--text-body);
+}
+.tr-scope-summary strong {
+  font-weight: var(--fw-bold);
+  color: var(--text-title);
+}
+.tr-scope ul {
+  margin: 0;
+  padding-left: 18px;
+  font: var(--fw-regular) 11px/1.7 var(--font-ui);
+  color: var(--text-muted);
+}
+
+.tr-dialog-actions {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.tr-dialog-actions button {
+  flex: 1;
+  padding: 13px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink-700);
+  font: var(--fw-bold) var(--fs-sm) / 1 var(--font-ui);
+}
+.tr-dialog-actions .tr-primary {
+  border-color: transparent;
+  background: var(--purple-600);
+  color: var(--white);
+}
+
+/* ── 좁은 화면 ────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .tr-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+@media (max-width: 800px) {
+  .tr-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tr-actions {
+    flex-wrap: wrap;
+  }
+  .tr-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tr-kpis > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .tr-filter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .tr-filter select,
+  .tr-filter input {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .tr-column-out .tr-group-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12px;
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+  .tr-column-out .tr-group-copy { grid-column: 1; grid-row: 1; }
+  .tr-column-out .tr-money { grid-column: 1; grid-row: 2; }
+  .tr-column-out .tr-chevron { grid-column: 2; grid-row: 1 / 3; }
+}

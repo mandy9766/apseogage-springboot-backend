@@ -1,0 +1,43 @@
+// 공통 설정은 루트 build.gradle 의 subprojects 블록에 있다.
+// 이 파일에는 이 모듈만의 의존성을 둔다.
+dependencies {
+	// Cross-service security contract tests only; production services remain independent.
+	testImplementation project(':gateway-api')
+	// API 문서. dev/local 에서만 노출하고 운영에서는 application-prod.yml 로 끈다.
+	// 2.x 는 Spring Boot 3 용이라 사용 금지. 3.0.3 이 Boot 4.0.x 대응 버전이다.
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
+
+	// DB — 이 모듈이 소유한 스키마(core)를 마이그레이션하고 매핑한다 (CLAUDE.md §6).
+	//
+	// core 는 gateway-api 가 아니라 여기가 소유한다 (NFR-011).
+	// 루트 subprojects 에 두지 않는 이유: gateway 는 스키마를 갖지 않으므로
+	// JPA 가 classpath 에 있으면 DataSource 를 찾다가 기동에 실패한다.
+	//
+	// Boot 4 는 autoconfiguration 을 기술별 모듈로 쪼갰다.
+	// flyway-core 만 넣으면 classpath 에는 있지만 자동 실행되지 않는다.
+	//
+	// 적용된 Migration 파일은 수정하지 않는다 (checksum 불일치 → 기동 실패).
+	// 정정은 새 버전(V4, V5...)으로 쌓는다.
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	runtimeOnly 'org.postgresql:postgresql'
+	runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+
+	// JWT — 서비스 Token 을 **발급**하는 것은 이 모듈뿐이다 (CURRENT_STATE.md, NFR-011).
+	//
+	// RS256 이라 개인키는 여기에만 둔다. Gateway 는 공개키로 검증만 하므로
+	// 나중에 gateway 의 build.gradle 에 같은 라이브러리를 따로 추가하게 된다.
+	// 루트 subprojects 에 올리지 않는 이유는 DB 와 같다 — 필요한 모듈만 갖는다.
+	//
+	// api / impl / jackson 3개로 쪼개져 있다. 컴파일 시점에 api 만 보이게 하고
+	// 구현체는 runtime 에만 올린다 — 우리 코드가 내부 클래스에 의존하지 못하게 막는다.
+	implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+
+	// LOCAL 비밀번호는 원문을 저장하지 않고 BCrypt 단방향 Hash로만 보관한다.
+	implementation 'org.springframework.security:spring-security-crypto'
+
+	// 비밀번호 재설정 링크 발송 (S15P21A308-452). SMTP 계정만 있으면 되고 별도 인프라가 없다.
+	implementation 'org.springframework.boot:spring-boot-starter-mail'
+}

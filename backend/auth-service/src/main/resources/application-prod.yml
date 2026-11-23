@@ -1,0 +1,33 @@
+# EC2 운영.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info      # env / heapdump / beans 를 열지 않는다
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.ssafy.apseogage: INFO
+
+# 테스트 전용 완화 플래그는 운영에서 env 로도 켤 수 없다 (S15P21A308-433).
+# 켜지면 각각 동일인 다중 계정(FR-AUTH-009 위반)·타인 비밀번호 재설정이 가능해진다.
+apseogage:
+  auth:
+    identity:
+      shared-ci-test-mode: false
+    password-reset:
+      expose-token-test-mode: false
+      # 재설정 메일 링크가 가리킬 실제 서비스 주소 (infra/nginx/nginx-tls.conf 의 server_name).
+      link-base-url: https://j15a308.p.ssafy.io
+
+# 운영에서는 API 구조를 노출하지 않는다. Nginx 에서도 이중 차단한다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

@@ -1,0 +1,30 @@
+# 로컬 IDE 실행용. 인프라 컨테이너(docker compose up)가 떠 있어야 한다.
+#
+# 포트는 .env 의 값을 따른다. 로컬에 이미 Redis 가 떠 있어
+# .env 에서 포트를 바꿨다면 앱도 그 포트를 봐야 하기 때문이다.
+# 기본값은 컨테이너와 같은 값이라 .env 를 안 건드리면 그대로 동작한다.
+#
+# datasource 가 없다 — 이 서비스는 스키마를 소유하지 않는다. application.yml 주석 참조.
+
+spring:
+  data:
+    redis:
+      # Lettuce 기본 command timeout 은 60초다. 권한 캐시는 모든 요청 경로에 있어
+      # 그만큼 기다리면 DB 커넥션까지 함께 묶인다 (redis-cache §5).
+      timeout: 1s
+      host: localhost
+      port: ${REDIS_PORT:6379}
+
+  kafka:
+    bootstrap-servers: localhost:${KAFKA_PORT:9092}
+
+apseogage:
+  notification:
+    base-url: http://localhost:${NOTIFICATION_PORT:8083}
+  auth:
+    base-url: http://localhost:${AUTH_PORT:8084}
+  financial:
+    base-url: http://localhost:${FINANCIAL_PORT:8081}
+  # 로컬 IDE 에서 simulation-service 를 함께 띄웠을 때의 접수 경로 (OQ-012).
+  simulation:
+    base-url: http://localhost:${SIMULATION_PORT:8082}

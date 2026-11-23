@@ -1,0 +1,22 @@
+// 공통 설정은 루트 build.gradle 의 subprojects 블록에 있다.
+// 이 파일에는 이 모듈만의 의존성을 둔다.
+dependencies {
+	// API 문서. dev/local 에서만 노출하고 운영에서는 application-prod.yml 로 끈다.
+	// 2.x 는 Spring Boot 3 용이라 사용 금지. 3.0.3 이 Boot 4.0.x 대응 버전이다.
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
+
+	// DB — 이 모듈이 소유한 스키마(notification)를 마이그레이션하고 매핑한다 (CLAUDE.md §6).
+	//
+	// 루트 subprojects 에 두지 않는 이유: gateway 는 스키마를 갖지 않으므로
+	// JPA 가 classpath 에 있으면 DataSource 를 찾다가 기동에 실패한다.
+	//
+	// Boot 4 는 autoconfiguration 을 기술별 모듈로 쪼갰다.
+	// flyway-core 만 넣으면 classpath 에는 있지만 자동 실행되지 않는다.
+	//
+	// 적용된 Migration 파일은 수정하지 않는다 (checksum 불일치 → 기동 실패).
+	// 정정은 새 버전(V2, V3...)으로 쌓는다.
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	runtimeOnly 'org.postgresql:postgresql'
+	runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+}

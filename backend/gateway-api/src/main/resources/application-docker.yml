@@ -1,0 +1,43 @@
+# 컨테이너 내부 실행용. 호스트명이 compose 서비스명이라는 점만 local 과 다르다.
+#
+# datasource 가 없다 — 이 서비스는 스키마를 소유하지 않는다. application.yml 주석 참조.
+
+spring:
+  data:
+    redis:
+      # Lettuce 기본 command timeout 은 60초다. 권한 캐시는 모든 요청 경로에 있어
+      # 그만큼 기다리면 DB 커넥션까지 함께 묶인다 (redis-cache §5).
+      timeout: 1s
+      host: redis
+      port: 6379
+      # 운영 Redis 는 --requirepass 로 인증을 요구한다.
+      # 로컬 Redis 는 비밀번호가 없으므로 기본값을 빈 문자열로 둔다 —
+      # 값을 필수로 만들면 로컬이 깨지고, 빼면 운영이 NOAUTH 로 깨진다.
+      password: ${REDIS_PASSWORD:}
+
+  kafka:
+    bootstrap-servers: kafka:9092
+
+# 배포 판정용 하위 서비스 Health URL (체크리스트 §7).
+# ai-service 만 FastAPI 라 경로가 /health 다. 나머지는 Actuator.
+apseogage:
+  auth:
+    base-url: http://auth-service:8084
+  # Simulation Job 내부 접수 (OQ-012). compose private-network 안에서만 닿는다.
+  simulation:
+    base-url: http://simulation-service:8082
+  health:
+    targets:
+      # auth 는 인증·인가의 하드 의존이다. 이게 죽으면 로그인·권한 판정이 전부 막힌다
+      # (Spec 2026-09-07-auth-service-split). 다른 대상보다 가용성 등급이 높다.
+      auth: http://auth-service:8084/actuator/health
+      financial: http://financial-service:8081/actuator/health
+      financial-batch: http://financial-batch:8085/actuator/health
+      simulation: http://simulation-service:8082/actuator/health
+      simulation-b: http://simulation-b:8082/actuator/health
+      notification: http://notification-service:8083/actuator/health
+      ai: http://ai-service:8000/health
+    # Simulation Server B 는 --profile scale 로만 뜬다. 평시에 꺼진 것이 정상이므로
+    # status 판정에서 뺀다. 측정·보고는 계속 한다 (응답에 DOWN 으로 남는다).
+    optional:
+      - simulation-b

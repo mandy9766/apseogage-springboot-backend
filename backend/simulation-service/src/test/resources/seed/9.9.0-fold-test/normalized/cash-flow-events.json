@@ -1,0 +1,134 @@
+{
+  "period": {
+    "start": "2025-08-01",
+    "end": "2026-08-31"
+  },
+  "events": [
+    {
+      "date": "2025-07-15",
+      "amount": -500000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-before-period",
+      "accountId": "acct-fold-test",
+      "description": "before periodStart - must be dropped"
+    },
+    {
+      "date": "2025-08-10",
+      "amount": 300000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fold-target",
+      "accountId": "acct-fold-test",
+      "description": "periodStart month, before trainStart - must fold into first training month"
+    },
+    {
+      "date": "2025-09-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2025-09",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2025-10-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2025-10",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2025-11-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2025-11",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2025-12",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2026-01-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2026-01",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2026-02-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2026-02",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2026-03-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2026-03",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2026-04-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2026-04",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2026-05-10",
+      "amount": 100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-train-2026-05",
+      "accountId": "acct-fold-test",
+      "description": "training month flow"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": 200000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-valid-2026-06",
+      "accountId": "acct-fold-test",
+      "description": "validation month actual"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 200000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-valid-2026-07",
+      "accountId": "acct-fold-test",
+      "description": "validation month actual"
+    },
+    {
+      "date": "2026-08-05",
+      "amount": 200000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-valid-2026-08",
+      "accountId": "acct-fold-test",
+      "description": "validation month actual"
+    }
+  ]
+}

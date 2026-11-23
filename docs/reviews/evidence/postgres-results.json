@@ -1,0 +1,143 @@
+{
+  "version": "PostgreSQL 18.3 (PGlite 0.5.8) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "ddlSha256": "87ecb034f08b792134a9da90d4ef1d2ae9fd2d4a5a94c293c235b6bf22d6de2c",
+  "tables": 68,
+  "constraints": [
+    {
+      "contype": "c",
+      "count": 49
+    },
+    {
+      "contype": "f",
+      "count": 83
+    },
+    {
+      "contype": "n",
+      "count": 653
+    },
+    {
+      "contype": "p",
+      "count": 68
+    },
+    {
+      "contype": "u",
+      "count": 60
+    }
+  ],
+  "checks": [
+    {
+      "name": "DDL applies to empty PostgreSQL",
+      "passed": true
+    },
+    {
+      "name": "Expected 68 physical tables",
+      "passed": true
+    },
+    {
+      "name": "No physical FK across service schemas",
+      "passed": true
+    },
+    {
+      "name": "Duplicate public ID rejected",
+      "passed": true
+    },
+    {
+      "name": "Second ACTIVE in same business rejected across stores",
+      "passed": true
+    },
+    {
+      "name": "Different business can have its own ACTIVE",
+      "passed": true
+    },
+    {
+      "name": "Current version cannot belong to another scenario",
+      "passed": true
+    },
+    {
+      "name": "Orphan card rejected",
+      "passed": true
+    },
+    {
+      "name": "Duplicate execution month rejected",
+      "passed": true
+    },
+    {
+      "name": "Execution month must be first day",
+      "passed": true
+    },
+    {
+      "name": "Duplicate provider transaction rejected",
+      "passed": true
+    },
+    {
+      "name": "Duplicate fallback fingerprint rejected",
+      "passed": true
+    },
+    {
+      "name": "Source record requires a deduplication identity",
+      "passed": true
+    },
+    {
+      "name": "Verified account can exist before DataSource",
+      "passed": true
+    },
+    {
+      "name": "Conditional consumption succeeds once",
+      "passed": true
+    },
+    {
+      "name": "POS candidate snapshot can exist before DataSource",
+      "passed": true
+    },
+    {
+      "name": "Wrong POS snapshot version rejected",
+      "passed": true
+    },
+    {
+      "name": "POS cannot complete without connection",
+      "passed": true
+    },
+    {
+      "name": "Empty conversation accepted",
+      "passed": true
+    },
+    {
+      "name": "Conversation supports multiple messages and pending answer",
+      "passed": true
+    },
+    {
+      "name": "Duplicate answer placeholder job rejected",
+      "passed": true
+    },
+    {
+      "name": "Answer job cannot bind another conversation message",
+      "passed": true
+    },
+    {
+      "name": "Same business/scope/key rejects duplicate intake",
+      "passed": true
+    },
+    {
+      "name": "Idempotency keys are isolated by business and operation scope",
+      "passed": true
+    },
+    {
+      "name": "Same reevaluation basis rejected",
+      "passed": true
+    },
+    {
+      "name": "Edited scenario version creates a distinct reevaluation",
+      "passed": true
+    },
+    {
+      "name": "Incorrect safety margin rejected",
+      "passed": true
+    },
+    {
+      "name": "Consistent reserve and cash shortfall result accepted",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limitations": "Single-session PGlite PostgreSQL 18.3; not native target PostgreSQL 17.11, not service integration, not concurrent request/replay tests. Conditional consumption is an application SQL pattern, not immutable-row enforcement."
+}

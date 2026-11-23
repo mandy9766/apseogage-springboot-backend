@@ -1,0 +1,149 @@
+{
+  "openingOutstanding": 36000000,
+  "months": [
+    {
+      "month": "2024-09",
+      "principal": 506000,
+      "interest": 144000,
+      "outstanding": 35494000
+    },
+    {
+      "month": "2024-10",
+      "principal": 508024,
+      "interest": 141976,
+      "outstanding": 34985976
+    },
+    {
+      "month": "2024-11",
+      "principal": 510056,
+      "interest": 139944,
+      "outstanding": 34475920
+    },
+    {
+      "month": "2024-12",
+      "principal": 512096,
+      "interest": 137904,
+      "outstanding": 33963824
+    },
+    {
+      "month": "2025-01",
+      "principal": 514145,
+      "interest": 135855,
+      "outstanding": 33449679
+    },
+    {
+      "month": "2025-02",
+      "principal": 516201,
+      "interest": 133799,
+      "outstanding": 32933478
+    },
+    {
+      "month": "2025-03",
+      "principal": 518266,
+      "interest": 131734,
+      "outstanding": 32415212
+    },
+    {
+      "month": "2025-04",
+      "principal": 520339,
+      "interest": 129661,
+      "outstanding": 31894873
+    },
+    {
+      "month": "2025-05",
+      "principal": 522421,
+      "interest": 127579,
+      "outstanding": 31372452
+    },
+    {
+      "month": "2025-06",
+      "principal": 524510,
+      "interest": 125490,
+      "outstanding": 30847942
+    },
+    {
+      "month": "2025-07",
+      "principal": 526608,
+      "interest": 123392,
+      "outstanding": 30321334
+    },
+    {
+      "month": "2025-08",
+      "principal": 528715,
+      "interest": 121285,
+      "outstanding": 29792619
+    },
+    {
+      "month": "2025-09",
+      "principal": 530830,
+      "interest": 119170,
+      "outstanding": 29261789
+    },
+    {
+      "month": "2025-10",
+      "principal": 532953,
+      "interest": 117047,
+      "outstanding": 28728836
+    },
+    {
+      "month": "2025-11",
+      "principal": 535085,
+      "interest": 114915,
+      "outstanding": 28193751
+    },
+    {
+      "month": "2025-12",
+      "principal": 537225,
+      "interest": 112775,
+      "outstanding": 27656526
+    },
+    {
+      "month": "2026-01",
+      "principal": 539374,
+      "interest": 110626,
+      "outstanding": 27117152
+    },
+    {
+      "month": "2026-02",
+      "principal": 541531,
+      "interest": 108469,
+      "outstanding": 26575621
+    },
+    {
+      "month": "2026-03",
+      "principal": 543698,
+      "interest": 106302,
+      "outstanding": 26031923
+    },
+    {
+      "month": "2026-04",
+      "principal": 545872,
+      "interest": 104128,
+      "outstanding": 25486051
+    },
+    {
+      "month": "2026-05",
+      "principal": 548056,
+      "interest": 101944,
+      "outstanding": 24937995
+    },
+    {
+      "month": "2026-06",
+      "principal": 550248,
+      "interest": 99752,
+      "outstanding": 24387747
+    },
+    {
+      "month": "2026-07",
+      "principal": 552449,
+      "interest": 97551,
+      "outstanding": 23835298
+    },
+    {
+      "month": "2026-08",
+      "principal": 554659,
+      "interest": 95341,
+      "outstanding": 23280639
+    }
+  ]
+}

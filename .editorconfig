@@ -1,0 +1,54 @@
+# 팀원마다 IDE 설정이 다르면 diff 가 포맷 변경으로 뒤덮인다.
+# 실제 로직 변경 3줄을 찾으려고 200줄 diff 를 읽는 상황을 막는다.
+#
+# IntelliJ 는 기본 지원, VSCode 는 EditorConfig 확장이 필요하다.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Java — 프로젝트 전체가 탭이다. 기존 코드와 맞춘다.
+[*.java]
+indent_style = tab
+indent_size = 4
+max_line_length = 120
+
+[*.gradle]
+indent_style = tab
+indent_size = 4
+
+# YAML 은 탭을 쓸 수 없다. 파서가 거부한다.
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.{js,jsx,ts,tsx,json,css,html}]
+indent_style = space
+indent_size = 2
+
+[*.{py,pyi}]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+[*.sql]
+indent_style = space
+indent_size = 4
+
+[*.md]
+indent_style = space
+indent_size = 2
+# 마크다운은 줄 끝 공백 2개가 줄바꿈이다. 지우면 문서가 깨진다.
+trim_trailing_whitespace = false
+
+[*.sh]
+indent_style = tab
+end_of_line = lf
+
+# Windows 전용
+[*.{bat,cmd}]
+end_of_line = crlf

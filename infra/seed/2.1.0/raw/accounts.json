@@ -1,0 +1,41 @@
+{
+  "storeCode": "CAFE-SEED-021",
+  "cashAccounts": [
+    {
+      "externalAccountId": "cafe-operating",
+      "accountNumber": "9990210000001",
+      "bankCode": "999",
+      "bankName": "합성 시연은행",
+      "accountType": "CHECKING",
+      "label": "카페 운영",
+      "openingBalance": 16000000,
+      "openedAt": "2024-08-01",
+      "currency": "KRW"
+    },
+    {
+      "externalAccountId": "cafe-reserve",
+      "accountNumber": "9990210000002",
+      "bankCode": "999",
+      "bankName": "합성 시연은행",
+      "accountType": "SAVINGS",
+      "label": "예비 자금",
+      "openingBalance": 6000000,
+      "openedAt": "2024-08-01",
+      "currency": "KRW"
+    }
+  ],
+  "loanAccounts": [
+    {
+      "externalLoanId": "cafe-loan",
+      "productName": "합성 카페 운전자금",
+      "openingOutstanding": 23280639,
+      "interestRate": "4.800000",
+      "maturityAt": "2029-08-31",
+      "repaymentDay": 20,
+      "repaymentAmount": 650000,
+      "repaymentType": "원리금균등",
+      "nextRepaymentAt": "2026-09-20"
+    }
+  ],
+  "note": "합성 카페 시연 계좌; 실계좌가 아닙니다."
+}

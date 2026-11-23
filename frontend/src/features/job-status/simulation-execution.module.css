@@ -1,0 +1,83 @@
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 12px);
+  background: var(--bg-app);
+  color: var(--text-title);
+  font: var(--fw-regular, 400) 13px/1.6 var(--font-ui);
+}
+.details {
+  flex: 1;
+  min-width: 180px;
+}
+.panel strong {
+  font-weight: var(--fw-bold, 700);
+}
+.panel p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.panel button {
+  border: 1px solid var(--line-strong, #d8d4cc);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text-title);
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.panel button:hover:not(:disabled) {
+  background: var(--line-soft);
+}
+.panel button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.panel button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.progress {
+  position: relative;
+  height: 3px;
+  margin: 10px 0 25px;
+  background: var(--line);
+  max-width: 360px;
+}
+.progress > span {
+  display: block;
+  height: 3px;
+  background: var(--ink-900);
+}
+.progress small {
+  position: absolute;
+  top: 5px;
+  font: inherit;
+  color: var(--text-muted);
+}
+
+.recovery {
+  min-height: 60vh;
+  width: min(640px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.recovery .panel { padding: 32px; flex-direction: column; align-items: stretch; }
+.recovery strong { font-size: 24px; line-height: 1.5; }
+.back { align-self: center; padding: 12px 24px; border: 1px solid var(--line); background: var(--white); color: var(--text-title); font: inherit; cursor: pointer; }
+.back:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }

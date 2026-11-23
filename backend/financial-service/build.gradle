@@ -1,0 +1,154 @@
+// 공통 설정은 루트 build.gradle 의 subprojects 블록에 있다.
+// 이 파일에는 이 모듈만의 의존성을 둔다.
+dependencies {
+	implementation 'software.amazon.awssdk:s3:2.54.7'
+	implementation 'software.amazon.awssdk:url-connection-client:2.54.7'
+	// BE-009: 사용자 승인된 쿠팡이츠 이미지 기준 XLSX 입력. Financial만 사용한다.
+	implementation 'org.apache.poi:poi-ooxml:5.5.1'
+
+	// API 문서. dev/local 에서만 노출하고 운영에서는 application-prod.yml 로 끈다.
+	// 2.x 는 Spring Boot 3 용이라 사용 금지. 3.0.3 이 Boot 4.0.x 대응 버전이다.
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
+
+	// DB — 이 모듈이 소유한 스키마(financial)를 마이그레이션하고 매핑한다 (CLAUDE.md §6).
+	//
+	// 루트 subprojects 에 두지 않는 이유: gateway 는 스키마를 갖지 않으므로
+	// JPA 가 classpath 에 있으면 DataSource 를 찾다가 기동에 실패한다.
+	//
+	// Boot 4 는 autoconfiguration 을 기술별 모듈로 쪼갰다.
+	// flyway-core 만 넣으면 classpath 에는 있지만 자동 실행되지 않는다.
+	//
+	// 적용된 Migration 파일은 수정하지 않는다 (checksum 불일치 → 기동 실패).
+	// 정정은 새 버전(V2, V3...)으로 쌓는다.
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	runtimeOnly 'org.postgresql:postgresql'
+	runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+}
+
+// Explicit, isolated cross-service verification. Never runs as part of ordinary unit suites.
+tasks.withType(Test).configureEach {
+	if (name != 'baselineE2e') useJUnitPlatform { excludeTags 'baseline-e2e' }
+	if (providers.gradleProperty('posGeneratorContract').getOrElse('false') != 'true') useJUnitPlatform { excludeTags 'local-node-contract' }
+	systemProperty 'baseline.e2e.posGenerator', rootProject.file('scripts/test-finance/pos-fixture.mjs').absolutePath
+}
+tasks.register('baselineE2e', Test) {
+	group = 'verification'
+	description = 'Owned PostgreSQL/Redis/Kafka and independent boot artifacts; no external providers'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform { includeTags 'baseline-e2e'; excludeTags 'external-write' }
+	(['auth-service', 'gateway-api', 'financial-service', 'simulation-service'] + ((providers.gradleProperty('coreE2e').getOrElse('false') == 'true' || providers.gradleProperty('cafeAnomalyE2e').getOrElse('false') == 'true') ? ['notification-service'] : [])).each { module ->
+		def artifact = project(":${module}").tasks.named('bootJar')
+		dependsOn artifact
+		doFirst { systemProperty "baseline.e2e.jar.${module}", artifact.get().archiveFile.get().asFile.absolutePath }
+	}
+	systemProperty 'baseline.e2e.core', providers.gradleProperty('coreE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.anomaly', providers.gradleProperty('anomalyE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.recommendation', providers.gradleProperty('recommendationE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.alertTypes', providers.gradleProperty('alertTypesE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.recovery', providers.gradleProperty('recoveryE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.automatic', providers.gradleProperty('automaticE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.seedAcceptance', providers.gradleProperty('seedPublicAcceptance').getOrElse('false')
+	systemProperty 'baseline.e2e.heldCard', providers.gradleProperty('heldCardE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.cafeSeed', providers.gradleProperty('cafeSeedE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.cafeAutoBaseline', providers.gradleProperty('cafeAutoBaselineE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.cafeAutoDirectory', providers.gradleProperty('cafeAutoDirectory').getOrElse('')
+	systemProperty 'baseline.e2e.cafeAnomaly', providers.gradleProperty('cafeAnomalyE2e').getOrElse('false')
+	systemProperty 'baseline.e2e.cafeAnomalyDirectory', providers.gradleProperty('cafeAnomalyDirectory').getOrElse('')
+	systemProperty 'baseline.e2e.holdSeconds', providers.gradleProperty('baselineE2eHoldSeconds').getOrElse('0')
+	systemProperty 'baseline.e2e.output', layout.buildDirectory.dir('baseline-e2e').get().asFile.absolutePath
+	testLogging { showStandardStreams = true }
+	outputs.upToDateWhen { false }
+	def executed = new java.util.concurrent.atomic.AtomicInteger()
+	afterTest { descriptor, result -> executed.incrementAndGet() }
+	doLast { if (executed.get() == 0) throw new GradleException('baselineE2e executed zero tests') }
+}
+
+// ── 실호출 PoC (INF-001) ─────────────────────────────────
+//
+// 교육용 금융망에 실제로 계좌와 거래를 만드는 테스트다. 일반 `test` 에서는
+// external-write 태그로 제외되고, 이 태스크로만 돌린다.
+//
+//   ./gradlew :financial-service:ssafyPoc
+//
+// 저장소 루트 .env 에 SSAFY_FINANCE_API_KEY 와, SSAFY_FINANCE_USER_ID 또는
+// SSAFY_FINANCE_USER_KEY 중 하나가 있어야 한다. 없으면 실패가 아니라 건너뛴다.
+tasks.register('ssafyPoc', Test) {
+	group = 'verification'
+	description = 'SSAFY 금융망 실호출 PoC. 교육용 금융망에 계좌·거래를 실제로 만든다'
+
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+
+	useJUnitPlatform {
+		// 루트 build.gradle 의 configureEach 가 모든 Test 태스크에 excludeTags 를 걸어 둔다.
+		// JUnit 은 include 와 exclude 가 겹치면 exclude 를 택하므로, 그대로 두면 이 태스크가
+		// 테스트를 하나도 실행하지 않고 BUILD SUCCESSFUL 이 난다. 여기서 제외를 비운다.
+		excludeTags = [] as Set
+		includeTags 'external-write'
+	}
+	// 태스크를 직접 부른 것 자체가 실행 의사다. 그래도 프로퍼티로 한 번 더 명시한다 —
+	// 테스트 쪽 게이트(PoCExecutionPolicy)가 이 값을 본다.
+	systemProperty 'ssafy.poc.enabled', 'true'
+	systemProperty 'user.timezone', 'Asia/Seoul'
+
+	// 외부 상태를 바꾸므로 캐시된 결과를 재사용하지 않는다.
+	outputs.upToDateWhen { false }
+
+	// 0건 실행을 성공으로 보고하지 않는다.
+	//
+	// 처음 이 태스크를 만들었을 때 루트의 excludeTags 에 걸려 아무것도 실행하지 않고
+	// BUILD SUCCESSFUL 이 났다. --dry-run 으로는 잡히지 않았다 — 태스크가 등록됐는지만
+	// 확인했기 때문이다. 실행 건수를 세서 그런 성공을 실패로 바꾼다.
+	def executedTests = new java.util.concurrent.atomic.AtomicInteger()
+	afterTest { descriptor, result -> executedTests.incrementAndGet() }
+	doLast {
+		if (executedTests.get() == 0) {
+			throw new GradleException(
+					'ssafyPoc 가 테스트를 하나도 실행하지 않았다. 태그 필터가 어긋났을 가능성이 크다 — ' +
+					'루트 build.gradle 의 excludeTags 와 이 태스크의 includeTags 를 확인한다.')
+		}
+	}
+}
+
+// ── 12개월 Seed 픽스처 (INF-003) ─────────────────────────
+//
+// 정본은 `infra/seed/{version}/` 하나뿐이다. 저장소에 사본을 커밋하지 않고
+// 빌드가 classpath 의 `seed/` 로 복사한다. 두 벌을 커밋하면 한쪽만 고쳐진다.
+//
+// 복사본도 manifest.json 의 SHA-256 검증을 그대로 통과해야 한다 —
+// 검증은 SeedFixtureLoader 가 읽는 시점에 한다.
+//
+// 생성기(tools/)는 빌드 산출물이 아니므로 제외한다.
+tasks.named('processResources') {
+	// Gradle Copy 는 소스 디렉터리가 없으면 오류 없이 건너뛴다. 그러면 jar 는 성공하고
+	// 기동만 실패한다 — 그 실패를 빌드 시점으로 앞당긴다.
+	doFirst {
+		if (!rootProject.file('infra/seed/1.0.0/manifest.json').isFile()) {
+			throw new GradleException(
+					'infra/seed/1.0.0/manifest.json 이 없다. Docker 빌드라면 ' +
+					'Dockerfile 에 COPY infra/seed infra/seed 가 있는지 확인한다.')
+		}
+	}
+	from(rootProject.file('infra/seed')) {
+		into 'seed'
+		// 생성기와 손검산 원본은 빌드 산출물이 아니다.
+		// hand-check.md 는 generate_seed.py 가 1.0.0/golden/ 으로 복사해 둔 사본을 쓴다.
+		exclude 'tools/**'
+		exclude 'hand-check/**'
+		// 기대 결과는 서비스가 읽지 않는다. 운영 jar 에 넣으면 골든을 고칠 때마다
+		// 이 서비스를 재배포해야 한다 (Loader 는 scope=INPUT 만 검증한다).
+		exclude '**/golden/**'
+		exclude '**/normalized/**'
+	}
+}
+
+// 골든 대조 테스트는 기대 결과가 필요하다. 테스트 classpath 에만 넣는다.
+tasks.named('processTestResources') {
+	from(rootProject.file('infra/seed')) {
+		into 'seed'
+		exclude 'tools/**'
+		exclude 'hand-check/**'
+	}
+}

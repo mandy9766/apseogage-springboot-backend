@@ -1,0 +1,238 @@
+# ── 로그 추적 (S15P21A308-341) ──────────────────────────────
+#
+# RequestIdFilter 가 MDC 에 requestId 를 넣지만, 그것만으로는 로그에 나오지 않는다.
+# Spring Boot 기본 콘솔 패턴은 MDC 를 출력하지 않고, micrometer-tracing 이 없어
+# correlation 패턴도 비어 있다. 이 설정이 없으면 로그에서 요청을 특정할 수 없다.
+#
+# 5개 서비스에 모두 넣는다. requestId 는 Gateway -> 도메인 서비스로 전파되는
+# 추적 축이라 한 곳만 빠지면 그 구간에서 끊긴다.
+#
+# correlation 을 쓰는 이유: Boot 가 기본 패턴 안의 정해진 자리에 끼워 넣으므로
+# 전체 패턴을 복사해 유지보수할 필요가 없다. Boot 가 패턴을 바꿔도 따라간다.
+#
+# 값이 없을 때 빈 문자열이 아니라 `-` 를 찍는다. 빈 칸이면 "필터를 안 탄 로그"와
+# "ID 가 비어 있는 로그"를 구분할 수 없다.
+#
+# 실제 출력 여부는 simulation-service 의 RequestIdLoggingTest 가 표준 출력을
+# 가로채 확인한다 — 설정값만 단언하면 Boot 가 그것을 쓰는지 알 수 없다.
+logging:
+  pattern:
+    correlation: "[${spring.application.name:-},%X{requestId:--}] "
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  application:
+    name: financial-service
+  jackson:
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+    deserialization:
+      # 소수를 정수 필드에 넣으면 거절한다.
+      #
+      # 기본값은 조용히 자른다 — amount: 100.9 가 100 으로 들어가고 200 이 나간다.
+      # 그러면 뒤의 음수 검사도 DB 의 BIGINT 도 원래 입력을 볼 수 없다.
+      # 이 서비스의 모든 금액은 원 단위 정수다 (FR-NORM-003, CLAUDE.md 14) —
+      # 자르는 것이 아니라 400 으로 돌려보내는 것이 맞다.
+      #
+      # 역직렬화 단계에서 터지므로 HttpMessageNotReadableException 이 되고
+      # GlobalExceptionHandler 가 400 VALIDATION_ERROR 로 만든다.
+      accept-float-as-int: false
+
+  # DataSource 접속 정보(url/username/password)는 프로파일별 파일에만 둔다.
+  # 여기에는 환경이 달라져도 같아야 하는 값만 둔다 — 그래야 테스트가 운영과 같은 설정을 검증한다.
+  datasource:
+    hikari:
+      pool-name: financial-service-pool
+      # 배포 단위 6개 x 8 = 48 (Simulation Server B 를 켜면 7개 x 8 = 56).
+      # 스키마 소유 서비스는 4개지만 Financial(api/batch) 과 Simulation(A/B) 은
+      # 배포 단위가 2개씩이라 같은 계정으로 풀도 2개가 뜬다.
+      # PostgreSQL max_connections=100 (기본값) 대비 여유를 남긴다.
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-timeout: 10000
+
+  flyway:
+    # 이 서비스는 자기 Schema 만 마이그레이션한다 (CLAUDE.md 6 Data Ownership).
+    schemas: financial
+    default-schema: financial
+    # 4개 서비스가 같은 DB 를 쓴다. 히스토리 테이블을 공유하면
+    # 각자 V1 을 올릴 때 버전 번호가 충돌한다. 서비스별로 분리한다.
+    table: flyway_schema_history_financial
+    # 스키마는 infra/postgres/init/02-schema.sql 이 미리 만든다.
+    # Flyway 가 만들게 두면 소유자·권한이 우리가 정한 것과 달라진다.
+    create-schemas: false
+    baseline-on-migrate: false
+    # 적용된 Migration 을 고치면 여기서 걸린다. 끄지 않는다.
+    validate-on-migrate: true
+
+  jpa:
+    # 영속성 컨텍스트를 요청 끝까지 열어두지 않는다.
+    # 열어두면 Presentation 계층에서 Lazy 로딩이 일어나 N+1 과 커넥션 점유가 숨는다.
+    open-in-view: false
+    hibernate:
+      # Schema 는 Flyway 가 만든다. Hibernate 가 손대지 못하게 한다.
+      #
+      # validate 는 스키마를 **만들거나 고치지 않는다.** 기동 시 엔티티와 실제 테이블이
+      # 맞는지 대조만 하고, 어긋나면 기동을 거부한다. 소유자는 여전히 Flyway 다.
+      #
+      # none 이 아니라 validate 인 이유:
+      # 롤백으로 "스키마가 앞선" 상태가 되면(예: 배포 N 이 DROP COLUMN 후 N-1 로 롤백)
+      # none 은 그것을 감지하지 못한다. Flyway 도 미래 버전을 경고로만 처리하고,
+      # Health 는 SELECT 1 이라 엔티티 쿼리를 하지 않는다.
+      # 그러면 deploy.sh 가 "롤백 성공" 을 보고하는데 실제로는 깨져 있다 (2026-09-01 실측).
+      #
+      # 이 프로젝트는 금액을 계산한다. 조용히 틀린 값을 내는 것보다
+      # 명확히 기동에 실패해서 사람이 개입하는 편이 낫다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # 이 서비스는 자기 Schema 만 본다 (CLAUDE.md 6 Data Ownership).
+        default_schema: financial
+        jdbc:
+          time_zone: Asia/Seoul
+
+server:
+  port: ${FINANCIAL_PORT:8081}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Phase 2 에서 추가할 것 (지금 넣으면 인프라가 없어 기동 실패한다)
+#   spring.datasource.*  / spring.data.redis.*  / spring.kafka.*
+
+# API 문서 — 기본은 켜두고 운영 프로파일에서 끈다
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  # 이 서비스는 외부 진입점이 아니다. 가진 API 는 서비스 간 전용인 /internal/** 뿐이므로
+  # 그것을 명세에 담는다.
+  #
+  # gateway-api 는 반대로 /api/** 만 담는다 — 그쪽은 프론트와의 계약이고
+  # frontend/src/api/schema.d.ts 가 그 명세에서 생성되기 때문이다.
+  # 두 서비스의 paths-to-match 를 같게 맞추지 않는다.
+  paths-to-match: /internal/**
+
+# apseogage 최상위 키는 하나다. AI 연동(-415)과 외부 Adapter(INF-001)가
+# 같은 위치에 블록을 더해 충돌했다 — YAML 은 같은 키를 두 번 쓸 수 없고,
+# 두 번 쓰면 뒤 블록이 앞 블록을 조용히 덮는다.
+apseogage:
+  automatic-reevaluation:
+    service-token: ${AUTOMATIC_REEVALUATION_SERVICE_TOKEN:}
+  classification:
+    # 최초 동기화 1회 일괄 분류의 건수 상한.
+    #
+    # 건당 LLM 왕복이 약 1초다 (2026-09-21 운영 실측). 상한이 없으면 대량 계정에서
+    # 이 루프가 Job lease 를 넘겨 워커가 회수된다. 넘긴 건은 미분류로 남는다 —
+    # 분류하지 못한 것이지 숨긴 것이 아니다 (FR-NORM-009).
+    bulk-limit: ${CLASSIFICATION_BULK_LIMIT:300}
+  # ── AI Service 연동 ──────────────────────────────────────────
+  #
+  # 비어 있으면 AiServiceSummaryGenerator 빈을 만들지 않는다.
+  # 그러면 DiagnosticsSummaryService 가 UNAVAILABLE + 수치를 반환한다 —
+  # 미연동도 정상 동작이다 (OQ-016).
+  #
+  # 판정은 @ConditionalOnExpression 이 값의 공백 여부로 한다.
+  # @ConditionalOnProperty 는 빈 문자열을 "설정됨" 으로 보므로 쓸 수 없다.
+  ai:
+    base-url: ${AI_INTERNAL_BASE_URL:}
+
+
+  # ── 외부 연동 (INF-001) ────────────────────────────
+  #
+  # .env -> compose environment -> 여기 -> @ConditionalOnProperty 로 real/mock 빈 선택.
+  # 기존 ADAPTER_FINANCIAL / ADAPTER_POS / ADAPTER_SETTLEMENT 스위치를 그대로 쓴다.
+  #
+  # 기본값이 mock 인 것은 의도적이다 — 설정을 빠뜨렸을 때 외부를 실제로 호출하는 쪽으로
+  # 떨어지면 안 된다. 반대로 real 인데 Credential 이 비어 있으면 기동에 실패한다.
+  integration:
+    # 계좌번호 -> external_account_id 결정적 토큰용 Keyed Hash 키 (NFR-006).
+    # real 금융 Adapter 에서만 필요하다. mock 은 없어도 뜬다.
+    account-token-secret: ${ACCOUNT_TOKEN_SECRET:}
+
+    # 12개월 Seed 픽스처 위치 (INF-003). 비워 두면 빌드가 복사한 classpath 를 읽는다.
+    # 어느 쪽이든 manifest.json 의 SHA-256 검증을 통과해야 적재된다.
+    seed-directory: ${SEED_DIRECTORY:}
+    seed-version: ${SEED_VERSION:1.0.0}
+
+    financial:
+      adapter: ${ADAPTER_FINANCIAL:mock}
+      ssafy:
+        # /edu 를 붙이지 않는다 — 계정 API 는 /member, 업무 API 는 /edu/**,
+        # 일괄 API 는 /bulk/** 라 접두사가 공통이 아니다.
+        base-url: ${SSAFY_FINANCE_BASE_URL:https://finopenapi.ssafy.io/ssafy/api/v1}
+        api-key: ${SSAFY_FINANCE_API_KEY:}
+        user-key: ${SSAFY_FINANCE_USER_KEY:}
+        user-id: ${SSAFY_FINANCE_USER_ID:}
+        # 1원 입금 거래내역에 찍히는 기업명 (DS-07, §2.9.1). 20자 이하.
+        # 비밀이 아니라 사용자에게 보이는 표시명이라 기본값을 둔다.
+        #
+        # 운영 중에 바꾸지 않는다 — 제공자가 옛 값으로 기록한 거래를 새 값으로
+        # 조회하게 되어 진행 중이던 PENDING 검증이 전부 검증 불가가 된다.
+        auth-text: ${SSAFY_FINANCE_AUTH_TEXT:앞서가게}
+        # 명세(§2.3.1)가 상수로 못박은 값이다.
+        institution-code: ${SSAFY_FINANCE_INSTITUTION_CODE:00100}
+        fintech-app-no: ${SSAFY_FINANCE_FINTECH_APP_NO:001}
+        connect-timeout: ${SSAFY_FINANCE_CONNECT_TIMEOUT_SECONDS:5}s
+        # 거래내역 조회에 페이징 파라미터가 없다. 12개월을 한 번에 받을 수 있어야 한다.
+        read-timeout: ${SSAFY_FINANCE_READ_TIMEOUT_SECONDS:60}s
+
+    pos:
+      adapter: ${ADAPTER_POS:mock}
+      toss-place:
+        base-url: ${TOSS_PLACE_BASE_URL:}
+        client-id: ${TOSS_PLACE_CLIENT_ID:}
+        client-secret: ${TOSS_PLACE_CLIENT_SECRET:}
+
+    settlement:
+      adapter: ${ADAPTER_SETTLEMENT:mock}
+      # 정산 엑셀 헤더 대응표. **비워 둔다** — 실제 샘플을 확보하기 전에
+      # 열 이름을 추측해 넣으면 헤더가 우연히 맞는 순간 잘못된 열을 금액으로 읽는다
+      # (open-issues OI-002, OI-003).
+      profiles: []
+
+
+  # ── 계좌 소유 확인 정책 (BE-004 · OI-017) ──────────
+  #
+  # 제공자가 1원 인증 시도를 막아 주지 않는다 — 틀린 코드 6회 연속이 전부 통과했다
+  # (samples/ssafy-poc-findings.md 4번). 아래 값이 유일한 방어선이다.
+  #
+  # 값은 2026-09-11 승인값이며 보안 관점 최종 확인은 MR 리뷰에서 받는다.
+  # 비워 두면 그 승인값으로 채워진다 — 설정을 빠뜨렸을 때 제한이 풀리는 쪽으로
+  # 떨어지면 안 되기 때문이다.
+  verification:
+    # expires_at 한 칸이 두 시한을 겸한다 (consumption_ck 가 used_at < expires_at 을 요구).
+    #   PENDING  = requested_at + code-entry-window   -> DS-07 expiresAt
+    #   VERIFIED = verified_at  + connection-window   -> DS-08 usableUntil
+    code-entry-window: ${VERIFICATION_CODE_ENTRY_WINDOW:10m}
+    connection-window: ${VERIFICATION_CONNECTION_WINDOW:10m}
+
+    # 계좌당 상한. 인증코드는 4자리 = 경우의 수 10,000개다.
+    max-attempts-per-verification: ${VERIFICATION_MAX_ATTEMPTS:5}
+
+    # 사업장 상한. attempt_count 는 행 단위라 계좌를 바꿔가며 시도하는 경로를
+    # 못 센다. 그 경로를 막는 것은 이 두 값뿐이다.
+    max-failed-attempts-per-business: ${VERIFICATION_MAX_BUSINESS_ATTEMPTS:20}
+    max-starts-per-business: ${VERIFICATION_MAX_BUSINESS_STARTS:10}
+    business-window: ${VERIFICATION_BUSINESS_WINDOW:1h}
+
+    # 같은 계좌 동시 시작 차단 락의 TTL. 정책이 아니라 사고 정리 장치다 —
+    # openAccountAuth 호출이 겹치는 틈만 덮으면 되고, 길게 잡으면 제공자 오류로
+    # 실패한 사용자가 그동안 재시도하지 못한다.
+    start-lock-ttl: ${VERIFICATION_START_LOCK_TTL:30s}
+
+    # 사업장 카운터 캐시 수명. 판정 근거는 DB 이고 이것은 빠른 거절용이다 (OI-017 A+C).
+    # 쓰기마다 무효화하므로 실제로는 동시 요청 버스트만 흡수한다. 0 이면 캐시를 끈다.
+    quota-cache-ttl: ${VERIFICATION_QUOTA_CACHE_TTL:10s}

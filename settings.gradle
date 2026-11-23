@@ -1,0 +1,16 @@
+rootProject.name = 'apseogage'
+
+// backend/ 를 중간 프로젝트로 만들지 않는다.
+// include 'backend:gateway-api' 로 하면 소스가 없는 :backend 프로젝트가 생겨
+// Spring Boot 플러그인이 적용되고 bootJar 가 실패한다.
+include 'gateway-api'
+include 'auth-service'
+include 'financial-service'
+include 'simulation-service'
+include 'notification-service'
+
+project(':gateway-api').projectDir         = file('backend/gateway-api')
+project(':auth-service').projectDir     = file('backend/auth-service')
+project(':financial-service').projectDir = file('backend/financial-service')
+project(':simulation-service').projectDir  = file('backend/simulation-service')
+project(':notification-service').projectDir = file('backend/notification-service')

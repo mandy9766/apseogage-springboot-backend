@@ -1,0 +1,61 @@
+-- ─────────────────────────────────────────────────────────────
+-- 부채 구성 내역을 버전에 고정한다 (BE-006 · FR-TWIN-004 · FR-DATA-020)
+--
+-- V15 가 loan_account 적재를 멱등하게 만들었고 debt_balance 합계는
+-- financial_twin_version 컬럼이라 이미 버전에 고정된다. 고정되지 않는 것은
+-- FIN-I01 의 debtSchedule — 부채 건별 목록이라 담을 자리가 없었다.
+--
+-- 라이브로 읽으면 안 된다. BE-019(V14)가 같은 문제를 반대쪽에서 닫았다.
+--
+--   COMMENT ON COLUMN financial_twin_cash_flow.source_type IS
+--     'BE-019: 생성 당시 원본 출처 유형. 과거 조회에서 현재 원본을 참조하지 않음';
+--
+-- 부채만 loan_account 를 다시 읽으면 과거 Twin 버전을 조회했는데 부채만 오늘 값이 나온다.
+--
+-- ── V14 의 account_balance_snapshot 과 짝이다 ────────────────
+--
+-- 그쪽이 현금의 구성 내역을 얼리고 이쪽이 부채의 구성 내역을 얼린다. 같은 테이블,
+-- 같은 JSONB 형태, 같은 원칙이다. 컬럼을 따로 두는 이유는 BR-031 이다 — 현금과 부채를
+-- 한 자리에 섞으면 상계하지 않는다는 규칙이 저장 구조에서부터 흐려진다.
+--
+-- ── 무엇을 담고 무엇을 담지 않나 ────────────────────────────
+--
+-- account_balance_snapshot 이 {id, amount} 만 담는 것은 그 값이 변경 감지 해시에만
+-- 쓰이기 때문이다. debt_snapshot 은 쓰임이 하나 더 있다 — FIN-I01 debtSchedule 의
+-- 출처다. 그래서 응답에 필요한 필드를 함께 담는다.
+--
+--   담는다   loan_account_id(내부 ID) · external_loan_id(결정적 토큰) · product_name
+--            outstanding_balance · interest_rate · repayment_amount · repayment_day
+--            next_repayment_at · repayment_type · maturity_at
+--   안 담는다 계좌번호 원문. external_loan_id 는 AccountTokens 가 만든 HMAC 토큰이라
+--            원문이 아니다 (NFR-006). SliceOutcome.externalAccountId 가 stage_progress
+--            JSONB 에 같은 종류를 담는 것과 같은 판단이다
+--
+-- 내부 ID 를 담는 것은 account_balance_snapshot 과 같다 — 저장은 내부용이고,
+-- 응답으로 나가는 debtId 는 external_loan_id 다.
+--
+-- rate_type · remaining_months · prepayment_fee_rate 는 담지 않는다. 제공자가 주지 않아
+-- 적재 자체가 되지 않는다 (NormalizedLoanAccount 에 필드가 없다).
+--
+-- ── 합계와 내역이 어긋날 수 없다 ────────────────────────────
+--
+-- debt_balance 와 debt_snapshot 은 같은 조회 결과(DebtBalanceReader.Debt) 하나에서
+-- 같은 트랜잭션에 쓰인다. 따로 계산하지 않으므로 합계가 내역의 합과 다를 수 없다.
+-- 현금에서 FR-DATA-019 가 요구한 것과 같은 구조다.
+--
+-- ── 기존 행 ─────────────────────────────────────────────────
+--
+-- NULL 로 남는다. 이 컬럼이 생기기 전 버전은 부채 구성 내역을 복구할 근거가 없다.
+-- 그 버전들은 FIN-I01 에서 debtSchedule 키를 내지 않고 사유를 limitations 에 싣는다 —
+-- 빈 배열로 내면 debt_balance 가 있는데 내역이 없는 모순이 조용히 나간다.
+--
+-- BE-019 는 같은 상황(V13 이전 반복비)에 409 TWIN_NOT_READY 를 썼다. 여기서 따르지 않는
+-- 이유는 빠졌을 때의 위험이 다르기 때문이다. 그쪽은 recurringFlows 가 빈 배열로 나가
+-- "반복비가 없는 사업장" 과 구분되지 않았다. 이쪽은 키 자체를 내지 않아 받는 쪽이 값을
+-- 쓸 수 없고, 다른 필드는 전부 정상이라 버전 전체를 거부할 근거가 없다.
+
+ALTER TABLE financial.financial_twin_version
+	ADD COLUMN debt_snapshot JSONB;
+
+COMMENT ON COLUMN financial.financial_twin_version.debt_snapshot IS
+	'BE-006: 생성 당시 부채 계정별 잔액·상환 조건 근거. 과거 조회에서 현재 원본을 참조하지 않음. 계좌번호 제외. NULL은 미기록 구버전';

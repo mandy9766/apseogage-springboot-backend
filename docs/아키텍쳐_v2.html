@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LocalFlow Architecture v54 · Paired Kafka Colors</title>
+<style>
+:root {
+  --bg:#f5f7f9; --ink:#24343c; --muted:#687a83;
+  --rest:#536a75;
+  --flow1:#6d57a8;
+  --event:#2f7a55;
+  --aijob:#d4aa00;
+  --domain:#c97e2f;
+  --notify:#b64d5b;
+  --external:#b07824;
+  --deploy:#9a7a1e;
+  --scale:#3973a8;
+
+  --client:#eaf7ec; --client-b:#8fc39a;
+  --public:#fff3e8; --public-b:#d99b58;
+  --private:#eef7ff; --private-b:#78aeda;
+  --source:#f3f6f4; --source-b:#aebdb5;
+  --ext:#f5f5f7; --ext-b:#b9c1c7;
+
+  --api:#fff8ef; --api-b:#c58a51;
+  --auth:#f2f0ff; --auth-b:#9785cf;
+  --fin:#fff5e9; --fin-b:#db9d61;
+  --batch:#fff9e8; --batch-b:#cfaa49;
+  --sim:#edf7ff; --sim-b:#84b4d3;
+  --ai:#edf9f3; --ai-b:#7db99a;
+  --graph:#f4fbf7; --graph-b:#9ac8af;
+  --notifybg:#fff1f2; --notify-b:#dca1a8;
+  --kafka:#eff9f0; --kafka-b:#78ad86;
+  --db:#fffbea; --db-b:#d1ba65;
+  --cache:#f7f2ff; --cache-b:#aa93cf;
+  --ops:#f8f9fa; --ops-b:#c5cdd2;
+  --shadow:0 8px 22px rgba(30,45,55,.09);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif}
+.viewport{padding:28px;overflow:auto}
+.title{width:4700px;margin:0 auto 14px;text-align:center}
+.title h1{margin:0;font-size:40px;letter-spacing:-.04em}
+.title p{margin:8px 0 0;font-size:14px;color:#64767f}
+
+.legend{width:4700px;margin:0 auto 18px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:#5e717b;font-size:13px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{display:block;width:46px;height:3px;background:var(--rest)}
+.legend .flow1{background:repeating-linear-gradient(90deg,var(--flow1) 0 9px,transparent 9px 15px)}
+.legend .event{background:repeating-linear-gradient(90deg,var(--event) 0 11px,transparent 11px 17px)}
+.legend .aijob{background:repeating-linear-gradient(90deg,var(--aijob) 0 10px,transparent 10px 16px)}
+.legend .domain{background:repeating-linear-gradient(90deg,var(--domain) 0 11px,transparent 11px 17px)}
+.legend .notify{background:repeating-linear-gradient(90deg,var(--notify) 0 6px,transparent 6px 12px)}
+.legend .external{background:var(--external)}
+.legend .deploy{background:repeating-linear-gradient(90deg,var(--deploy) 0 12px,transparent 12px 18px)}
+.legend .scale{background:repeating-linear-gradient(90deg,var(--scale) 0 7px,transparent 7px 12px)}
+
+.canvas{width:5400px;height:3900px;margin:0 auto;position:relative;background:#fff;border:1px solid #d3dce1;border-radius:30px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.07)}
+.group{position:absolute;border:2px solid;border-radius:24px;z-index:0}
+.group-label{position:absolute;left:22px;top:14px;font-size:20px;font-weight:900}
+.group-sub{position:absolute;left:22px;top:45px;font-size:11.5px;color:#687b84;line-height:1.5}
+
+.node{position:absolute;z-index:3;border-radius:18px;background:rgba(255,255,255,.99);border:1.5px solid #9ba8ae;padding:15px 16px;box-shadow:var(--shadow);overflow:hidden}
+.node h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.node p{margin:6px 0 0;font-size:11.7px;line-height:1.55;color:var(--muted)}
+.role{margin-top:10px;padding:9px 10px;border:1px solid #dde5e8;border-radius:10px;background:#fff;font-size:11px;line-height:1.55;color:#52636b}
+.role b{color:#293b43}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.icon{width:48px;height:48px;border-radius:13px;border:1px solid #dce4e0;background:#f8faf9;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:4px 8px;border-radius:999px;border:1px solid #ccd6da;background:#fff;font-size:10px;color:#53636b;white-space:nowrap}
+.compact-ext{padding:11px 12px}
+.compact-ext .icon{width:38px;height:38px;font-size:20px;margin-bottom:5px}
+.compact-ext h3{font-size:15px}
+.compact-ext p{font-size:10.5px;line-height:1.4;margin-top:4px}
+.identity-ext{padding:8px 10px}
+.identity-ext .icon{width:30px;height:30px;font-size:17px;margin-bottom:3px}
+.identity-ext h3{font-size:14.5px}
+.identity-ext p{font-size:10px;line-height:1.25;margin-top:3px}
+.optional{border-style:dashed;border-width:2px}
+.optional::after{content:"Scale-out #2";position:absolute;right:14px;top:12px;padding:3px 7px;border-radius:999px;background:#edf5fc;border:1px solid #9ebedb;color:#3973a8;font-size:9.5px;font-weight:850}
+.note{position:absolute;z-index:5;padding:11px 14px;border-radius:14px;background:#fff;border:1px dashed #c7d2d7;font-size:11px;line-height:1.55;color:#5a6d76}
+
+/* Zones */
+.aws-zone{left:330px;top:225px;width:4630px;height:3030px;background:#f8fbff;border-color:#8fb4d2;border-width:2.5px}
+.aws-zone .group-label{font-size:22px}
+.aws-zone .group-sub{top:48px;font-size:12px;width:1450px}
+.client-zone{left:1700px;top:20px;width:1600px;height:185px;background:var(--client);border-color:var(--client-b)}
+.public-zone{left:1050px;top:270px;width:2750px;height:440px;background:var(--public);border-color:var(--public-b)}
+.private-zone{left:360px;top:750px;width:4450px;height:2430px;background:var(--private);border-color:var(--private-b)}
+.sources-zone{left:25px;top:900px;width:280px;height:790px;background:var(--source);border-color:var(--source-b)}
+.external-zone{left:5000px;top:805px;width:350px;height:1110px;background:var(--ext);border-color:var(--ext-b)}
+.cicd-zone{left:750px;top:3330px;width:4100px;height:280px;background:#eaf4fb;border-color:#95bad4}
+.sim-scale-zone{left:1280px;top:1170px;width:1450px;height:730px;background:#f7fbff;border-color:#9fc2de;border-style:dashed}
+.ai-zone{left:2920px;top:840px;width:820px;height:760px;background:#f7fcf9;border-color:#a6cfb7}
+
+/* Nodes */
+#client{left:2000px;top:72px;width:860px;height:105px}
+#nginx{left:1200px;top:390px;width:360px;height:125px}
+#gateway{left:2050px;top:330px;width:650px;height:315px;border-color:var(--api-b);background:var(--api)}
+
+#auth{left:2050px;top:820px;width:640px;height:330px;border-color:var(--auth-b);background:var(--auth)}
+
+#financial{left:500px;top:880px;width:600px;height:400px;border-color:var(--fin-b);background:var(--fin)}
+#batch{left:500px;top:1390px;width:600px;height:510px;border-color:var(--batch-b);background:var(--batch)}
+
+#simA{left:1320px;top:1280px;width:650px;height:560px;border-color:var(--sim-b);background:var(--sim)}
+#simB{left:2050px;top:1450px;width:650px;height:390px;border-color:var(--sim-b);background:var(--sim)}
+
+#aiapi{left:2970px;top:900px;width:720px;height:650px;border-color:var(--ai-b);background:var(--ai)}
+
+#notify{left:3900px;top:930px;width:430px;height:410px;border-color:var(--notify-b);background:var(--notifybg)}
+#redis{left:4350px;top:1650px;width:400px;height:260px;border-color:var(--cache-b);background:var(--cache)}
+
+#kafka{left:1200px;top:2850px;width:1800px;height:240px;border-color:var(--kafka-b);background:var(--kafka)}
+#postgres{left:3300px;top:2860px;width:1050px;height:235px;border-color:var(--db-b);background:var(--db)}
+
+#pos{left:65px;top:990px;width:200px;height:145px}
+#financeapi{left:65px;top:1250px;width:200px;height:165px}
+
+#llm{left:5100px;top:875px;width:200px;height:145px;z-index:6}
+#authprovider{left:5100px;top:1075px;width:200px;height:120px}
+#portone{left:5100px;top:1245px;width:200px;height:100px}
+#filestore{left:5100px;top:1400px;width:200px;height:145px}
+#ops{left:5070px;top:1600px;width:240px;height:240px}
+
+#gitlab{left:1000px;top:3410px;width:250px;height:100px}
+#jenkins{left:1450px;top:3410px;width:250px;height:100px}
+#docker{left:1900px;top:3410px;width:250px;height:100px}
+#compose{left:2350px;top:3410px;width:250px;height:100px}
+#deploy{left:2800px;top:3410px;width:250px;height:100px}
+#scaleDeploy{left:3700px;top:3480px;width:300px;height:100px}
+#health{left:3250px;top:3410px;width:270px;height:100px}
+
+svg{position:absolute;inset:0;width:5400px;height:3900px;z-index:4;pointer-events:none}
+.path-halo{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.rest{fill:none;stroke:var(--rest);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.flow1line{fill:none;stroke:var(--flow1);stroke-width:3.4;stroke-dasharray:9 6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowFlow1)}
+.eventline{fill:none;stroke:var(--event);stroke-width:3.5;stroke-dasharray:11 7;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowEvent)}
+.aijobline{fill:none;stroke:var(--aijob);stroke-width:3.5;stroke-dasharray:10 6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowAIJob)}
+.domainline{fill:none;stroke:var(--domain);stroke-width:3.5;stroke-dasharray:11 7;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowDomain)}
+.notifyline{fill:none;stroke:var(--notify);stroke-width:3.5;stroke-dasharray:6 6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowNotify)}
+.externalline{fill:none;stroke:var(--external);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowExternal)}
+.deployline{fill:none;stroke:var(--deploy);stroke-width:2.8;stroke-dasharray:12 7;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowDeploy)}
+.scaleline{fill:none;stroke:var(--scale);stroke-width:3;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowScale)}
+
+.label,.flabel,.elabel,.aijoblabel,.nlabel,.xlabel,.dlabel,.slabel,.small{font-weight:850;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.label{font-size:11.5px;fill:#52656e}
+.flabel{font-size:11.5px;fill:#65509b}
+.elabel{font-size:11.5px;fill:#347c59}
+.domainlabel{font-size:11.5px;fill:#b16d28;font-weight:850;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.aijoblabel{font-size:11.5px;fill:#2f7f92}
+.nlabel{font-size:11.5px;fill:#a44852}
+.xlabel{font-size:11.5px;fill:#936419}
+.dlabel{font-size:11.5px;fill:#8a711b}
+.slabel{font-size:11.5px;fill:#3973a8}
+.small{font-size:11px;fill:#6a7c84}
+</style>
+</head>
+<body>
+<div class="viewport">
+
+<div class="title">
+  <h1>LocalFlow Architecture · v53</h1>
+  <p>멘토 피드백 반영 · Auth 분리 · Financial API/Batch 분리 · AI Service 단일 박스 · N 기반 SearchPolicy · Kafka 비동기 Job · Simulation Server 최대 2대 수평 확장</p>
+</div>
+
+<div class="legend">
+  <span><i></i> REST / DB / Cache 호출</span>
+  <span><i class="flow1"></i> 사용자 Simulation Job</span>
+  <span><i class="event"></i> Financial Sync / Domain Event</span>
+  <span><i class="aijob"></i> AI Explanation Job</span>
+  <span><i class="notify"></i> Risk / Notification</span>
+  <span><i class="external"></i> External Server-to-Server</span>
+  <span><i class="scale"></i> Scale-out / Consumer Group</span>
+  <span><i class="deploy"></i> CI/CD</span>
+</div>
+
+<div class="canvas">
+  <div class="group client-zone"><div class="group-label">Client</div><div class="group-sub">내부 Business Service 직접 접근 금지</div></div>
+  <div class="group aws-zone"><div class="group-label">AWS Deployment Area</div><div class="group-sub">기본 배포는 Docker Compose 기반 · Simulation은 동일 이미지/Consumer Group으로 최대 2대까지 수평 확장 가능<br>외부에는 Nginx만 공개하고 Business/Auth/Kafka/DB/Redis는 Private 영역에서 운영</div></div>
+  <div class="group public-zone"><div class="group-label">PUBLIC EDGE / DMZ</div><div class="group-sub">80/443만 Public · Nginx → Gateway 단일 진입</div></div>
+  <div class="group private-zone"><div class="group-label">PRIVATE APPLICATION NETWORK</div><div class="group-sub">Auth / Financial / Batch / Scenario / Simulation / AI / Notification / Kafka / PostgreSQL / Redis · 직접 Public Endpoint 없음</div></div>
+  <div class="group sources-zone"><div class="group-label">External Data</div><div class="group-sub">Batch Worker가 Server-to-Server로 수집</div></div>
+  <div class="group external-zone"><div class="group-label">External</div><div class="group-sub">LLM · 로그인 · 본인인증 · S3 · 운영</div></div>
+  <div class="group sim-scale-zone"><div class="group-label">Simulation Consumer Group</div><div class="group-sub">Server A는 API+Worker 기본 인스턴스 · Server B는 Worker Only 확장 인스턴스 · 최대 2대 · Lag/CPU/처리시간 증가 시 Scale-out · 안정화 시 Scale-in</div></div>
+  <div class="group ai-zone"><div class="group-label">AI Service · LangGraph</div><div class="group-sub">Backend가 기능을 명시적으로 선택 · AI는 서비스 전체 Routing/Orchestration을 하지 않음</div></div>
+  <div class="group cicd-zone"><div class="group-label">CI / CD</div><div class="group-sub">GitLab → Jenkins → Image → Compose → Deploy · 동일 Simulation Image로 두 번째 서버 확장 가능</div></div>
+
+  <div id="client" class="node center">
+    <h3>Web Client · 사용자 화면</h3>
+    <p>카드 선택/편집 · 시뮬레이션 실행 · 진행상태/결과 확인 · 추천/설명 요청</p>
+    <div class="chips"><span class="chip">HTTPS</span><span class="chip">JWT 로그인</span><span class="chip">202 Accepted</span><span class="chip">Polling</span></div>
+  </div>
+
+  <div id="nginx" class="node center">
+    <div class="icon">↪</div><h3>Nginx · 외부 요청 입구</h3>
+    <p>HTTPS 처리 · Gateway로 요청 전달<br><b>외부에는 80/443만 공개</b></p>
+  </div>
+
+  <div id="gateway" class="node">
+    <h3>Gateway / Edge API · 요청 접수/라우팅</h3>
+    <p><b>외부 요청을 가장 먼저 받고 인증 확인 후 기능별 Backend로 전달</b></p>
+    <div class="role"><b>① Entry / Routing</b><br>요청 검증 · requestId · Financial / Scenario / AI / Notification REST 라우팅</div>
+    <div class="role"><b>② Auth 연동</b><br>JWT/권한 판정은 Private <b>Auth Service</b>에 위임</div>
+    <div class="role"><b>③ Simulation Job 접수</b><br>실행 요청을 Kafka에 <b>SIMULATION_JOB_REQUESTED</b>로 등록하고 <b>202 Accepted</b> 반환</div>
+  </div>
+
+  <div id="auth" class="node">
+    <h3>Auth Service · 인증/인가 전용 서버</h3>
+    <p><b>Gateway와 분리된 Private 인증·인가 책임</b></p>
+    <div class="role"><b>① 로그인 / 토큰</b><br>JWT 발급·검증 · Kakao/Toss OAuth · Refresh 정책</div>
+    <div class="role"><b>② 계정 통합 / 본인 확인</b><br>PortOne CI 확인 · SocialAccount 연결 · 동일 LocalFlow User 통합</div>
+    <div class="role"><b>③ 권한</b><br>사용자 → Business/Store 접근권한 확인 · core schema + Redis 권한 캐시</div>
+  </div>
+
+  <div id="financial" class="node">
+    <h3>Financial API Service · 금융 비즈니스 API</h3>
+    <p><b>사용자 요청에 필요한 현재 금융정보를 빠르게 조회/제공</b></p>
+    <div class="role"><b>① 조회 API</b><br>거래 · Ledger · Financial Twin · 현재 현금흐름 · 연결정보</div>
+    <div class="role"><b>② Sync Job 접수 / Scheduler</b><br>정기 동기화 또는 수동 Sync 요청을 <b>FINANCIAL_SYNC_REQUESTED</b> Job으로 등록</div>
+    <div class="role"><b>③ 원본 처리와 분리</b><br>대량 수집·정규화·이상탐지는 Batch Worker가 담당</div>
+  </div>
+
+  <div id="batch" class="node">
+    <h3>Financial Batch Worker · 데이터 동기화/이상탐지</h3>
+    <p><b>Kafka Job을 받아 오래 걸리는 금융/POS 처리 수행</b></p>
+    <div class="role"><b>① 수집</b><br>POS / Finance API / CSV·Excel 원본 수집</div>
+    <div class="role"><b>② 정규화·정합성</b><br>중복 제거 · Ledger 반영 · 정산 매칭 · Reconciliation</div>
+    <div class="role"><b>③ Twin 갱신 후 이상탐지</b><br>데이터 Sync 완료 → Financial Twin 갱신 → <b>Anomaly Detection</b></div>
+    <div class="role"><b>④ Event 발행 · Outbox</b><br><b>FINANCIAL_TWIN_UPDATED</b> · <b>ANOMALY_DETECTED</b></div>
+  </div>
+
+  <div id="simA" class="node">
+    <h3>Simulation Server A · 기본 인스턴스</h3>
+    <p><b>기본 실행 인스턴스 · Scenario API + Simulation Worker 함께 수행</b></p>
+    <div class="role"><b>① Scenario / Card CRUD</b><br>Scenario 생성/수정 · Decision Card 편집 · ACTIVE 상태 관리</div>
+    <div class="role"><b>② Simulation API</b><br>실행 요청 접수 · Job Status / Result 조회 · 클라이언트 Polling 응답</div>
+    <div class="role"><b>③ Kafka Consumer Group</b><br>SIMULATION_JOB_REQUESTED 소비 · <b>FINANCIAL_TWIN_UPDATED</b> 수신 시 재평가 트리거</div>
+    <div class="role"><b>④ Twin 기반 재평가 / Calculation</b><br>대표 Scenario + 저장된 ACTIVE Scenario 조회 · 최신 Twin 기준 재계산 · Cashflow Simulation</div>
+    <div class="role"><b>⑤ Search Strategy</b><br><b>N ≤ Threshold</b> → AI 호출 없이 Java B&amp;B<br><b>N &gt; Threshold</b> → LangGraph SearchPolicy → Spring 결정론적 축소 → B&amp;B</div>
+    <div class="role"><b>⑥ Result / Event</b><br>Scenario / Run / Result 저장 · 이전 결과와 비교 후 위험 변화 시 <b>SCENARIO_RISK_CHANGED</b> 발행</div>
+  </div>
+
+  <div id="simB" class="node optional">
+    <h3>Simulation Server B · 확장 Worker Only</h3>
+    <p><b>부하 증가 시 추가 실행 · API 비활성 · 안정화 시 종료 가능</b></p>
+    <div class="role"><b>동일 Image / Worker 전용 모드</b><br>Server A와 같은 코드/이미지 사용 · <b>API OFF / Kafka Consumer ON</b></div>
+    <div class="role"><b>Consumer Group 분산</b><br>SIMULATION_JOB_REQUESTED · FINANCIAL_TWIN_UPDATED 재평가 작업을 Kafka Partition 기준 병렬 처리</div>
+    <div class="role"><b>이번 프로젝트 범위</b><br>Simulation Server <b>최대 2대</b>까지 확장 가능한 구조 및 병렬 처리 검증</div>
+    <div class="role"><b>확장 판단 지표</b><br>Kafka Consumer Lag · CPU · 평균 처리시간</div>
+  </div>
+
+  <div id="aiapi" class="node">
+    <h3>AI Service · 기능별 LangGraph</h3>
+    <p><b>Backend가 실행할 AI 기능을 명시적으로 선택 · 중앙 AI Router/Orchestrator 없음</b></p>
+    <div class="role"><b>① Butterfly Recommendation</b><br>Store Context + 미리 정의된 나비효과 후보 → 관련 카드 추천 · 상위 후보와 추천 이유 구조화</div>
+    <div class="role"><b>② Simulation SearchPolicy ★</b><br><b>N &gt; B&amp;B_THRESHOLD일 때만</b> 호출 · Spring이 계산한 Safety / Risk / Objective Score와 N을 Safe Context로 사용<br>→ <b>riskCutPercentile · objectiveCutPercentile · safetyWeightAdjustment · minimumOptionsPerCard</b> 제안</div>
+    <div class="role"><b>AI 경계</b><br>AI는 후보를 직접 제거하거나 잔액·Cash Gap을 계산하지 않음<br><b>실제 후보 축소 · sound pruning · Java B&amp;B · 금융 계산은 Spring에서 결정론적으로 수행</b></div>
+    <div class="role"><b>③ Risk Analysis / ④ Explanation</b><br>Simulation Result / Twin 기반 위험요인 분석 · 결과 설명 · 대응 전략 생성 · 금융 원본 대신 Safe Context 사용</div>
+    <div class="role"><b>LangGraph / Async</b><br>기능별 Workflow(State · Tool · 검증 · Retry)를 내부적으로 분리 · 긴 설명/리포트만 필요 시 <b>AI_EXPLANATION_REQUESTED</b> Consumer로 비동기 처리</div>
+  </div>
+
+  <div id="notify" class="node">
+    <div class="icon">📨</div><h3>Notification Service · 인앱 알림</h3>
+    <p><b>이상 변화와 Scenario 재평가 결과를 Alert로 관리</b></p>
+    <div class="role"><b>Kafka Event</b><br>ANOMALY_DETECTED · SCENARIO_RISK_CHANGED</div>
+    <div class="role"><b>Redis</b><br>Dedup / Cooldown</div>
+    <div class="role"><b>PostgreSQL</b><br>Alert · 읽음 · 설정 · 생성/조회 이력</div>
+  </div>
+
+  <div id="kafka" class="node">
+    <h3>Kafka · 비동기 Job / Domain Event 전달</h3>
+    <p><b>오래 걸리는 작업을 API 요청과 분리하고 Consumer Group으로 병렬 처리</b></p>
+    <div class="chips">
+      <span class="chip">SIMULATION_JOB_REQUESTED</span>
+      <span class="chip">FINANCIAL_SYNC_REQUESTED</span>
+      <span class="chip">FINANCIAL_TWIN_UPDATED</span>
+      <span class="chip">ANOMALY_DETECTED</span>
+      <span class="chip">SCENARIO_RISK_CHANGED</span>
+      <span class="chip">AI_EXPLANATION_REQUESTED</span>
+    </div>
+    <div class="role"><b>기술 포인트</b> · businessId 기준 순서 · Partition · Consumer Group · Retry/DLT · Idempotency · Replay</div>
+  </div>
+
+  <div id="postgres" class="node">
+    <h3>PostgreSQL · 영속 데이터 저장소</h3>
+    <p><b>원본/결과/권한 정보를 서비스별 Schema로 저장</b></p>
+    <div class="chips"><span class="chip">core</span><span class="chip">financial</span><span class="chip">simulation</span><span class="chip">notification</span></div>
+    <div class="role"><b>core</b> · User / SocialAccount / Identity / Business / 접근권한<br>
+    <b>financial</b> · Ledger / Twin / ExternalConnection / Import 메타데이터<br>
+    <b>simulation</b> · Scenario / SimulationRun / Result / BacktestRun<br>
+    <b>notification</b> · Alert / Read / Preference / History</div>
+  </div>
+
+  <div id="redis" class="node">
+    <h3>Redis · 빠른 임시 상태/캐시</h3>
+    <p><b>원본 데이터는 PostgreSQL에 유지</b></p>
+    <div class="role"><b>Auth</b> → 권한 / 세션성 캐시<br><b>Batch</b> → 외부 API Access Token 캐시<br><b>Notification</b> → Dedup / Cooldown</div>
+  </div>
+
+  <div id="pos" class="node center"><div class="icon">🧾</div><h3>Toss Place POS</h3><p>주문 · 매출 · 취소 원본</p></div>
+  <div id="financeapi" class="node center"><div class="icon">🏦</div><h3>Finance API</h3><p>계좌 · 잔액 · 거래 · 대출</p></div>
+
+  <div id="llm" class="node center"><div class="icon">✦</div><h3>External LLM</h3><p>Safe Context / Structured Input만 전달</p></div>
+  <div id="authprovider" class="node center compact-ext"><div class="icon">🔐</div><h3>Social Login</h3><p>Kakao / Toss OAuth</p></div>
+  <div id="portone" class="node center identity-ext"><div class="icon">🪪</div><h3>PortOne</h3><p>CI 기반 본인확인</p></div>
+  <div id="filestore" class="node center compact-ext"><div class="icon">📁</div><h3>Amazon S3</h3><p><b>Private Import Bucket</b><br>CSV · Excel 원본<br>Block Public Access</p></div>
+  <div id="ops" class="node center">
+    <h3>운영 상태 확인</h3>
+    <p><b>Service Health</b> · Gateway /health<br>
+    <b>Batch/Job</b> · 성공/실패/Retry<br>
+    <b>Simulation</b> · Kafka Lag / 처리시간<br>
+    <b>Host</b> · CPU / Memory / Disk<br>
+    <b>Backup</b> · PostgreSQL / S3<br>
+    <b>Deploy</b> · Jenkins</p>
+  </div>
+
+  <div id="gitlab" class="node center"><h3>GitLab</h3><p>Push / Merge Request</p></div>
+  <div id="jenkins" class="node center"><h3>Jenkins</h3><p>Test · Build · Deploy</p></div>
+  <div id="docker" class="node center"><h3>Docker Image</h3><p>서비스별 실행 이미지 생성</p></div>
+  <div id="compose" class="node center"><h3>Docker Compose</h3><p>기본 서비스 / 내부망 실행</p></div>
+  <div id="deploy" class="node center"><h3>Base Deploy</h3><p>Gateway + Private Services</p></div>
+  <div id="scaleDeploy" class="node center"><h3>Simulation Scale-out</h3><p>동일 Image로 Server B 추가/종료</p></div>
+  <div id="health" class="node center"><h3>Health / Load Check</h3><p>Health + Kafka Lag + CPU 확인</p></div>
+
+<svg viewBox="0 0 5400 3900">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#536a75"/></marker>
+    <marker id="arrowFlow1" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d57a8"/></marker>
+    <marker id="arrowEvent" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7a55"/></marker>
+    <marker id="arrowAIJob" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4aa00"/></marker>
+    <marker id="arrowDomain" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c97e2f"/></marker>
+    <marker id="arrowNotify" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b64d5b"/></marker>
+    <marker id="arrowExternal" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b07824"/></marker>
+    <marker id="arrowDeploy" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a7a1e"/></marker>
+    <marker id="arrowScale" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3973a8"/></marker>
+  </defs>
+
+  <!-- Public entry -->
+  <path class="path-halo" d="M2430 177 V235 H1380 V390 H1560"/>
+  <path class="rest" d="M2430 177 V235 H1380 V390 H1560"/>
+
+  <path class="path-halo" d="M1560 452 H2050"/>
+  <path class="rest" d="M1560 452 H2050"/>
+
+  <!-- Gateway -> Auth -->
+  <path class="path-halo" d="M2370 645 V820"/>
+  <path class="rest" d="M2370 645 V820"/>
+
+  <!-- Gateway -> Financial API -->
+  <path class="path-halo" d="M2050 520 H1180 V820 H900 V880"/>
+  <path class="rest" d="M2050 520 H1180 V820 H900 V880"/>
+
+  <!-- Gateway -> Simulation Server A API -->
+  <path class="path-halo" d="M2170 645 V760 H1650 V1280"/>
+  <path class="rest" d="M2170 645 V760 H1650 V1280"/>
+
+  <!-- Gateway -> AI API -->
+  <path class="path-halo" d="M2520 645 V800 H3330 V900"/>
+  <path class="rest" d="M2520 645 V800 H3330 V900"/>
+
+  <!-- Gateway -> Notification -->
+  <path class="path-halo" d="M2700 540 H3820 V1040 H3900"/>
+  <path class="rest" d="M2700 540 H3820 V1040 H3900"/>
+
+  <!-- Simulation A -> Kafka Simulation Job -->
+  <path class="path-halo" d="M1600 1840 V2500 H1750 V2850"/>
+  <path class="flow1line" d="M1600 1840 V2500 H1750 V2850"/>
+
+  <!-- Auth -> Social Login -->
+  <path class="path-halo" d="M2690 900 H2780 V680 H4930 V1135 H5100"/>
+  <path class="externalline" d="M2690 900 H2780 V680 H4930 V1135 H5100"/>
+
+  <!-- Auth -> PortOne -->
+  <path class="path-halo" d="M2690 980 H2820 V720 H4890 V1295 H5100"/>
+  <path class="externalline" d="M2690 980 H2820 V720 H4890 V1295 H5100"/>
+
+  <!-- Auth -> PostgreSQL -->
+  <path class="path-halo" d="M2450 1150 H2810 V2120 H3420 V2860"/>
+  <path class="rest" d="M2450 1150 H2810 V2120 H3420 V2860"/>
+
+  <!-- Auth -> Redis -->
+  <path class="path-halo" d="M2690 1080 H2820 V1620 H4300 V1740 H4350"/>
+  <path class="rest" d="M2690 1080 H2820 V1620 H4300 V1740 H4350"/>
+
+  <!-- Financial API -> Kafka Sync Job -->
+  <path class="path-halo" d="M1100 1240 H1280 V2540 H1550 V2850"/>
+  <path class="eventline" d="M1100 1240 H1280 V2540 H1550 V2850"/>
+
+  <!-- Kafka -> Batch Worker -->
+  <path class="path-halo" d="M1300 2850 V2790 H800 V1900"/>
+  <path class="eventline" d="M1300 2850 V2790 H800 V1900"/>
+
+  <!-- Batch Worker -> POS -->
+  <path class="path-halo" d="M500 1500 H330 V1060 H265"/>
+  <path class="externalline" d="M500 1500 H330 V1060 H265"/>
+
+  <!-- Batch Worker -> Finance API -->
+  <path class="path-halo" d="M500 1600 H370 V1330 H265"/>
+  <path class="externalline" d="M500 1600 H370 V1330 H265"/>
+
+  <!-- Batch Worker -> S3 -->
+  <path class="path-halo" d="M1100 1740 H1180 V1980 H4900 V1472 H5100"/>
+  <path class="externalline" d="M1100 1740 H1180 V1980 H4900 V1472 H5100"/>
+
+  <!-- Batch -> Redis Token Cache -->
+  <path class="path-halo" d="M1100 1810 H1140 V2040 H4270 V1810 H4350"/>
+  <path class="rest" d="M1100 1810 H1140 V2040 H4270 V1810 H4350"/>
+
+  <!-- Financial -> PostgreSQL -->
+  <path class="path-halo" d="M1100 1120 H1300 V2160 H3540 V2860"/>
+  <path class="rest" d="M1100 1120 H1300 V2160 H3540 V2860"/>
+
+  <!-- Batch -> PostgreSQL -->
+  <path class="path-halo" d="M1100 1680 H1240 V2220 H3660 V2860"/>
+  <path class="rest" d="M1100 1680 H1240 V2220 H3660 V2860"/>
+
+  <!-- Batch -> Kafka Domain Events -->
+  <path class="path-halo" d="M900 1900 V2580 H1450 V2850"/>
+  <path class="domainline" d="M900 1900 V2580 H1450 V2850"/>
+
+  <!-- Kafka -> Simulation A -->
+  <path class="path-halo" d="M2000 2850 V2740 H1820 V1840"/>
+  <path class="flow1line" d="M2000 2850 V2740 H1820 V1840"/>
+
+  <!-- Kafka -> Simulation B -->
+  <path class="path-halo" d="M2250 2850 V2700 H2375 V1840"/>
+  <path class="scaleline" d="M2250 2850 V2700 H2375 V1840"/>
+
+  <!-- Simulation -> Financial Twin -->
+  <path class="path-halo" d="M1320 1600 H1180 V1180 H1100"/>
+  <path class="rest" d="M1320 1600 H1180 V1180 H1100"/>
+
+  <!-- Simulation -> PostgreSQL -->
+  <path class="path-halo" d="M1970 1660 V1865 H2120 V2280 H3900 V2860"/>
+  <path class="rest" d="M1970 1660 V1865 H2120 V2280 H3900 V2860"/>
+
+  <!-- Simulation -> Kafka Risk Changed -->
+  <path class="path-halo" d="M1900 1840 V2580 H2300 V2850"/>
+  <path class="notifyline" d="M1900 1840 V2580 H2300 V2850"/>
+
+  <!-- Kafka -> Notification -->
+  <path class="path-halo" d="M2900 2850 V2810 H4850 V1160 H4330"/>
+  <path class="notifyline" d="M2900 2850 V2810 H4850 V1160 H4330"/>
+
+  <!-- Simulation -> AI SearchPolicy Request -->
+  <path class="path-halo" d="M1970 1430 H2970"/>
+  <path class="rest" d="M1970 1430 H2970"/>
+
+  <!-- AI Service -> Kafka Explanation Job -->
+  <path class="path-halo" d="M2970 1480 H2860 V2660 H2500 V2850"/>
+  <path class="aijobline" d="M2970 1480 H2860 V2660 H2500 V2850"/>
+
+  <!-- Kafka -> AI Service Internal Worker -->
+  <path class="path-halo" d="M2750 2850 V2760 H3800 V1510 H3690"/>
+  <path class="aijobline" d="M2750 2850 V2760 H3800 V1510 H3690"/>
+
+  <!-- AI Service -> External LLM -->
+  <path class="path-halo" d="M3690 1060 H3800 V800 H5000 V947 H5100"/>
+  <path class="externalline" d="M3690 1060 H3800 V800 H5000 V947 H5100"/>
+
+  <!-- Notification -> Redis -->
+  <path class="path-halo" d="M4115 1340 V1600 H4550 V1650"/>
+  <path class="rest" d="M4115 1340 V1600 H4550 V1650"/>
+
+  <!-- Notification -> PostgreSQL -->
+  <path class="path-halo" d="M4330 1180 H4820 V2380 H4020 V2860"/>
+  <path class="rest" d="M4330 1180 H4820 V2380 H4020 V2860"/>
+
+  <!-- CI/CD -->
+  <path class="path-halo" d="M1250 3460 H1450"/><path class="deployline" d="M1250 3460 H1450"/>
+  <path class="path-halo" d="M1700 3460 H1900"/><path class="deployline" d="M1700 3460 H1900"/>
+  <path class="path-halo" d="M2150 3460 H2350"/><path class="deployline" d="M2150 3460 H2350"/>
+  <path class="path-halo" d="M2600 3460 H2800"/><path class="deployline" d="M2600 3460 H2800"/>
+  <path class="path-halo" d="M3050 3460 H3250"/><path class="deployline" d="M3050 3460 H3250"/>
+  <path class="path-halo" d="M3385 3510 V3530 H3700"/><path class="scaleline" d="M3385 3510 V3530 H3700"/>
+
+
+  <!-- LABEL LAYER: rendered last so paths/halos never cover text -->
+  <text x="1435" y="217" class="label">HTTPS</text>
+  <text x="1700" y="434" class="label">Reverse Proxy</text>
+  <text x="2180" y="738" class="label">JWT / Authorization Verify</text>
+  <text x="1270" y="802" class="label">Financial REST</text>
+  <text x="1700" y="742" class="label">Simulation REST · Scenario / Status / Run</text>
+  <text x="3000" y="782" class="label">Recommendation / SearchPolicy / Risk / Explanation REST</text>
+  <text x="3150" y="522" class="label">Alert List / Read / Preference REST</text>
+  <text x="1320" y="2482" class="flabel">PRODUCE · SIMULATION_JOB_REQUESTED</text>
+  <text x="3550" y="662" class="xlabel">Social Login · Kakao / Toss OAuth</text>
+  <text x="3550" y="702" class="xlabel">Identity Verify · PortOne CI</text>
+  <text x="3100" y="2102" class="label">core schema · User / Business / 권한</text>
+  <text x="3000" y="1602" class="label">Authorization Cache</text>
+  <text x="1000" y="2522" class="elabel">PRODUCE · FINANCIAL_SYNC_REQUESTED</text>
+  <text x="850" y="2772" class="elabel">CONSUME · FINANCIAL_SYNC_REQUESTED</text>
+  <text x="390" y="1482" class="xlabel">POS Data Pull</text>
+  <text x="380" y="1582" class="xlabel">Finance Data Pull</text>
+  <text x="4400" y="1962" class="xlabel">CSV / Excel 원본 · S3 R/W</text>
+  <text x="3500" y="2022" class="small">External Access Token Cache</text>
+  <text x="1350" y="2142" class="label">Financial Query · Ledger / Twin</text>
+  <text x="2430" y="2202" class="label">Batch Write · Ledger / Twin / Import</text>
+  <text x="1080" y="2562" class="domainlabel">via Outbox · TWIN_UPDATED / ANOMALY_DETECTED</text>
+  <text x="1835" y="2722" class="flabel">CONSUME · Server A</text>
+  <text x="2520" y="2682" class="slabel">CONSUME · Server B (#2)</text>
+  <text x="1110" y="1160" class="label">GET Twin Snapshot</text>
+  <text x="2500" y="2262" class="label">Scenario / Run / Result · DB R/W</text>
+  <text x="1915" y="2562" class="nlabel">PRODUCE · SCENARIO_RISK_CHANGED</text>
+  <text x="4100" y="2792" class="nlabel">CONSUME · ANOMALY / RISK_CHANGED</text>
+  <text x="2470" y="1420" class="label" text-anchor="middle">N &gt; B&amp;B_THRESHOLD · Scores + N → SearchPolicy Request</text>
+  <text x="2540" y="2642" class="aijoblabel">긴 작업만 PRODUCE · AI_EXPLANATION_REQUESTED</text>
+  <text x="3000" y="2742" class="aijoblabel">CONSUME · AI_EXPLANATION_REQUESTED · 내부 Worker</text>
+  <text x="4100" y="782" class="xlabel">LLM API · Safe Context / Structured Output</text>
+  <text x="4170" y="1582" class="label">Dedup / Cooldown</text>
+  <text x="4210" y="2362" class="label">Alert / Read / Preference</text>
+  <text x="3600" y="3568" class="slabel" text-anchor="middle">Lag / CPU / 처리시간 임계치 초과 시 · Server B 추가/종료</text>
+</svg>
+
+</div>
+</div>
+</body>
+</html>

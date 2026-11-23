@@ -1,0 +1,293 @@
+/* The shared wrapper normally scrolls the entire dialog and removes child height
+   limits. This modal keeps its footer fixed and scrolls only its body. */
+:global(.prototype-dialog-content):has(> .dialog) {
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+:global(.prototype-dialog-content) > .dialog.dialog {
+  max-height: calc(100dvh - 32px) !important;
+  padding: 0 !important;
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(940px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border: 1px solid var(--line, #e6e0d6);
+  border-radius: 20px;
+  background: var(--bg, #faf8f3);
+  color: var(--text-body, #33312e);
+  box-shadow: 0 24px 80px #18161026;
+  font: 14px/1.6 var(--font-ui, sans-serif);
+}
+.header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 32px 20px;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--brand, #ec693a);
+  font-size: 12px;
+  font-weight: 700;
+}
+.title {
+  margin: 0;
+  color: var(--text-title, #20201e);
+  font-size: 26px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+.intro {
+  margin: 8px 0 0;
+  color: var(--text-muted, #79766e);
+  font-size: 13px;
+}
+.close {
+  flex: 0 0 36px;
+  height: 36px;
+  border: 1px solid var(--line, #e6e0d6);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+.body {
+  min-height: 0;
+  padding: 0 32px 18px;
+  overflow-y: auto;
+}
+.source {
+  margin: 0 0 14px;
+  color: var(--text-muted, #79766e);
+  font-size: 11px;
+}
+.fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line, #e6e0d6);
+  border-radius: 12px;
+  background: var(--white, #fff);
+}
+.cardHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+.card h3,
+.checks h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-title, #20201e);
+}
+.missing,
+.complete {
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.missing {
+  background: #fff0e7;
+  color: #a74620;
+}
+.complete {
+  background: #f1f2ee;
+  color: #62685b;
+}
+.values {
+  min-height: 68px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.values li + li {
+  margin-top: 6px;
+}
+.dialog select,
+.dialog input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 38px;
+  border: 1px solid var(--line, #e6e0d6);
+  border-radius: 6px;
+  background: var(--white, #fff);
+  padding: 8px 10px;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+.secondary {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 24px;
+  border: 1px solid var(--line, #e6e0d6);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.details {
+  margin-top: 14px;
+  border-top: 1px solid var(--line, #e6e0d6);
+}
+.details > summary,
+.advanced > summary {
+  padding: 12px 0 0;
+  cursor: pointer;
+  color: var(--text-muted, #79766e);
+  font-size: 12px;
+}
+.detailBody {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+}
+.detailBody fieldset {
+  min-width: 0;
+  margin: 0;
+}
+.card .detailBody fieldset > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+.detailBody label {
+  min-width: 0;
+}
+.checks {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f0ece4;
+}
+.checkHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+.checkHeading span,
+.hint,
+.reserve {
+  color: var(--text-muted, #79766e);
+  font-size: 11px;
+}
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.checkbox input {
+  flex-shrink: 0;
+  margin: 3px 0 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--brand, #ec693a);
+}
+.hint {
+  margin: 8px 0 0;
+}
+.checks .checkbox {
+  margin-top: 14px;
+}
+.advanced {
+  margin-top: 10px;
+}
+.reserve {
+  margin: 14px 0 0;
+}
+.reserve a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.footer {
+  flex-shrink: 0;
+  display: grid;
+  gap: 10px;
+  padding: 18px 32px 20px;
+  border-top: 1px solid var(--line, #e6e0d6);
+  background: var(--white, #fff);
+}
+.primary {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--text-title, #20201e);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.footer .hint {
+  margin: 0;
+  text-align: center;
+}
+.error {
+  margin: 0;
+  padding: 10px;
+  border-radius: 6px;
+  background: #fff0e7;
+  color: #a74620;
+  font-size: 12px;
+}
+.dialog :is(button, summary, input, select):focus-visible {
+  outline: 2px solid var(--brand, #ec693a);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .header {
+    padding: 22px 20px 16px;
+  }
+  .body {
+    padding: 0 20px 16px;
+  }
+  .footer {
+    padding: 16px 20px;
+  }
+  .cards,
+  .checkGrid {
+    grid-template-columns: 1fr;
+  }
+  .values {
+    min-height: 0;
+  }
+  .secondary {
+    margin-top: 0;
+  }
+  .title {
+    font-size: 23px;
+  }
+}

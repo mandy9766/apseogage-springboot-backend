@@ -1,0 +1,17 @@
+{
+  "userId": "usr_01JAV7K3M2Q8XZPWY4RTBCDEFG",
+  "internalUserId": 42,
+  "sessionsInvalidatedAt": null,
+  "businesses": [
+    {
+      "businessId": "biz_01JAV8Q3M7XKPZ9WY2RTBCDEF",
+      "name": "로컬카페 역삼점",
+      "role": "OWNER",
+      "primaryStoreId": "str_01JAV9K3M2Q8XZPWY4RTBCDEF",
+      "storeIds": ["str_01JAV9K3M2Q8XZPWY4RTBCDEF"],
+      "minimumReserveAmount": 3000000,
+      "internalBusinessId": 31,
+      "internalStoreIds": {"str_01JAV9K3M2Q8XZPWY4RTBCDEF": 41}
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "logicalTables": 62,
+  "physicalTables": 68,
+  "columns": 1040,
+  "schemas": [
+    "core",
+    "financial",
+    "simulation",
+    "notification"
+  ],
+  "tables": [
+    {
+      "name": "notification.alert",
+      "columns": 21
+    },
+    {
+      "name": "simulation.ai_conversation",
+      "columns": 15
+    },
+    {
+      "name": "core.store",
+      "columns": 10
+    },
+    {
+      "name": "notification.alert_impact",
+      "columns": 10
+    },
+    {
+      "name": "financial.financial_twin",
+      "columns": 5
+    },
+    {
+      "name": "financial.data_source",
+      "columns": 24
+    },
+    {
+      "name": "financial.financial_twin_version",
+      "columns": 19
+    },
+    {
+      "name": "financial.account_verification",
+      "columns": 25
+    },
+    {
+      "name": "core.password_reset_token",
+      "columns": 8
+    },
+    {
+      "name": "financial.pos_link_session",
+      "columns": 18
+    },
+    {
+      "name": "financial.sync_job",
+      "columns": 30
+    },
+    {
+      "name": "simulation.ai_cfo_run",
+      "columns": 17
+    },
+    {
+      "name": "financial.financial_twin_cash_flow",
+      "columns": 12
+    },
+    {
+      "name": "simulation.simulation_suggestion",
+      "columns": 16
+    },
+    {
+      "name": "financial.recurring_pattern_event",
+      "columns": 4
+    },
+    {
+      "name": "simulation.scenario_card_effect",
+      "columns": 21
+    },
+    {
+      "name": "simulation.optimization_candidate",
+      "columns": 14
+    },
+    {
+      "name": "notification.notification_preference",
+      "columns": 7
+    },
+    {
+      "name": "financial.settlement_match",
+      "columns": 12
+    },
+    {
+      "name": "financial.source_record",
+      "columns": 16
+    },
+    {
+      "name": "core.business_member",
+      "columns": 8
+    },
+    {
+      "name": "financial.store_profile",
+      "columns": 22
+    },
+    {
+      "name": "core.user_identity",
+      "columns": 12
+    },
+    {
+      "name": "financial.financial_twin_assumption",
+      "columns": 12
+    },
+    {
+      "name": "financial.financial_twin_pattern",
+      "columns": 12
+    },
+    {
+      "name": "simulation.optimization_run",
+      "columns": 14
+    },
+    {
+      "name": "financial.classification_rule",
+      "columns": 11
+    },
+    {
+      "name": "simulation.search_policy",
+      "columns": 13
+    },
+    {
+      "name": "financial.diagnostic_snapshot",
+      "columns": 27
+    },
+    {
+      "name": "simulation.scenario_version",
+      "columns": 13
+    },
+    {
+      "name": "simulation.scenario",
+      "columns": 13
+    },
+    {
+      "name": "financial.financial_account",
+      "columns": 17
+    },
+    {
+      "name": "simulation.ai_answer_source",
+      "columns": 16
+    },
+    {
+      "name": "financial.recurring_pattern",
+      "columns": 15
+    },
+    {
+      "name": "financial.loan_account",
+      "columns": 19
+    },
+    {
+      "name": "simulation.simulation_run",
+      "columns": 22
+    },
+    {
+      "name": "core.audit_log",
+      "columns": 10
+    },
+    {
+      "name": "simulation.scenario_card_execution_month",
+      "columns": 9
+    },
+    {
+      "name": "simulation.scenario_card_allowed_month",
+      "columns": 4
+    },
+    {
+      "name": "simulation.ai_structuring_session",
+      "columns": 18
+    },
+    {
+      "name": "financial.import_file",
+      "columns": 20
+    },
+    {
+      "name": "simulation.scenario_evaluation",
+      "columns": 16
+    },
+    {
+      "name": "financial.external_credential",
+      "columns": 15
+    },
+    {
+      "name": "simulation.backtest_run",
+      "columns": 23
+    },
+    {
+      "name": "simulation.simulation_timeline",
+      "columns": 13
+    },
+    {
+      "name": "simulation.simulation_job",
+      "columns": 30
+    },
+    {
+      "name": "financial.settlement_expectation",
+      "columns": 17
+    },
+    {
+      "name": "financial.pos_daily_sales",
+      "columns": 17
+    },
+    {
+      "name": "simulation.backtest_timeline",
+      "columns": 14
+    },
+    {
+      "name": "core.business",
+      "columns": 12
+    },
+    {
+      "name": "simulation.simulation_result",
+      "columns": 31
+    },
+    {
+      "name": "financial.cash_flow_event",
+      "columns": 28
+    },
+    {
+      "name": "financial.anomaly_detection_policy",
+      "columns": 16
+    },
+    {
+      "name": "financial.annual_financial_input",
+      "columns": 11
+    },
+    {
+      "name": "core.auth_identity",
+      "columns": 13
+    },
+    {
+      "name": "core.app_user",
+      "columns": 7
+    },
+    {
+      "name": "financial.anomaly_detection",
+      "columns": 22
+    },
+    {
+      "name": "simulation.scenario_card",
+      "columns": 22
+    },
+    {
+      "name": "simulation.ai_message",
+      "columns": 17
+    },
+    {
+      "name": "simulation.ai_answer_job",
+      "columns": 25
+    },
+    {
+      "name": "core.outbox_event",
+      "columns": 13
+    },
+    {
+      "name": "core.processed_event",
+      "columns": 7
+    },
+    {
+      "name": "financial.outbox_event",
+      "columns": 13
+    },
+    {
+      "name": "financial.processed_event",
+      "columns": 7
+    },
+    {
+      "name": "simulation.outbox_event",
+      "columns": 13
+    },
+    {
+      "name": "simulation.processed_event",
+      "columns": 7
+    },
+    {
+      "name": "notification.outbox_event",
+      "columns": 13
+    },
+    {
+      "name": "notification.processed_event",
+      "columns": 7
+    }
+  ],
+  "foreignKeys": 83,
+  "checkConstraints": 49,
+  "declaredUniqueRules": 72,
+  "sourceSha256": "46a4f2b421dc0a7cb35b2cb6b953ab94b060137594434a8446a8750e8bafd483",
+  "ddlSha256": "87ecb034f08b792134a9da90d4ef1d2ae9fd2d4a5a94c293c235b6bf22d6de2c"
+}

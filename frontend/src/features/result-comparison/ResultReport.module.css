@@ -1,0 +1,48 @@
+/* v7 owns the app shell. Reuse the FE-009 section geometry without a second page shell. */
+.root:global(.df-app) {
+  min-height: 0;
+  min-width: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: inherit;
+  line-height: inherit;
+  --df-ink: var(--text-title);
+  --df-body: var(--text-body);
+  --df-muted: var(--text-muted);
+  --df-line: var(--line);
+  --df-brand: var(--brand);
+}
+.root :global(.rc-sample-note) {
+  font-size: 12px;
+}
+.root :global(.rc-contribution-row) {
+  overflow-wrap: anywhere;
+}
+.root :global(.rc-contribution-heading strong:not(.df-positive):not(.df-negative)) {
+  color: var(--text-title);
+}
+.state {
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.state h1 {
+  margin: 0;
+  font: 700 27px/1.5 var(--font-ui);
+}
+.state p {
+  color: var(--text-muted);
+}
+.state button {
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+  font: inherit;
+}
+.state button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}

@@ -1,0 +1,200 @@
+{
+  "scope": {
+    "markdownFiles": 76,
+    "otherFiles": 2
+  },
+  "state": {
+    "branch": "docs/requirements-spec",
+    "head": "7e0ca52d172fc363be61f3e498f29868840bb3ac",
+    "status": "M README.md\n M docs/API_WORK_ASSIGNMENT.md\n M docs/APSEOGAGE_PROJECT_SETUP_CHECKLIST.md\n M docs/APSEOGAGE_PROJECT_SETUP_GUIDE.md\n M docs/ERD.sql\n M docs/ERD_CHANGE_GUIDE_v1.5.md\n M \"docs/SDD 가이드.md\"\n M docs/api-spec/AGENT_RULES.md\n M docs/api-spec/API_COVERAGE_v1.5.md\n M docs/api-spec/README.md\n M docs/api-spec/TEAM_AGENT_SETUP.md\n M docs/api-spec/common.md\n M docs/api-spec/endpoints/README.md\n M docs/api-spec/endpoints/ai.md\n M docs/api-spec/endpoints/alt.md\n M docs/api-spec/endpoints/auth.md\n M docs/api-spec/endpoints/biz.md\n M docs/api-spec/endpoints/bt.md\n M docs/api-spec/endpoints/card.md\n M docs/api-spec/endpoints/dash.md\n M docs/api-spec/endpoints/ds.md\n M docs/api-spec/endpoints/imp.md\n M docs/api-spec/endpoints/job.md\n M docs/api-spec/endpoints/opt.md\n M docs/api-spec/endpoints/pos.md\n M docs/api-spec/endpoints/rec.md\n M docs/api-spec/endpoints/res.md\n M docs/api-spec/endpoints/sch.md\n M docs/api-spec/endpoints/scn.md\n M docs/api-spec/endpoints/set.md\n M docs/api-spec/endpoints/sim.md\n M docs/api-spec/endpoints/store.md\n M docs/api-spec/endpoints/sync.md\n M docs/api-spec/endpoints/sys.md\n M docs/api-spec/endpoints/twin.md\n M docs/api-spec/endpoints/tx.md\n M docs/conventions/JIRA_GIT_CONVENTION.md\n M docs/environment/AI-경계-가이드.md\n M docs/environment/API-공통규약.md\n M docs/environment/앞서가게-개발환경-초기세팅-기록.md\n M docs/event-contract.md\n M docs/requirements/BR.md\n M docs/requirements/FR-AI.md\n M docs/requirements/FR-JOB.md\n M docs/requirements/FR-RES.md\n M docs/requirements/FR-TWIN.md\n M docs/requirements/NFR.md\n M docs/requirements/README.md\n M docs/schema-ownership.md\n M docs/superpowers/specs/2026-09-01-three-design-directions.md\n M docs/기획서.md\n M docs/아키텍쳐.html\n M \"docs/요구사항 정의서.md\"\n?? docs/CURRENT_STATE.md\n?? docs/README.md\n?? docs/api-spec/card-effect.md\n?? docs/prototypes/README.md\n?? docs/reviews/DOCUMENT_REMEDIATION_2026-09-07.md\n?? docs/reviews/DOCUMENT_VALIDATION_2026-09-07.md\n?? docs/reviews/ERD_REMEDIATION_2026-09-07.md\n?? docs/reviews/ERD_REVIEW_2026-09-07.md\n?? docs/reviews/evidence/contracts-results.json\n?? docs/reviews/evidence/erd-remediation-manifest.json\n?? docs/reviews/evidence/erd-results.json\n?? docs/reviews/evidence/postgres-results.json\n?? docs/reviews/evidence/source-snapshot.json\n?? docs/reviews/evidence/structural-results.json\n?? docs/reviews/evidence/work-items-results.json\n?? docs/reviews/input/ERD-provided-2026-09-07.sql\n?? docs/reviews/input/ERD-repository-before-2026-09-07.sql\n?? docs/reviews/input/ERD_CHANGE_GUIDE_v1.5-before-2026-09-07.txt\n?? docs/reviews/input/schema-ownership-before-2026-09-07.txt\n?? docs/reviews/tools/generate-review-erd.cjs\n?? docs/reviews/tools/validate-contracts.cjs\n?? docs/reviews/tools/validate-docs.cjs\n?? docs/reviews/tools/validate-erd.cjs\n?? docs/reviews/tools/validate-postgres.cjs\n?? docs/reviews/tools/validate-work-items.cjs\n?? docs/superpowers/plans/2026-09-07-document-erd-remediation.md"
+  },
+  "counts": {
+    "fences": 920,
+    "jsonBlocks": 283,
+    "tables": 1157,
+    "tableRows": 7642,
+    "localLinks": 1002,
+    "externalLinksNotFetched": 6,
+    "requirementReferences": 5591,
+    "apiReferences": 730
+  },
+  "issues": [],
+  "changedSinceSnapshot": [
+    "README.md",
+    "docs\\api-spec\\AGENT_RULES.md",
+    "docs\\api-spec\\API_COVERAGE_v1.5.md",
+    "docs\\api-spec\\common.md",
+    "docs\\api-spec\\endpoints\\ai.md",
+    "docs\\api-spec\\endpoints\\alt.md",
+    "docs\\api-spec\\endpoints\\auth.md",
+    "docs\\api-spec\\endpoints\\biz.md",
+    "docs\\api-spec\\endpoints\\bt.md",
+    "docs\\api-spec\\endpoints\\card.md",
+    "docs\\api-spec\\endpoints\\dash.md",
+    "docs\\api-spec\\endpoints\\ds.md",
+    "docs\\api-spec\\endpoints\\imp.md",
+    "docs\\api-spec\\endpoints\\job.md",
+    "docs\\api-spec\\endpoints\\opt.md",
+    "docs\\api-spec\\endpoints\\pos.md",
+    "docs\\api-spec\\endpoints\\README.md",
+    "docs\\api-spec\\endpoints\\rec.md",
+    "docs\\api-spec\\endpoints\\res.md",
+    "docs\\api-spec\\endpoints\\sch.md",
+    "docs\\api-spec\\endpoints\\scn.md",
+    "docs\\api-spec\\endpoints\\set.md",
+    "docs\\api-spec\\endpoints\\sim.md",
+    "docs\\api-spec\\endpoints\\store.md",
+    "docs\\api-spec\\endpoints\\sync.md",
+    "docs\\api-spec\\endpoints\\sys.md",
+    "docs\\api-spec\\endpoints\\twin.md",
+    "docs\\api-spec\\endpoints\\tx.md",
+    "docs\\api-spec\\README.md",
+    "docs\\api-spec\\TEAM_AGENT_SETUP.md",
+    "docs\\API_WORK_ASSIGNMENT.md",
+    "docs\\APSEOGAGE_PROJECT_SETUP_GUIDE.md",
+    "docs\\CURRENT_STATE.md",
+    "docs\\environment\\API-공통규약.md",
+    "docs\\ERD.sql",
+    "docs\\ERD_CHANGE_GUIDE_v1.5.md",
+    "docs\\event-contract.md",
+    "docs\\README.md",
+    "docs\\requirements\\BR.md",
+    "docs\\requirements\\FR-RES.md",
+    "docs\\requirements\\FR-TWIN.md",
+    "docs\\schema-ownership.md",
+    "docs\\요구사항 정의서.md",
+    "docs\\api-spec\\card-effect.md",
+    "docs\\reviews\\DOCUMENT_REMEDIATION_2026-09-07.md",
+    "docs\\reviews\\DOCUMENT_VALIDATION_2026-09-07.md",
+    "docs\\reviews\\ERD_REMEDIATION_2026-09-07.md",
+    "docs\\reviews\\ERD_REVIEW_2026-09-07.md",
+    "docs\\superpowers\\plans\\2026-09-07-document-erd-remediation.md"
+  ],
+  "requirements": 291,
+  "apis": {
+    "unique": 121,
+    "categories": 23,
+    "status": {
+      "DEPRECATED": 11,
+      "REVIEW": 110
+    },
+    "files": [
+      {
+        "file": "ai.md",
+        "summary": 13,
+        "detail": 13
+      },
+      {
+        "file": "alt.md",
+        "summary": 7,
+        "detail": 7
+      },
+      {
+        "file": "auth.md",
+        "summary": 14,
+        "detail": 14
+      },
+      {
+        "file": "biz.md",
+        "summary": 4,
+        "detail": 4
+      },
+      {
+        "file": "bt.md",
+        "summary": 2,
+        "detail": 2
+      },
+      {
+        "file": "card.md",
+        "summary": 9,
+        "detail": 9
+      },
+      {
+        "file": "dash.md",
+        "summary": 1,
+        "detail": 1
+      },
+      {
+        "file": "ds.md",
+        "summary": 8,
+        "detail": 8
+      },
+      {
+        "file": "imp.md",
+        "summary": 3,
+        "detail": 3
+      },
+      {
+        "file": "job.md",
+        "summary": 4,
+        "detail": 4
+      },
+      {
+        "file": "opt.md",
+        "summary": 3,
+        "detail": 3
+      },
+      {
+        "file": "pos.md",
+        "summary": 8,
+        "detail": 8
+      },
+      {
+        "file": "rec.md",
+        "summary": 3,
+        "detail": 3
+      },
+      {
+        "file": "res.md",
+        "summary": 6,
+        "detail": 6
+      },
+      {
+        "file": "sch.md",
+        "summary": 4,
+        "detail": 4
+      },
+      {
+        "file": "scn.md",
+        "summary": 6,
+        "detail": 6
+      },
+      {
+        "file": "set.md",
+        "summary": 4,
+        "detail": 4
+      },
+      {
+        "file": "sim.md",
+        "summary": 5,
+        "detail": 5
+      },
+      {
+        "file": "store.md",
+        "summary": 5,
+        "detail": 5
+      },
+      {
+        "file": "sync.md",
+        "summary": 1,
+        "detail": 1
+      },
+      {
+        "file": "sys.md",
+        "summary": 1,
+        "detail": 1
+      },
+      {
+        "file": "twin.md",
+        "summary": 6,
+        "detail": 6
+      },
+      {
+        "file": "tx.md",
+        "summary": 4,
+        "detail": 4
+      }
+    ]
+  },
+  "diffCheck": "PASS"
+}

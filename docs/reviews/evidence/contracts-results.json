@@ -1,0 +1,70 @@
+{
+  "requirements": {
+    "split": 291,
+    "integrated": 291,
+    "mismatches": [],
+    "duplicates": {
+      "split": [],
+      "integrated": []
+    }
+  },
+  "api": {
+    "total": 121,
+    "active": 110,
+    "duplicateIds": [],
+    "duplicateRoutes": [],
+    "missingSections": [],
+    "checks": 625,
+    "missingCheckSection": []
+  },
+  "legacySectionReferences": {
+    "total": 0,
+    "invalid": 0,
+    "invalidFiles": 0,
+    "actualSections": [
+      "1",
+      "1.5",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5.5",
+      "5.6",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "details": []
+  },
+  "riskCounterexample": {
+    "before": {
+      "monthly": {
+        "cashIn": 2000000,
+        "cashOut": 1500000,
+        "netCashFlow": 500000,
+        "endingBalance": 1500000
+      },
+      "minimumBalance": -500000,
+      "firstCashGapAt": "2026-09-10",
+      "maximumShortfall": 500000
+    },
+    "after": {
+      "monthly": {
+        "cashIn": 2000000,
+        "cashOut": 1500000,
+        "netCashFlow": 500000,
+        "endingBalance": 1500000
+      },
+      "minimumBalance": 1000000,
+      "firstCashGapAt": null,
+      "maximumShortfall": 0
+    },
+    "identicalMonthly": true,
+    "differentRisk": true
+  },
+  "scope": "Static contract structure and deterministic in-memory counterexample; no application or database execution"
+}

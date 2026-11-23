@@ -1,0 +1,26 @@
+{
+  "periodStart": "2024-09-01",
+  "periodEnd": "2026-09-24",
+  "cards": [
+    {
+      "cardRef": "materials",
+      "issuerCode": "366",
+      "issuerName": "신한카드",
+      "name": "신한 사업자카드",
+      "numberMasked": "****-****-****-3101",
+      "productId": "restaurant-materials-01",
+      "withdrawalAccountRef": "restaurant-operating",
+      "withdrawalWeekday": 4
+    },
+    {
+      "cardRef": "operations",
+      "issuerCode": "381",
+      "issuerName": "KB국민카드",
+      "name": "KB국민 비즈니스카드",
+      "numberMasked": "****-****-****-3102",
+      "productId": "restaurant-operations-01",
+      "withdrawalAccountRef": "restaurant-operating",
+      "withdrawalWeekday": 1
+    }
+  ]
+}

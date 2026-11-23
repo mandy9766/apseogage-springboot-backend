@@ -1,0 +1,138 @@
+/* SimReport 03's existing two panels and row treatment; details expand in place. */
+.rc-analysis-refresh {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--df-muted);
+}
+.rc-candidate {
+  border-top: 1px solid var(--df-line);
+  min-width: 0;
+}
+.rc-candidate summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rc-candidate summary::-webkit-details-marker {
+  display: none;
+}
+.rc-candidate summary > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.rc-candidate summary b {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rc-candidate summary small {
+  display: block;
+  color: var(--df-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.rc-candidate summary strong {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.rc-expand-icon {
+  flex: none;
+  color: #0e7a50;
+}
+.rc-expand-icon::before {
+  content: '＋';
+}
+.rc-candidate[open] .rc-expand-icon::before {
+  content: '−';
+}
+.rc-candidate summary:hover {
+  background: var(--df-paper, #faf8f2);
+}
+.rc-candidate summary:focus-visible,
+.rc-evidence summary:focus-visible {
+  outline: 2px solid #0e7a50;
+  outline-offset: 4px;
+}
+.rc-candidate-detail {
+  padding: 4px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rc-candidate-detail h4,
+.rc-evidence h4 {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+.rc-candidate-detail dl,
+.rc-evidence dl {
+  margin: 0;
+}
+.rc-candidate-detail dl > div,
+.rc-evidence dl > div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--df-line);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.rc-candidate-detail dt,
+.rc-evidence dt {
+  color: var(--df-muted);
+  flex: 1;
+}
+.rc-candidate-detail dd,
+.rc-evidence dd {
+  margin: 0;
+  flex: 1;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.rc-analysis-notes {
+  margin: 0;
+  padding-left: 17px;
+  color: var(--df-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.rc-evidence {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.rc-evidence summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 5px 0;
+}
+.rc-evidence > div {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--df-line);
+}
+.rc-source {
+  margin-top: 12px;
+}
+.rc-cause-panel,
+.rc-improvement-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .rc-candidate summary {
+    flex-wrap: wrap;
+  }
+  .rc-candidate summary > span:first-child {
+    flex-basis: calc(100% - 32px);
+  }
+  .rc-candidate summary strong {
+    text-align: left;
+  }
+}

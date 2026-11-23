@@ -1,0 +1,41 @@
+{
+  "storeCode": "SSAFY-RESTAURANT-01",
+  "cashAccounts": [
+    {
+      "externalAccountId": "restaurant-operating",
+      "accountNumber": "46890104312401",
+      "bankCode": "004",
+      "bankName": "KB국민은행",
+      "accountType": "CHECKING",
+      "label": "식당 운영",
+      "openingBalance": 12000000,
+      "openedAt": "2024-08-01",
+      "currency": "KRW"
+    },
+    {
+      "externalAccountId": "restaurant-reserve",
+      "accountNumber": "110431312402",
+      "bankCode": "088",
+      "bankName": "신한은행",
+      "accountType": "SAVINGS",
+      "label": "예비 자금",
+      "openingBalance": 7000000,
+      "openedAt": "2024-08-01",
+      "currency": "KRW"
+    }
+  ],
+  "loanAccounts": [
+    {
+      "externalLoanId": "restaurant-loan",
+      "productName": "KB국민은행 사업자 운전자금대출",
+      "openingOutstanding": 22723762,
+      "interestRate": "4.800000",
+      "maturityAt": "2029-11-20",
+      "repaymentDay": 20,
+      "repaymentAmount": 650000,
+      "repaymentType": "원리금균등",
+      "nextRepaymentAt": "2026-10-20"
+    }
+  ],
+  "note": "가상 식당 계좌; 실계좌가 아닙니다."
+}

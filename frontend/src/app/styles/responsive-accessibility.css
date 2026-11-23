@@ -1,0 +1,389 @@
+/* S15P21A308-358 / FE-018-1: preserve desktop geometry; reflow the core flow. */
+.prototype-responsive .prototype-shell {
+  min-width: 0 !important;
+}
+
+/*
+ * S15P21A308-248 / FE-002: the app shell chrome reflows on every screen.
+ * Screen bodies keep the zoom fallback (FE-018 owns that) — these rules are
+ * deliberately outside the .prototype-responsive gate, unlike the body rules below.
+ */
+@media (max-width: 800px) {
+  :is(.prototype-account-row, .prototype-nav-row) {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .prototype-nav-row {
+    height: auto !important;
+    min-height: 84px;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    flex-wrap: wrap;
+    gap: 20px !important;
+  }
+  .prototype-primary-nav {
+    flex-wrap: wrap;
+    gap: 16px !important;
+  }
+  .prototype-primary-nav button {
+    font-size: 13px !important;
+  }
+  .prototype-subnav {
+    padding: 22px 20px 0 !important;
+    gap: 18px !important;
+    flex-wrap: wrap;
+  }
+  .prototype-subnav button {
+    font-size: 13px !important;
+  }
+}
+.prototype-responsive .prototype-main {
+  min-width: 0;
+}
+.prototype-responsive[data-view='sim-empty'] .prototype-main > div > span {
+  max-width: 100%;
+}
+.prototype-responsive :is(button, a, input, select, summary, [tabindex]):focus-visible,
+.prototype-dialog-overlay :is(button, a, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink-900) !important;
+  outline-offset: 3px;
+}
+.prototype-dialog-overlay {
+  box-sizing: border-box;
+}
+.prototype-dialog-content {
+  max-width: 100%;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+}
+.prototype-dialog-content > * {
+  max-width: 100%;
+  max-height: none !important;
+}
+.preview-balance-table {
+  font: 12px/1.6 var(--font-ui);
+  color: var(--text-body);
+}
+.preview-balance-table summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.preview-balance-table > div {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.preview-balance-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+.preview-balance-table caption {
+  text-align: left;
+  padding-bottom: 8px;
+}
+.preview-balance-table :is(th, td) {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.preview-balance-table :is(th, td):first-child {
+  text-align: left;
+}
+/* 배치 화면 — all: unset 버튼도 막히면 막힌 것처럼 보인다 (Spec 2026-09-25-placement-recommendation-flow F-14) */
+.placement-columns button:disabled {
+  opacity: .45 !important;
+  cursor: not-allowed !important;
+}
+.placement-columns > * {
+  min-width: 0;
+}
+.preview-balance-scroll {
+  overflow-x: auto;
+}
+.preview-balance-plot {
+  padding-top: 1px;
+}
+
+.simulation-period-header,
+.simulation-period-row {
+  display: grid !important;
+  grid-template-columns: minmax(160px, 1fr) 164px minmax(320px, 1.5fr) 168px;
+}
+.simulation-period-header > span,
+.simulation-period-row > span {
+  width: auto !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.schedule-year-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font: 10px/1.4 var(--font-num);
+}
+.schedule-overview-scroll { overflow-x: auto; width: 100%; scrollbar-width: thin; }
+.schedule-overview-grid { min-width: 600px; display: flex; flex-direction: column; gap: 10px; }
+.schedule-repair {
+  margin: 8px 8px 0 0;
+  padding: 8px 12px;
+  background: var(--white);
+  color: var(--text-title);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.placement-year-grid { width: 100%; }
+/* 배치 카드 목록 — 안쪽 버튼의 포커스 선이 선택 테두리와 겹쳐 네모가 따로 그려지지 않게, 카드 전체에 두른다 */
+.prototype-responsive .placement-card > button:first-child:focus-visible { outline: none !important; }
+.prototype-responsive .placement-card:has(> button:first-child:focus-visible) {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 3px;
+}
+[aria-label='1년 배치 스크롤'] { width: 100%; scrollbar-width: thin; }
+
+@media (max-width: 1100px) {
+  .prototype-responsive .prototype-dashboard-columns {
+    flex-direction: column;
+    gap: 32px !important;
+  }
+  .prototype-responsive .prototype-dashboard-columns > span {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  .prototype-responsive .prototype-nav-balance,
+  .prototype-responsive .prototype-nav-spacer {
+    display: none !important;
+  }
+  .prototype-responsive .prototype-nav-row {
+    justify-content: space-between;
+  }
+  .prototype-responsive .simulation-heading {
+    flex-wrap: wrap;
+    align-items: flex-start !important;
+  }
+  .prototype-responsive .simulation-heading > span:first-child {
+    flex-basis: 100% !important;
+  }
+  .prototype-responsive .simulation-card-detail {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+  .prototype-responsive .simulation-period-row {
+    grid-template-columns: 164px minmax(300px, 1fr) 168px;
+  }
+  .prototype-responsive .simulation-period-row > span:first-child {
+    grid-column: 1 / -1;
+  }
+  .prototype-responsive .simulation-period-header {
+    display: none !important;
+  }
+  .prototype-responsive .simulation-period-list {
+    max-height: none !important;
+  }
+}
+@media (max-width: 800px) {
+  .prototype-responsive .simulation-period-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px !important;
+  }
+  .prototype-responsive .simulation-period-row > span {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .preview-balance-plot {
+    min-width: 640px;
+  }
+  .prototype-responsive :is(.prototype-account-row, .prototype-nav-row) {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .prototype-responsive .prototype-nav-row {
+    height: auto !important;
+    min-height: 84px;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    flex-wrap: wrap;
+    gap: 20px !important;
+  }
+  .prototype-responsive .prototype-primary-nav {
+    flex-wrap: wrap;
+    gap: 16px !important;
+  }
+  .prototype-responsive .prototype-primary-nav button {
+    font-size: 13px !important;
+  }
+  .prototype-responsive .prototype-subnav {
+    padding: 22px 20px 0 !important;
+    gap: 18px !important;
+    flex-wrap: wrap;
+  }
+  .prototype-responsive .prototype-subnav button {
+    font-size: 13px !important;
+  }
+  .prototype-responsive .prototype-main {
+    padding: 24px 20px 0 !important;
+  }
+  .prototype-responsive .simulation-steps {
+    flex-wrap: wrap;
+    row-gap: 12px !important;
+  }
+  .prototype-responsive .simulation-steps > span {
+    flex-shrink: 0;
+  }
+  .prototype-responsive .simulation-steps > span:empty {
+    width: 12px !important;
+  }
+  .prototype-responsive
+    :is(.placement-columns, .simulation-type-columns, .simulation-pick-columns) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .prototype-responsive .placement-columns > :first-child {
+    position: static !important;
+  }
+  .prototype-responsive .simulation-pick-columns > :first-child {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+  }
+  .prototype-responsive :is(.simulation-intro-copy, .simulation-intro-actions) {
+    max-width: 100%;
+  }
+  .prototype-responsive[data-view='sim-intro'] main svg {
+    max-width: 100%;
+    height: auto !important;
+  }
+  .prototype-dialog-content > :not(.prototype-sr-only) {
+    padding: 20px !important;
+  }
+}
+@media (max-width: 560px) {
+  .placement-recommendation-heading {
+    flex-wrap: wrap;
+  }
+  .placement-recommendation-heading > span:first-child {
+    flex-basis: 100% !important;
+  }
+  .preview-balance-heading {
+    flex-wrap: wrap;
+    row-gap: 6px !important;
+  }
+  .preview-balance-heading > span:first-child {
+    flex-basis: 100%;
+  }
+  .preview-balance-heading > span:nth-child(2) {
+    min-width: 120px;
+  }
+  .ripple-sides {
+    flex-direction: column !important;
+  }
+  .ripple-heading {
+    flex-wrap: wrap;
+  }
+  .ripple-heading > span:first-child {
+    flex-basis: 100% !important;
+  }
+  .ripple-summary-heading {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .ripple-summary-heading > span:first-child {
+    flex-basis: 100% !important;
+  }
+  .ripple-actions {
+    flex-wrap: wrap;
+  }
+  .ripple-actions > button:last-child {
+    flex-basis: 100% !important;
+  }
+  .prototype-responsive .simulation-heading > span:last-child {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+  .prototype-responsive .simulation-heading button {
+    max-width: 100%;
+    box-sizing: border-box !important;
+  }
+  .prototype-responsive .simulation-period-row > span {
+    width: auto !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .prototype-responsive .simulation-period-row > span:nth-child(3) {
+    width: 100% !important;
+  }
+  .prototype-responsive .simulation-period-row > span:nth-child(3) button {
+    min-height: 32px;
+  }
+  .prototype-responsive .simulation-type-card {
+    padding: 20px 16px !important;
+  }
+  .prototype-responsive .simulation-type-card > button {
+    flex-wrap: wrap;
+  }
+  .prototype-responsive .simulation-type-card > span > span:has(> button) {
+    flex-wrap: wrap;
+  }
+  .prototype-responsive .simulation-card-detail {
+    padding: 20px 16px !important;
+  }
+  .prototype-responsive .prototype-dashboard-columns > span > span:has(> button) {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prototype-responsive *,
+  .prototype-dialog-overlay * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 진단 하위 탭(요약 리포트 · 돈 흐름 · 평소와 다른 점). 프로토타입은 활성 탭을 브랜드 색 글자와
+   2px 밑줄 바로만 표시하고 사각 테두리가 없다. 포커스도 같은 신호(브랜드 색 글자)로 보여 준다
+   (S15P21A308-492). */
+.prototype-responsive button.diag-tab:focus-visible,
+button.diag-tab:focus-visible {
+  outline: none !important;
+  color: var(--brand) !important;
+}
+
+/* v7 shared reserve control: keep it in the left card without adding a full-width step. */
+.simulation-ratio-step {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--text-title);
+  font: 700 18px/1 var(--font-ui);
+  cursor: pointer;
+}
+.simulation-ratio-step:disabled { color: var(--ink-300); cursor: default; }
+.placement-timeline-scroll { scrollbar-width: thin; scrollbar-color: var(--ink-300) var(--ivory-100); }
+@media (max-width: 1100px) {
+  .placement-recommendation-heading { flex-wrap: wrap; }
+  .placement-recommendation-heading > span:first-child { flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .simulation-reserve-control > span:last-child { flex-wrap: wrap; }
+  .simulation-reserve-control > span:last-child > span:last-child { width: 100%; text-align: left !important; }
+  .placement-recommendation-heading > span:last-child { flex-wrap: wrap; flex-shrink: 1 !important; }
+}
+.prototype-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

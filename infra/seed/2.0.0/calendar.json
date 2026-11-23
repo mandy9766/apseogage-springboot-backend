@@ -1,0 +1,31 @@
+{
+  "timeZone": "Asia/Seoul",
+  "weeklyClosedDay": "MONDAY",
+  "closedDates": [
+    {
+      "date": "2025-02-04",
+      "reason": "시연용 휴무"
+    },
+    {
+      "date": "2025-02-05",
+      "reason": "시연용 휴무"
+    },
+    {
+      "date": "2025-02-06",
+      "reason": "시연용 휴무"
+    },
+    {
+      "date": "2025-02-07",
+      "reason": "시연용 휴무"
+    },
+    {
+      "date": "2026-02-17",
+      "reason": "시연용 휴무"
+    },
+    {
+      "date": "2026-02-18",
+      "reason": "시연용 휴무"
+    }
+  ],
+  "note": "실제 공휴일 정본이 아닌 합성 달력"
+}

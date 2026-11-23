@@ -1,0 +1,426 @@
+{
+  "cases": [
+    {
+      "caseId": "CASE-01-HIRING",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-05-01",
+          "closingBalance": -22450100
+        },
+        "safetyMargin": {
+          "amount": -27450100,
+          "lowestBalance": -22450100,
+          "lowestBalanceOn": "2027-05-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2026-11-01",
+          "maximumShortfall": 22450100,
+          "recoveredOn": null
+        },
+        "reserveBreach": null
+      }
+    },
+    {
+      "caseId": "CASE-02-EQUIPMENT-LUMPSUM",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-03-01",
+          "closingBalance": -8617500
+        },
+        "safetyMargin": {
+          "amount": -13617500,
+          "lowestBalance": -8617500,
+          "lowestBalanceOn": "2027-03-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2026-11-01",
+          "maximumShortfall": 8617500,
+          "recoveredOn": "2027-08-01"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2027-08-01",
+          "minimumReserve": 5000000,
+          "recoveredOn": null
+        }
+      }
+    },
+    {
+      "caseId": "CASE-03-EQUIPMENT-INSTALLMENT",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-03-01",
+          "closingBalance": -8837500
+        },
+        "safetyMargin": {
+          "amount": -13837500,
+          "lowestBalance": -8837500,
+          "lowestBalanceOn": "2027-03-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2026-12-01",
+          "maximumShortfall": 8837500,
+          "recoveredOn": "2027-08-01"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2026-11-01",
+          "minimumReserve": 5000000,
+          "recoveredOn": null
+        }
+      }
+    },
+    {
+      "caseId": "CASE-04-MATERIAL-PRICE",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-05-01",
+          "closingBalance": -5090100
+        },
+        "safetyMargin": {
+          "amount": -10090100,
+          "lowestBalance": -5090100,
+          "lowestBalanceOn": "2027-05-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2027-01-01",
+          "maximumShortfall": 5090100,
+          "recoveredOn": "2027-06-01"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2026-11-01",
+          "minimumReserve": 5000000,
+          "recoveredOn": null
+        }
+      }
+    },
+    {
+      "caseId": "CASE-05-COST-SUBSTITUTION",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-04-01",
+          "closingBalance": -4650700
+        },
+        "safetyMargin": {
+          "amount": -9650700,
+          "lowestBalance": -4650700,
+          "lowestBalanceOn": "2027-04-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2027-01-01",
+          "maximumShortfall": 4650700,
+          "recoveredOn": "2027-06-01"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2026-11-01",
+          "minimumReserve": 5000000,
+          "recoveredOn": null
+        }
+      }
+    },
+    {
+      "caseId": "CASE-09-MIDMONTH-CASHGAP",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-12",
+          "closingBalance": -1371300
+        },
+        "safetyMargin": {
+          "amount": -6371300,
+          "lowestBalance": -1371300,
+          "lowestBalanceOn": "2026-09-12"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2026-09-12",
+          "maximumShortfall": 1371300,
+          "recoveredOn": "2026-09-16"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2026-09-16",
+          "minimumReserve": 5000000,
+          "recoveredOn": "2026-09-29"
+        }
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-03-01",
+          "closingBalance": -2117500
+        },
+        "safetyMargin": {
+          "amount": -7117500,
+          "lowestBalance": -2117500,
+          "lowestBalanceOn": "2027-03-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2027-02-01",
+          "maximumShortfall": 2117500,
+          "recoveredOn": "2027-06-01"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2026-11-01",
+          "minimumReserve": 5000000,
+          "recoveredOn": "2027-07-01"
+        }
+      }
+    },
+    {
+      "caseId": "CASE-10-RESERVE-BREACH",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 128700
+        },
+        "safetyMargin": {
+          "amount": -4871300,
+          "lowestBalance": 128700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": {
+          "firstOccurredOn": "2026-09-04",
+          "minimumReserve": 5000000,
+          "recoveredOn": "2026-09-09"
+        }
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-03-01",
+          "closingBalance": -2117500
+        },
+        "safetyMargin": {
+          "amount": -7117500,
+          "lowestBalance": -2117500,
+          "lowestBalanceOn": "2027-03-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2027-02-01",
+          "maximumShortfall": 2117500,
+          "recoveredOn": "2027-06-01"
+        },
+        "reserveBreach": {
+          "firstOccurredOn": "2026-11-01",
+          "minimumReserve": 5000000,
+          "recoveredOn": "2027-07-01"
+        }
+      }
+    },
+    {
+      "caseId": "CASE-13A-RECOVERED",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2026-12-01",
+          "closingBalance": -6412300
+        },
+        "safetyMargin": {
+          "amount": -11412300,
+          "lowestBalance": -6412300,
+          "lowestBalanceOn": "2026-12-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2026-11-01",
+          "maximumShortfall": 6412300,
+          "recoveredOn": "2027-06-01"
+        },
+        "reserveBreach": null
+      }
+    },
+    {
+      "caseId": "CASE-13B-NOT-RECOVERED",
+      "kind": "SCENARIO",
+      "daily": {
+        "lowestPoint": {
+          "date": "2026-09-10",
+          "closingBalance": 17628700
+        },
+        "safetyMargin": {
+          "amount": 12628700,
+          "lowestBalance": 17628700,
+          "lowestBalanceOn": "2026-09-10"
+        },
+        "cashGap": null,
+        "reserveBreach": null
+      },
+      "monthly": {
+        "lowestPoint": {
+          "date": "2027-03-01",
+          "closingBalance": -32117500
+        },
+        "safetyMargin": {
+          "amount": -37117500,
+          "lowestBalance": -32117500,
+          "lowestBalanceOn": "2027-03-01"
+        },
+        "cashGap": {
+          "firstOccurredOn": "2026-10-01",
+          "maximumShortfall": 32117500,
+          "recoveredOn": null
+        },
+        "reserveBreach": null
+      }
+    },
+    {
+      "caseId": "CASE-06-NO-DOUBLE-FEE",
+      "kind": "INVARIANT",
+      "assertions": {
+        "settlementGrossTotal": 229820700,
+        "settlementDeductionTotal": 15855800,
+        "settlementNetTotal": 213964900,
+        "feeWithdrawalTransactionCount": 0
+      }
+    },
+    {
+      "caseId": "CASE-07-POS-CANCEL-REFUND",
+      "kind": "INVARIANT",
+      "assertions": {
+        "cancelTotal": 322300,
+        "refundTotal": 289600,
+        "rowsWithCancel": 20,
+        "rowsWithRefund": 22
+      }
+    },
+    {
+      "caseId": "CASE-08-SETTLEMENT-DELAY",
+      "kind": "INVARIANT",
+      "assertions": {
+        "delayedSourceRecordId": "stl-card-2026-03-02",
+        "salesPeriodStart": "2026-03-02",
+        "salesPeriodEnd": "2026-03-08",
+        "normalSettlementDate": "2026-03-11",
+        "actualSettlementDate": "2026-03-15",
+        "delayDays": 4,
+        "expectedNetAmount": 2915000,
+        "delayedSettlementCount": 1
+      }
+    },
+    {
+      "caseId": "CASE-11-DUPLICATE-CARD-ENTRY",
+      "kind": "INVARIANT",
+      "assertions": {
+        "declaredEntries": [
+          {
+            "date": "2026-10-10",
+            "amount": -2600000,
+            "origin": "SCENARIO",
+            "label": "채용 인건비",
+            "sourceRecordId": "CASE-11-DUP-01"
+          },
+          {
+            "date": "2026-10-10",
+            "amount": -2600000,
+            "origin": "SCENARIO",
+            "label": "채용 인건비",
+            "sourceRecordId": "CASE-11-DUP-01"
+          }
+        ],
+        "expectedDedupedEntries": [
+          {
+            "date": "2026-10-10",
+            "amount": -2600000,
+            "origin": "SCENARIO",
+            "label": "채용 인건비",
+            "sourceRecordId": "CASE-11-DUP-01"
+          }
+        ],
+        "dedupeKey": "sourceRecordId"
+      }
+    },
+    {
+      "caseId": "CASE-12-LOAN-PRINCIPAL-INTEREST",
+      "kind": "INVARIANT",
+      "assertions": {
+        "repaymentCount": 12,
+        "monthlyRepaymentAmount": 1150000,
+        "interestTotal": 1097400,
+        "principalTotal": 12702600,
+        "openingOutstanding": 28400000,
+        "closingOutstanding": 15697400,
+        "firstMonthInterest": 114800,
+        "lastMonthInterest": 67800
+      }
+    }
+  ]
+}

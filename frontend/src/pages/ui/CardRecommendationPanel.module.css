@@ -1,0 +1,31 @@
+.panel {
+  grid-column: 1 / -1;
+  padding: 24px;
+  background: var(--ivory-100);
+  color: var(--text-body);
+  font: var(--fw-regular) var(--fs-sm)/1.7 var(--font-ui);
+}
+.panel h3 { margin: 0 0 12px; color: var(--text-title); font-size: 18px; }
+.panel h4 { margin: 12px 0 4px; }
+.panel p { margin: 8px 0; }
+.panel ul { padding-left: 20px; }
+.panel button {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--text-title);
+  font: inherit;
+  cursor: pointer;
+}
+.panel button:disabled { opacity: .5; cursor: default; }
+.panel input:not([type="checkbox"]), .panel select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--text-title);
+  font: inherit;
+}
+.panel [role="alert"] { color: var(--brand); }
+.panel :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }

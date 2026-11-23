@@ -1,0 +1,8 @@
+{
+  "cashAccounts": [
+    {
+      "accountId": "acct-fold-test",
+      "openingBalance": 10000000
+    }
+  ]
+}

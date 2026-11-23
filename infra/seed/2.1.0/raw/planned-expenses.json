@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "sourceRecordId": "plan-insurance",
+      "dueDate": "2026-10-15",
+      "amount": 480000,
+      "title": "카페 화재보험 갱신",
+      "category": "보험료",
+      "status": "PLANNED"
+    }
+  ]
+}

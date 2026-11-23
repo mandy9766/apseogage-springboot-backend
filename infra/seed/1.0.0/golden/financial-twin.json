@@ -1,0 +1,1640 @@
+{
+  "storeId": 1,
+  "twinVersion": 1,
+  "asOfDate": "2026-08-31",
+  "baseDate": "2026-09-01",
+  "openingBalance": 18007900,
+  "minimumReserve": 5000000,
+  "cashAccountClosingBalances": {
+    "seed-acct-main": 15549700,
+    "seed-acct-reserve": 2458200
+  },
+  "loanOutstanding": 15697400,
+  "note": "현금과 부채는 상계하지 않는다 (BR-031). openingBalance 는 현금성 계좌 합계다.",
+  "entries": [
+    {
+      "date": "2026-09-01",
+      "amount": 586400,
+      "origin": "EXPECTED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-08-24"
+    },
+    {
+      "date": "2026-09-02",
+      "amount": 3646400,
+      "origin": "EXPECTED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-08-24"
+    },
+    {
+      "date": "2026-09-05",
+      "amount": 2696500,
+      "origin": "EXPECTED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-08-16"
+    },
+    {
+      "date": "2026-09-05",
+      "amount": -4112300,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-08-2"
+    },
+    {
+      "date": "2026-09-08",
+      "amount": 513100,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-08-31"
+    },
+    {
+      "date": "2026-09-09",
+      "amount": 3190700,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-08-31"
+    },
+    {
+      "date": "2026-09-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2026-09"
+    },
+    {
+      "date": "2026-09-15",
+      "amount": -480000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2026-09"
+    },
+    {
+      "date": "2026-09-15",
+      "amount": 519400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-09-07"
+    },
+    {
+      "date": "2026-09-16",
+      "amount": 3216500,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-09-07"
+    },
+    {
+      "date": "2026-09-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2026-09"
+    },
+    {
+      "date": "2026-09-20",
+      "amount": -3483600,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-09-1"
+    },
+    {
+      "date": "2026-09-20",
+      "amount": -1086600,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2026-09"
+    },
+    {
+      "date": "2026-09-20",
+      "amount": -63400,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2026-09"
+    },
+    {
+      "date": "2026-09-20",
+      "amount": 2281800,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-09-01"
+    },
+    {
+      "date": "2026-09-22",
+      "amount": 518000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-09-14"
+    },
+    {
+      "date": "2026-09-23",
+      "amount": 3201500,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-09-14"
+    },
+    {
+      "date": "2026-09-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2026-09"
+    },
+    {
+      "date": "2026-09-29",
+      "amount": 423500,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-09-21"
+    },
+    {
+      "date": "2026-09-30",
+      "amount": 14700,
+      "origin": "PLANNED",
+      "label": "예금이자",
+      "sourceRecordId": "tx-reserve-interest-2026-09"
+    },
+    {
+      "date": "2026-09-30",
+      "amount": 2633100,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-09-21"
+    },
+    {
+      "date": "2026-10-05",
+      "amount": -3236400,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-09-2"
+    },
+    {
+      "date": "2026-10-05",
+      "amount": 2120600,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-09-16"
+    },
+    {
+      "date": "2026-10-06",
+      "amount": 398800,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-09-28"
+    },
+    {
+      "date": "2026-10-07",
+      "amount": 2478700,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-09-28"
+    },
+    {
+      "date": "2026-10-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2026-10"
+    },
+    {
+      "date": "2026-10-13",
+      "amount": 494800,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-10-05"
+    },
+    {
+      "date": "2026-10-14",
+      "amount": 3061600,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-10-05"
+    },
+    {
+      "date": "2026-10-15",
+      "amount": -480000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2026-10"
+    },
+    {
+      "date": "2026-10-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2026-10"
+    },
+    {
+      "date": "2026-10-20",
+      "amount": -3019100,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-10-1"
+    },
+    {
+      "date": "2026-10-20",
+      "amount": -1090900,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2026-10"
+    },
+    {
+      "date": "2026-10-20",
+      "amount": -59100,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2026-10"
+    },
+    {
+      "date": "2026-10-20",
+      "amount": 493400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-10-12"
+    },
+    {
+      "date": "2026-10-20",
+      "amount": 1986100,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-10-01"
+    },
+    {
+      "date": "2026-10-21",
+      "amount": 3067900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-10-12"
+    },
+    {
+      "date": "2026-10-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2026-10"
+    },
+    {
+      "date": "2026-10-27",
+      "amount": 489700,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-10-19"
+    },
+    {
+      "date": "2026-10-28",
+      "amount": 3045400,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-10-19"
+    },
+    {
+      "date": "2026-11-03",
+      "amount": 495800,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-10-26"
+    },
+    {
+      "date": "2026-11-04",
+      "amount": 3082800,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-10-26"
+    },
+    {
+      "date": "2026-11-05",
+      "amount": -3742900,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-10-2"
+    },
+    {
+      "date": "2026-11-05",
+      "amount": 2458600,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-10-16"
+    },
+    {
+      "date": "2026-11-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2026-11"
+    },
+    {
+      "date": "2026-11-10",
+      "amount": 466200,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-11-02"
+    },
+    {
+      "date": "2026-11-11",
+      "amount": 2882700,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-11-02"
+    },
+    {
+      "date": "2026-11-15",
+      "amount": -480000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2026-11"
+    },
+    {
+      "date": "2026-11-17",
+      "amount": 466100,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-11-09"
+    },
+    {
+      "date": "2026-11-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2026-11"
+    },
+    {
+      "date": "2026-11-18",
+      "amount": 2897900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-11-09"
+    },
+    {
+      "date": "2026-11-20",
+      "amount": -18000000,
+      "origin": "PLANNED",
+      "label": "주방설비 일괄 교체 대금",
+      "sourceRecordId": "planned-2026-11-20"
+    },
+    {
+      "date": "2026-11-20",
+      "amount": -3238500,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-11-1"
+    },
+    {
+      "date": "2026-11-20",
+      "amount": -1095400,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2026-11"
+    },
+    {
+      "date": "2026-11-20",
+      "amount": -54600,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2026-11"
+    },
+    {
+      "date": "2026-11-20",
+      "amount": 2124100,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-11-01"
+    },
+    {
+      "date": "2026-11-24",
+      "amount": 461600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-11-16"
+    },
+    {
+      "date": "2026-11-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2026-11"
+    },
+    {
+      "date": "2026-11-25",
+      "amount": 2857500,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-11-16"
+    },
+    {
+      "date": "2026-12-01",
+      "amount": 468700,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-11-23"
+    },
+    {
+      "date": "2026-12-02",
+      "amount": 2914200,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-11-23"
+    },
+    {
+      "date": "2026-12-05",
+      "amount": -2945100,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-11-2"
+    },
+    {
+      "date": "2026-12-05",
+      "amount": 1930700,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-11-16"
+    },
+    {
+      "date": "2026-12-08",
+      "amount": 486000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-11-30"
+    },
+    {
+      "date": "2026-12-09",
+      "amount": 3021900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-11-30"
+    },
+    {
+      "date": "2026-12-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2026-12"
+    },
+    {
+      "date": "2026-12-15",
+      "amount": -770000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2026-12"
+    },
+    {
+      "date": "2026-12-15",
+      "amount": 486000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-12-07"
+    },
+    {
+      "date": "2026-12-16",
+      "amount": 3009000,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-12-07"
+    },
+    {
+      "date": "2026-12-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2026-12"
+    },
+    {
+      "date": "2026-12-20",
+      "amount": -3296000,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-12-1"
+    },
+    {
+      "date": "2026-12-20",
+      "amount": -1099800,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2026-12"
+    },
+    {
+      "date": "2026-12-20",
+      "amount": -50200,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2026-12"
+    },
+    {
+      "date": "2026-12-20",
+      "amount": 2158100,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-12-01"
+    },
+    {
+      "date": "2026-12-22",
+      "amount": 481100,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-12-14"
+    },
+    {
+      "date": "2026-12-23",
+      "amount": 2973900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-12-14"
+    },
+    {
+      "date": "2026-12-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2026-12"
+    },
+    {
+      "date": "2026-12-29",
+      "amount": 405500,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-12-21"
+    },
+    {
+      "date": "2026-12-30",
+      "amount": 2521900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-12-21"
+    },
+    {
+      "date": "2026-12-31",
+      "amount": -2800000,
+      "origin": "PLANNED",
+      "label": "부가가치세 예정 납부",
+      "sourceRecordId": "planned-2026-12-31"
+    },
+    {
+      "date": "2026-12-31",
+      "amount": 14800,
+      "origin": "PLANNED",
+      "label": "예금이자",
+      "sourceRecordId": "tx-reserve-interest-2026-12"
+    },
+    {
+      "date": "2027-01-05",
+      "amount": -3236700,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2026-12-2"
+    },
+    {
+      "date": "2027-01-05",
+      "amount": 375500,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2026-12-28"
+    },
+    {
+      "date": "2027-01-05",
+      "amount": 2120500,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2026-12-16"
+    },
+    {
+      "date": "2027-01-06",
+      "amount": 2334600,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2026-12-28"
+    },
+    {
+      "date": "2027-01-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-01"
+    },
+    {
+      "date": "2027-01-12",
+      "amount": 431000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-01-04"
+    },
+    {
+      "date": "2027-01-13",
+      "amount": 2665800,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-01-04"
+    },
+    {
+      "date": "2027-01-15",
+      "amount": -770000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-01"
+    },
+    {
+      "date": "2027-01-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-01"
+    },
+    {
+      "date": "2027-01-19",
+      "amount": 436400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-01-11"
+    },
+    {
+      "date": "2027-01-20",
+      "amount": -2750900,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-01-1"
+    },
+    {
+      "date": "2027-01-20",
+      "amount": -1104200,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-01"
+    },
+    {
+      "date": "2027-01-20",
+      "amount": -45800,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-01"
+    },
+    {
+      "date": "2027-01-20",
+      "amount": 1803900,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-01-01"
+    },
+    {
+      "date": "2027-01-20",
+      "amount": 2713600,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-01-11"
+    },
+    {
+      "date": "2027-01-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-01"
+    },
+    {
+      "date": "2027-01-26",
+      "amount": 436300,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-01-18"
+    },
+    {
+      "date": "2027-01-27",
+      "amount": 2702000,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-01-18"
+    },
+    {
+      "date": "2027-02-02",
+      "amount": 432000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-01-25"
+    },
+    {
+      "date": "2027-02-03",
+      "amount": 2686300,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-01-25"
+    },
+    {
+      "date": "2027-02-05",
+      "amount": -3282600,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-01-2"
+    },
+    {
+      "date": "2027-02-05",
+      "amount": 2152800,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-01-16"
+    },
+    {
+      "date": "2027-02-09",
+      "amount": 417400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-02-01"
+    },
+    {
+      "date": "2027-02-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-02"
+    },
+    {
+      "date": "2027-02-10",
+      "amount": 2594800,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-02-01"
+    },
+    {
+      "date": "2027-02-15",
+      "amount": -770000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-02"
+    },
+    {
+      "date": "2027-02-16",
+      "amount": 367000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-02-08"
+    },
+    {
+      "date": "2027-02-17",
+      "amount": 2282500,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-02-08"
+    },
+    {
+      "date": "2027-02-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-02"
+    },
+    {
+      "date": "2027-02-20",
+      "amount": -2486100,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-02-1"
+    },
+    {
+      "date": "2027-02-20",
+      "amount": -1108700,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-02"
+    },
+    {
+      "date": "2027-02-20",
+      "amount": -41300,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-02"
+    },
+    {
+      "date": "2027-02-20",
+      "amount": 1626200,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-02-01"
+    },
+    {
+      "date": "2027-02-23",
+      "amount": 422000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-02-15"
+    },
+    {
+      "date": "2027-02-24",
+      "amount": 2609800,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-02-15"
+    },
+    {
+      "date": "2027-02-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-02"
+    },
+    {
+      "date": "2027-03-02",
+      "amount": 419600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-02-22"
+    },
+    {
+      "date": "2027-03-03",
+      "amount": 2609000,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-02-22"
+    },
+    {
+      "date": "2027-03-05",
+      "amount": -2663100,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-02-2"
+    },
+    {
+      "date": "2027-03-05",
+      "amount": 1745700,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-02-16"
+    },
+    {
+      "date": "2027-03-09",
+      "amount": 464300,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-03-01"
+    },
+    {
+      "date": "2027-03-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-03"
+    },
+    {
+      "date": "2027-03-10",
+      "amount": 2887000,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-03-01"
+    },
+    {
+      "date": "2027-03-15",
+      "amount": -3000000,
+      "origin": "PLANNED",
+      "label": "임대차 갱신 보증금 증액",
+      "sourceRecordId": "planned-2027-03-15"
+    },
+    {
+      "date": "2027-03-15",
+      "amount": -480000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-03"
+    },
+    {
+      "date": "2027-03-16",
+      "amount": 470000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-03-08"
+    },
+    {
+      "date": "2027-03-17",
+      "amount": 2922300,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-03-08"
+    },
+    {
+      "date": "2027-03-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-03"
+    },
+    {
+      "date": "2027-03-20",
+      "amount": -2961200,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-03-1"
+    },
+    {
+      "date": "2027-03-20",
+      "amount": -1113200,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-03"
+    },
+    {
+      "date": "2027-03-20",
+      "amount": -36800,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-03"
+    },
+    {
+      "date": "2027-03-20",
+      "amount": 1937200,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-03-01"
+    },
+    {
+      "date": "2027-03-23",
+      "amount": 468700,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-03-15"
+    },
+    {
+      "date": "2027-03-24",
+      "amount": 2898100,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-03-15"
+    },
+    {
+      "date": "2027-03-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-03"
+    },
+    {
+      "date": "2027-03-30",
+      "amount": 465300,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-03-22"
+    },
+    {
+      "date": "2027-03-31",
+      "amount": 14900,
+      "origin": "PLANNED",
+      "label": "예금이자",
+      "sourceRecordId": "tx-reserve-interest-2027-03"
+    },
+    {
+      "date": "2027-03-31",
+      "amount": 2892900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-03-22"
+    },
+    {
+      "date": "2027-04-05",
+      "amount": -3384800,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-03-2"
+    },
+    {
+      "date": "2027-04-05",
+      "amount": 2219200,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-03-16"
+    },
+    {
+      "date": "2027-04-06",
+      "amount": 489500,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-03-29"
+    },
+    {
+      "date": "2027-04-07",
+      "amount": 3044100,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-03-29"
+    },
+    {
+      "date": "2027-04-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-04"
+    },
+    {
+      "date": "2027-04-13",
+      "amount": 495900,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-04-05"
+    },
+    {
+      "date": "2027-04-14",
+      "amount": 3070200,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-04-05"
+    },
+    {
+      "date": "2027-04-15",
+      "amount": -480000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-04"
+    },
+    {
+      "date": "2027-04-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-04"
+    },
+    {
+      "date": "2027-04-20",
+      "amount": -3359500,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-04-1"
+    },
+    {
+      "date": "2027-04-20",
+      "amount": -1117700,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-04"
+    },
+    {
+      "date": "2027-04-20",
+      "amount": -32300,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-04"
+    },
+    {
+      "date": "2027-04-20",
+      "amount": 495900,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-04-12"
+    },
+    {
+      "date": "2027-04-20",
+      "amount": 2209700,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-04-01"
+    },
+    {
+      "date": "2027-04-21",
+      "amount": 3082900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-04-12"
+    },
+    {
+      "date": "2027-04-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-04"
+    },
+    {
+      "date": "2027-04-27",
+      "amount": 490900,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-04-19"
+    },
+    {
+      "date": "2027-04-28",
+      "amount": 3052800,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-04-19"
+    },
+    {
+      "date": "2027-05-04",
+      "amount": 506700,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-04-26"
+    },
+    {
+      "date": "2027-05-05",
+      "amount": -3418600,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-04-2"
+    },
+    {
+      "date": "2027-05-05",
+      "amount": 2245400,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-04-16"
+    },
+    {
+      "date": "2027-05-05",
+      "amount": 3151400,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-04-26"
+    },
+    {
+      "date": "2027-05-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-05"
+    },
+    {
+      "date": "2027-05-11",
+      "amount": 458900,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-05-03"
+    },
+    {
+      "date": "2027-05-12",
+      "amount": 2833500,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-05-03"
+    },
+    {
+      "date": "2027-05-15",
+      "amount": -480000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-05"
+    },
+    {
+      "date": "2027-05-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-05"
+    },
+    {
+      "date": "2027-05-18",
+      "amount": 535400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-05-10"
+    },
+    {
+      "date": "2027-05-19",
+      "amount": 3329500,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-05-10"
+    },
+    {
+      "date": "2027-05-20",
+      "amount": -3474600,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-05-1"
+    },
+    {
+      "date": "2027-05-20",
+      "amount": -1122200,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-05"
+    },
+    {
+      "date": "2027-05-20",
+      "amount": -27800,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-05"
+    },
+    {
+      "date": "2027-05-20",
+      "amount": 2279900,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-05-01"
+    },
+    {
+      "date": "2027-05-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-05"
+    },
+    {
+      "date": "2027-05-25",
+      "amount": 530200,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-05-17"
+    },
+    {
+      "date": "2027-05-26",
+      "amount": 3282900,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-05-17"
+    },
+    {
+      "date": "2027-06-01",
+      "amount": 538500,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-05-24"
+    },
+    {
+      "date": "2027-06-02",
+      "amount": 3348300,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-05-24"
+    },
+    {
+      "date": "2027-06-05",
+      "amount": -3711600,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-05-2"
+    },
+    {
+      "date": "2027-06-05",
+      "amount": 2433600,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-05-16"
+    },
+    {
+      "date": "2027-06-08",
+      "amount": 573400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-05-31"
+    },
+    {
+      "date": "2027-06-09",
+      "amount": 3565300,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-05-31"
+    },
+    {
+      "date": "2027-06-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-06"
+    },
+    {
+      "date": "2027-06-15",
+      "amount": -860000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-06"
+    },
+    {
+      "date": "2027-06-15",
+      "amount": 570800,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-06-07"
+    },
+    {
+      "date": "2027-06-16",
+      "amount": 3535100,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-06-07"
+    },
+    {
+      "date": "2027-06-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-06"
+    },
+    {
+      "date": "2027-06-20",
+      "amount": -3862800,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-06-1"
+    },
+    {
+      "date": "2027-06-20",
+      "amount": -1126700,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-06"
+    },
+    {
+      "date": "2027-06-20",
+      "amount": -23300,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-06"
+    },
+    {
+      "date": "2027-06-20",
+      "amount": 2530200,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-06-01"
+    },
+    {
+      "date": "2027-06-22",
+      "amount": 567600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-06-14"
+    },
+    {
+      "date": "2027-06-23",
+      "amount": 3508100,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-06-14"
+    },
+    {
+      "date": "2027-06-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-06"
+    },
+    {
+      "date": "2027-06-29",
+      "amount": 574600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-06-21"
+    },
+    {
+      "date": "2027-06-30",
+      "amount": 15000,
+      "origin": "PLANNED",
+      "label": "예금이자",
+      "sourceRecordId": "tx-reserve-interest-2027-06"
+    },
+    {
+      "date": "2027-06-30",
+      "amount": 3572800,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-06-21"
+    },
+    {
+      "date": "2027-07-05",
+      "amount": -3874800,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-06-2"
+    },
+    {
+      "date": "2027-07-05",
+      "amount": 2539400,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-06-16"
+    },
+    {
+      "date": "2027-07-06",
+      "amount": 595400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-06-28"
+    },
+    {
+      "date": "2027-07-07",
+      "amount": 3701300,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-06-28"
+    },
+    {
+      "date": "2027-07-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-07"
+    },
+    {
+      "date": "2027-07-13",
+      "amount": 605600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-07-05"
+    },
+    {
+      "date": "2027-07-14",
+      "amount": 3750200,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-07-05"
+    },
+    {
+      "date": "2027-07-15",
+      "amount": -860000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-07"
+    },
+    {
+      "date": "2027-07-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-07"
+    },
+    {
+      "date": "2027-07-20",
+      "amount": -4129200,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-07-1"
+    },
+    {
+      "date": "2027-07-20",
+      "amount": -1131300,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-07"
+    },
+    {
+      "date": "2027-07-20",
+      "amount": -18700,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-07"
+    },
+    {
+      "date": "2027-07-20",
+      "amount": 602300,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-07-12"
+    },
+    {
+      "date": "2027-07-20",
+      "amount": 2715600,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-07-01"
+    },
+    {
+      "date": "2027-07-21",
+      "amount": 3744700,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-07-12"
+    },
+    {
+      "date": "2027-07-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-07"
+    },
+    {
+      "date": "2027-07-27",
+      "amount": 609600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-07-19"
+    },
+    {
+      "date": "2027-07-28",
+      "amount": 3790300,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-07-19"
+    },
+    {
+      "date": "2027-08-03",
+      "amount": 601100,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-07-26"
+    },
+    {
+      "date": "2027-08-04",
+      "amount": 3738100,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-07-26"
+    },
+    {
+      "date": "2027-08-05",
+      "amount": -4553900,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-07-2"
+    },
+    {
+      "date": "2027-08-05",
+      "amount": 2991200,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-07-16"
+    },
+    {
+      "date": "2027-08-10",
+      "amount": -6900000,
+      "origin": "PLANNED",
+      "label": "인건비 이체",
+      "sourceRecordId": "tx-payroll-2027-08"
+    },
+    {
+      "date": "2027-08-10",
+      "amount": 586400,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-08-02"
+    },
+    {
+      "date": "2027-08-11",
+      "amount": 3625700,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-08-02"
+    },
+    {
+      "date": "2027-08-15",
+      "amount": -860000,
+      "origin": "PLANNED",
+      "label": "공과금 자동이체",
+      "sourceRecordId": "tx-utility-2027-08"
+    },
+    {
+      "date": "2027-08-17",
+      "amount": 476600,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-08-09"
+    },
+    {
+      "date": "2027-08-18",
+      "amount": -420000,
+      "origin": "PLANNED",
+      "label": "고정비 자동이체",
+      "sourceRecordId": "tx-fixed-2027-08"
+    },
+    {
+      "date": "2027-08-18",
+      "amount": 2963200,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-08-09"
+    },
+    {
+      "date": "2027-08-20",
+      "amount": -3737900,
+      "origin": "PLANNED",
+      "label": "식자재 결제",
+      "sourceRecordId": "tx-material-2027-08-1"
+    },
+    {
+      "date": "2027-08-20",
+      "amount": -1135900,
+      "origin": "PLANNED",
+      "label": "대출원금 상환",
+      "sourceRecordId": "tx-loan-principal-2027-08"
+    },
+    {
+      "date": "2027-08-20",
+      "amount": -14100,
+      "origin": "PLANNED",
+      "label": "대출이자 상환",
+      "sourceRecordId": "tx-loan-interest-2027-08"
+    },
+    {
+      "date": "2027-08-20",
+      "amount": 2451100,
+      "origin": "PLANNED",
+      "label": "배달정산 입금",
+      "sourceRecordId": "tx-stl-delivery-2027-08-01"
+    },
+    {
+      "date": "2027-08-24",
+      "amount": 592000,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-08-16"
+    },
+    {
+      "date": "2027-08-25",
+      "amount": -2900000,
+      "origin": "PLANNED",
+      "label": "임대료 이체",
+      "sourceRecordId": "tx-rent-2027-08"
+    },
+    {
+      "date": "2027-08-25",
+      "amount": 3665200,
+      "origin": "PLANNED",
+      "label": "카드정산 입금",
+      "sourceRecordId": "tx-stl-card-2027-08-16"
+    },
+    {
+      "date": "2027-08-31",
+      "amount": 587700,
+      "origin": "PLANNED",
+      "label": "현금매출 입금",
+      "sourceRecordId": "tx-cash-2027-08-23"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# 통합 테스트용. DataSource 접속 정보는 Testcontainers 가 @ServiceConnection 으로 주입한다.
+# Hikari / JPA 설정은 application.yml 을 그대로 상속한다 — 운영과 같은 설정을 검증하기 위해서다.
+
+logging:
+  level:
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
+
+# 공통 DB/Flyway 통합 테스트는 JWT 키가 필요하지 않다.
+# JWT 설정 자체는 JwtConfigurationTest가 매 테스트마다 만든 임시 키로 검증한다.
+apseogage:
+  auth:
+    jwt:
+      enabled: false

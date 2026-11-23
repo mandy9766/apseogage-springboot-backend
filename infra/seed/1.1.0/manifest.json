@@ -1,0 +1,125 @@
+{
+  "seedVersion": "1.1.0",
+  "inputSchemaVersion": 1,
+  "generatorRuleVersion": "1.1.0",
+  "generatedBy": "infra/seed/tools/generate_seed_110.py",
+  "period": {
+    "start": "2025-09-01",
+    "end": "2026-08-31"
+  },
+  "timeZone": "Asia/Seoul",
+  "baseMonth": "2026-09",
+  "planningBaseDate": "2026-09-01",
+  "planningDailyEnd": "2026-09-30",
+  "planningMonthlyEnd": "2027-08-31",
+  "storeCode": "SEED-STORE-01",
+  "disclaimer": "전부 합성 데이터다. 실제 사업자·계좌·POS 이력이 아니고 실제 점포 성능도 아니다. adapterMode=MOCK 으로만 적재하며 REAL 이력과 섞지 않는다 (FR-DATA-021).",
+  "idempotencyKey": "businessId + dataSourceId + seedVersion + sourceType + sourceRecordId",
+  "requiredInputs": [
+    "calendar.json",
+    "raw/accounts.json",
+    "raw/bank-transactions.json",
+    "raw/planned-expenses.json",
+    "raw/pos-sales.json",
+    "raw/settlements.json"
+  ],
+  "files": [
+    {
+      "path": "calendar.json",
+      "scope": "INPUT",
+      "sha256": "981de0908d48b0124113c039f06989f89d57110ca38b0cedfba3d414177ef6fe",
+      "bytes": 1472
+    },
+    {
+      "path": "golden/baseline-result.json",
+      "scope": "GOLDEN",
+      "sha256": "004bd19f9a816c69eb3442e3266e345cf6b95aa91cf04c0d2c08862573e65f32",
+      "bytes": 9839
+    },
+    {
+      "path": "golden/calculation-notes.md",
+      "scope": "GOLDEN",
+      "sha256": "4b95e4f0282d021479be5a09a42083325bd7364570962d70fb1ba16c5dd899d8",
+      "bytes": 13407
+    },
+    {
+      "path": "golden/expected-metrics.json",
+      "scope": "GOLDEN",
+      "sha256": "a2a114a730d17821712bd1e552babdce3309d4007154715b87cfb771191dff5b",
+      "bytes": 5803
+    },
+    {
+      "path": "golden/financial-twin.json",
+      "scope": "GOLDEN",
+      "sha256": "039ad3d8b16c8213b4713377283fc6c17b115a5bcc4166f92eefde0f6bca8071",
+      "bytes": 41789
+    },
+    {
+      "path": "golden/hand-check.md",
+      "scope": "GOLDEN",
+      "sha256": "702fb01eb37eca9d2cfa8c11003d6bc2bde175e66c13bfa21a22ad84a282a877",
+      "bytes": 13826
+    },
+    {
+      "path": "golden/scenario-inputs.json",
+      "scope": "GOLDEN",
+      "sha256": "c07f27ed5d17cdd6f7ac3ee2e54d06524b08ea1a6969513e6f43ce87f72fdee2",
+      "bytes": 19412
+    },
+    {
+      "path": "golden/scenario-results.json",
+      "scope": "GOLDEN",
+      "sha256": "be49fdc04ce11fb7e50c4d5d5ebb1110405586573e77617953324ee5d98ee0d5",
+      "bytes": 11226
+    },
+    {
+      "path": "golden/transaction-review-hand-check.md",
+      "scope": "GOLDEN",
+      "sha256": "80d65822cc24fc4a633b3566f9d8be290bc42db0abd1719bb796749d38dc9450",
+      "bytes": 1825
+    },
+    {
+      "path": "golden/transaction-review.json",
+      "scope": "GOLDEN",
+      "sha256": "7831ddda949ed9a9abbebf204ea98049e5a08982257283611441f627c8cfe2dc",
+      "bytes": 1862
+    },
+    {
+      "path": "normalized/cash-flow-events.json",
+      "scope": "GOLDEN",
+      "sha256": "bb2d2153ed000964e99034ef3c33ff5e52a2286604ec8e2e42c20cad1c286908",
+      "bytes": 59936
+    },
+    {
+      "path": "raw/accounts.json",
+      "scope": "INPUT",
+      "sha256": "53a0965db982f422fbe4b68d8a0bb6d8c40587df523dda1a72b8a451f510b20b",
+      "bytes": 1183
+    },
+    {
+      "path": "raw/bank-transactions.json",
+      "scope": "INPUT",
+      "sha256": "bba16121c23cb965b20749c3e735c5d4c04f4710d6df8d130d5affa738c2103a",
+      "bytes": 77169
+    },
+    {
+      "path": "raw/planned-expenses.json",
+      "scope": "INPUT",
+      "sha256": "e166db104b87142cc6e9980d308f9e030fe08ceda084a13b54cdc2effaa8703e",
+      "bytes": 798
+    },
+    {
+      "path": "raw/pos-sales.json",
+      "scope": "INPUT",
+      "sha256": "452397df2e26140bb46c4e2e40078d4ddb3f11f2910491c7fefa90a87879bea4",
+      "bytes": 429304
+    },
+    {
+      "path": "raw/settlements.json",
+      "scope": "INPUT",
+      "sha256": "5809ce74a32dda1ea0e109bc194f6d11d22a747e618764c96eb40b0e82782640",
+      "bytes": 34827
+    }
+  ],
+  "derivedFrom": "1.0.0"
+}

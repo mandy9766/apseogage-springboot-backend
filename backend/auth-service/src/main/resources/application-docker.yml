@@ -1,0 +1,19 @@
+# 컨테이너 내부 실행용. 호스트명이 compose 서비스명이라는 점만 local 과 다르다.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/apseogage?currentSchema=core
+    username: auth_app
+    password: ${AUTH_DB_PASSWORD}
+
+  data:
+    redis:
+      # Lettuce 기본 command timeout 은 60초다. 권한 캐시는 모든 요청 경로에 있어
+      # 그만큼 기다리면 DB 커넥션까지 함께 묶인다 (redis-cache §5).
+      timeout: 1s
+      host: redis
+      port: 6379
+      # 운영 Redis 는 --requirepass 로 인증을 요구한다.
+      # 로컬 Redis 는 비밀번호가 없으므로 기본값을 빈 문자열로 둔다 —
+      # 값을 필수로 만들면 로컬이 깨지고, 빼면 운영이 NOAUTH 로 깨진다.
+      password: ${REDIS_PASSWORD:}

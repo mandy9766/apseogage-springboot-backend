@@ -1,0 +1,22 @@
+# EC2 운영.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info      # env / heapdump / beans 를 열지 않는다
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.ssafy.apseogage: INFO
+
+# 운영에서는 API 구조를 노출하지 않는다. Nginx 에서도 이중 차단한다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

@@ -1,0 +1,70 @@
+// 공통 설정은 루트 build.gradle 의 subprojects 블록에 있다.
+// 이 파일에는 이 모듈만의 의존성을 둔다.
+dependencies {
+	// API 문서. dev/local 에서만 노출하고 운영에서는 application-prod.yml 로 끈다.
+	// 2.x 는 Spring Boot 3 용이라 사용 금지. 3.0.3 이 Boot 4.0.x 대응 버전이다.
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
+
+	// DB — 이 모듈이 소유한 스키마(simulation)를 마이그레이션하고 매핑한다 (CLAUDE.md §6).
+	//
+	// 루트 subprojects 에 두지 않는 이유: gateway 는 스키마를 갖지 않으므로
+	// JPA 가 classpath 에 있으면 DataSource 를 찾다가 기동에 실패한다.
+	//
+	// Boot 4 는 autoconfiguration 을 기술별 모듈로 쪼갰다.
+	// flyway-core 만 넣으면 classpath 에는 있지만 자동 실행되지 않는다.
+	//
+	// 적용된 Migration 파일은 수정하지 않는다 (checksum 불일치 → 기동 실패).
+	// 정정은 새 버전(V2, V3...)으로 쌓는다.
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	runtimeOnly 'org.postgresql:postgresql'
+	runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+}
+
+// ── 12개월 Seed 픽스처 (INF-003) ─────────────────────────
+//
+// 정본은 `infra/seed/{version}/` 하나뿐이다. 저장소에 사본을 커밋하지 않고
+// 빌드가 classpath 의 `seed/` 로 복사한다. 두 벌을 커밋하면 한쪽만 고쳐진다.
+//
+// 복사본도 manifest.json 의 SHA-256 검증을 그대로 통과해야 한다 —
+// 검증은 SeedFixtureLoader 가 읽는 시점에 한다.
+//
+// 생성기(tools/)는 빌드 산출물이 아니므로 제외한다.
+tasks.named('processTestResources') {
+	from(rootProject.file('infra/seed')) {
+		into 'seed'
+		exclude 'tools/**'
+		exclude 'hand-check/**'
+	}
+}
+
+// QA-009 — SEED 백테스트(BacktestSeedDataset)는 운영 classpath 에서
+// `calendar.json`·`raw/accounts.json`·`normalized/cash-flow-events.json` 을 직접 읽는다
+// (Spec 2026-09-15-seed-backtest-execution §핵심설계 5 — FIN-I01 미구현이라 Twin 을 거치지 않는다).
+//
+// **주의 — 이 배치는 manifest 와 어긋나 있다(OQ-052 미결).**
+// manifest.json 은 `normalized/cash-flow-events.json` 을 `scope=GOLDEN`(기대 결과)으로 선언하고,
+// 생성기(tools/generate_seed.py)는 "INPUT 은 서비스 런타임이 읽는 입력, GOLDEN 은 기대 결과다"
+// 라고 못 박았다. financial-service 가 이 파일을 제외하는 진짜 이유는 "안 읽어서"가 아니라
+// **Financial 이 BR-001/002/003 으로 내린 판정의 정답지이기 때문**이다. 그것을 Simulation 이
+// 계약 없이 운영 입력으로 삼고 있고, Financial 쪽에서는 이 의존이 보이지 않는다.
+// scope 재분류는 INF-003 소유자 결정 사항이라 여기서 임의로 바꾸지 않는다 — 대신
+// BacktestSeedDataset 이 읽는 시점에 manifest SHA-256 을 직접 검증한다(INF-003 담보 유지).
+//
+// `golden/**`(기대 결과)는 제외한다 — 서비스가 읽지 않고, 골든을 고칠 때마다 운영 재배포를
+// 요구하지 않기 위해서다. 이 제외가 "테스트 오라클을 운영 코드가 볼 수 없다"도 보장한다.
+tasks.named('processResources') {
+	doFirst {
+		if (!rootProject.file('infra/seed/1.0.0/manifest.json').isFile()) {
+			throw new GradleException(
+					'infra/seed/1.0.0/manifest.json 이 없다. Docker 빌드라면 ' +
+					'Dockerfile 에 COPY infra/seed infra/seed 가 있는지 확인한다.')
+		}
+	}
+	from(rootProject.file('infra/seed')) {
+		into 'seed'
+		exclude 'tools/**'
+		exclude 'hand-check/**'
+		exclude '**/golden/**'
+	}
+}

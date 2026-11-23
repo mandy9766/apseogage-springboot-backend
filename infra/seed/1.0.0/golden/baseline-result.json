@@ -1,0 +1,387 @@
+{
+  "engineContract": {
+    "baseDate": "2026-09-01",
+    "dailyDays": 30,
+    "monthlyMonths": 12,
+    "note": "두 축을 같은 입력으로 따로 계산한다. 일단위 30일 뒤에 월단위 12개월을 이어 붙이지 않는다 — 그러면 13개월이 된다 (FR-SIM-003, FR-TWIN-007)."
+  },
+  "note": "Java Engine 출력을 복사하지 않았다. generate_seed.py 가 같은 규칙을 독립적으로 구현해 계산한 값이다 (FR-BT-003). 손검산은 calculation-notes.md.",
+  "daily": {
+    "periodStart": "2026-09-01",
+    "periodEnd": "2026-09-30",
+    "timeline": [
+      {
+        "date": "2026-09-01",
+        "granularity": "DAILY",
+        "openingBalance": 18007900,
+        "inflow": 586400,
+        "outflow": 0,
+        "closingBalance": 18594300
+      },
+      {
+        "date": "2026-09-02",
+        "granularity": "DAILY",
+        "openingBalance": 18594300,
+        "inflow": 3646400,
+        "outflow": 0,
+        "closingBalance": 22240700
+      },
+      {
+        "date": "2026-09-03",
+        "granularity": "DAILY",
+        "openingBalance": 22240700,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 22240700
+      },
+      {
+        "date": "2026-09-04",
+        "granularity": "DAILY",
+        "openingBalance": 22240700,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 22240700
+      },
+      {
+        "date": "2026-09-05",
+        "granularity": "DAILY",
+        "openingBalance": 22240700,
+        "inflow": 2696500,
+        "outflow": 4112300,
+        "closingBalance": 20824900
+      },
+      {
+        "date": "2026-09-06",
+        "granularity": "DAILY",
+        "openingBalance": 20824900,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 20824900
+      },
+      {
+        "date": "2026-09-07",
+        "granularity": "DAILY",
+        "openingBalance": 20824900,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 20824900
+      },
+      {
+        "date": "2026-09-08",
+        "granularity": "DAILY",
+        "openingBalance": 20824900,
+        "inflow": 513100,
+        "outflow": 0,
+        "closingBalance": 21338000
+      },
+      {
+        "date": "2026-09-09",
+        "granularity": "DAILY",
+        "openingBalance": 21338000,
+        "inflow": 3190700,
+        "outflow": 0,
+        "closingBalance": 24528700
+      },
+      {
+        "date": "2026-09-10",
+        "granularity": "DAILY",
+        "openingBalance": 24528700,
+        "inflow": 0,
+        "outflow": 6900000,
+        "closingBalance": 17628700
+      },
+      {
+        "date": "2026-09-11",
+        "granularity": "DAILY",
+        "openingBalance": 17628700,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 17628700
+      },
+      {
+        "date": "2026-09-12",
+        "granularity": "DAILY",
+        "openingBalance": 17628700,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 17628700
+      },
+      {
+        "date": "2026-09-13",
+        "granularity": "DAILY",
+        "openingBalance": 17628700,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 17628700
+      },
+      {
+        "date": "2026-09-14",
+        "granularity": "DAILY",
+        "openingBalance": 17628700,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 17628700
+      },
+      {
+        "date": "2026-09-15",
+        "granularity": "DAILY",
+        "openingBalance": 17628700,
+        "inflow": 519400,
+        "outflow": 480000,
+        "closingBalance": 17668100
+      },
+      {
+        "date": "2026-09-16",
+        "granularity": "DAILY",
+        "openingBalance": 17668100,
+        "inflow": 3216500,
+        "outflow": 0,
+        "closingBalance": 20884600
+      },
+      {
+        "date": "2026-09-17",
+        "granularity": "DAILY",
+        "openingBalance": 20884600,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 20884600
+      },
+      {
+        "date": "2026-09-18",
+        "granularity": "DAILY",
+        "openingBalance": 20884600,
+        "inflow": 0,
+        "outflow": 420000,
+        "closingBalance": 20464600
+      },
+      {
+        "date": "2026-09-19",
+        "granularity": "DAILY",
+        "openingBalance": 20464600,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 20464600
+      },
+      {
+        "date": "2026-09-20",
+        "granularity": "DAILY",
+        "openingBalance": 20464600,
+        "inflow": 2281800,
+        "outflow": 4633600,
+        "closingBalance": 18112800
+      },
+      {
+        "date": "2026-09-21",
+        "granularity": "DAILY",
+        "openingBalance": 18112800,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 18112800
+      },
+      {
+        "date": "2026-09-22",
+        "granularity": "DAILY",
+        "openingBalance": 18112800,
+        "inflow": 518000,
+        "outflow": 0,
+        "closingBalance": 18630800
+      },
+      {
+        "date": "2026-09-23",
+        "granularity": "DAILY",
+        "openingBalance": 18630800,
+        "inflow": 3201500,
+        "outflow": 0,
+        "closingBalance": 21832300
+      },
+      {
+        "date": "2026-09-24",
+        "granularity": "DAILY",
+        "openingBalance": 21832300,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 21832300
+      },
+      {
+        "date": "2026-09-25",
+        "granularity": "DAILY",
+        "openingBalance": 21832300,
+        "inflow": 0,
+        "outflow": 2900000,
+        "closingBalance": 18932300
+      },
+      {
+        "date": "2026-09-26",
+        "granularity": "DAILY",
+        "openingBalance": 18932300,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 18932300
+      },
+      {
+        "date": "2026-09-27",
+        "granularity": "DAILY",
+        "openingBalance": 18932300,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 18932300
+      },
+      {
+        "date": "2026-09-28",
+        "granularity": "DAILY",
+        "openingBalance": 18932300,
+        "inflow": 0,
+        "outflow": 0,
+        "closingBalance": 18932300
+      },
+      {
+        "date": "2026-09-29",
+        "granularity": "DAILY",
+        "openingBalance": 18932300,
+        "inflow": 423500,
+        "outflow": 0,
+        "closingBalance": 19355800
+      },
+      {
+        "date": "2026-09-30",
+        "granularity": "DAILY",
+        "openingBalance": 19355800,
+        "inflow": 2647800,
+        "outflow": 0,
+        "closingBalance": 22003600
+      }
+    ],
+    "lowestPoint": {
+      "date": "2026-09-10",
+      "closingBalance": 17628700
+    },
+    "safetyMargin": {
+      "amount": 12628700,
+      "lowestBalance": 17628700,
+      "lowestBalanceOn": "2026-09-10"
+    },
+    "cashGap": null,
+    "reserveBreach": null
+  },
+  "monthly": {
+    "periodStart": "2026-09-01",
+    "periodEnd": "2027-08-31",
+    "timeline": [
+      {
+        "date": "2026-09-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 18007900,
+        "inflow": 23441600,
+        "outflow": 19445900,
+        "closingBalance": 22003600
+      },
+      {
+        "date": "2026-10-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 22003600,
+        "inflow": 17637000,
+        "outflow": 18105500,
+        "closingBalance": 21535100
+      },
+      {
+        "date": "2026-11-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 21535100,
+        "inflow": 18193300,
+        "outflow": 36831400,
+        "closingBalance": 2897000
+      },
+      {
+        "date": "2026-12-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 2897000,
+        "inflow": 20871800,
+        "outflow": 21181100,
+        "closingBalance": 2587700
+      },
+      {
+        "date": "2027-01-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 2587700,
+        "inflow": 16019600,
+        "outflow": 18127600,
+        "closingBalance": 479700
+      },
+      {
+        "date": "2027-02-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 479700,
+        "inflow": 15590800,
+        "outflow": 17908700,
+        "closingBalance": -1838200
+      },
+      {
+        "date": "2027-03-01",
+        "granularity": "MONTHLY",
+        "openingBalance": -1838200,
+        "inflow": 20195000,
+        "outflow": 20474300,
+        "closingBalance": -2117500
+      },
+      {
+        "date": "2027-04-01",
+        "granularity": "MONTHLY",
+        "openingBalance": -2117500,
+        "inflow": 18651100,
+        "outflow": 18594300,
+        "closingBalance": -2060700
+      },
+      {
+        "date": "2027-05-01",
+        "granularity": "MONTHLY",
+        "openingBalance": -2060700,
+        "inflow": 19153800,
+        "outflow": 18743200,
+        "closingBalance": -1650100
+      },
+      {
+        "date": "2027-06-01",
+        "granularity": "MONTHLY",
+        "openingBalance": -1650100,
+        "inflow": 25333300,
+        "outflow": 19804400,
+        "closingBalance": 3878800
+      },
+      {
+        "date": "2027-07-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 3878800,
+        "inflow": 22654400,
+        "outflow": 20234000,
+        "closingBalance": 6299200
+      },
+      {
+        "date": "2027-08-01",
+        "granularity": "MONTHLY",
+        "openingBalance": 6299200,
+        "inflow": 22278300,
+        "outflow": 20521800,
+        "closingBalance": 8055700
+      }
+    ],
+    "lowestPoint": {
+      "date": "2027-03-01",
+      "closingBalance": -2117500
+    },
+    "safetyMargin": {
+      "amount": -7117500,
+      "lowestBalance": -2117500,
+      "lowestBalanceOn": "2027-03-01"
+    },
+    "cashGap": {
+      "firstOccurredOn": "2027-02-01",
+      "maximumShortfall": 2117500,
+      "recoveredOn": "2027-06-01"
+    },
+    "reserveBreach": {
+      "firstOccurredOn": "2026-11-01",
+      "minimumReserve": 5000000,
+      "recoveredOn": "2027-07-01"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# 통합 테스트용. DataSource 접속 정보는 Testcontainers 가 @ServiceConnection 으로 주입한다.
+# Hikari / JPA 설정은 application.yml 을 그대로 상속한다 — 운영과 같은 설정을 검증하기 위해서다.
+
+logging:
+  level:
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
+
+apseogage:
+  # Kafka 를 띄우지 않는 테스트에서 리스너·스케줄러가 붙으면
+  # 연결 실패 로그가 계속 나고 테스트가 느려진다.
+  # 필요한 테스트는 @SpringBootTest(properties = ...) 로 켠다.
+  kafka:
+    consumer:
+      enabled: false
+  outbox:
+    scheduler:
+      enabled: false
+  job:
+    lease-recovery:
+      # 복구 스케줄러가 임의 시점에 돌면 lease 검증이 흔들린다. 테스트는 recoverExpired() 를 직접 부른다.
+      enabled: false
+    dispatch-sweep:
+      # 같은 이유. 테스트는 dispatch()/dispatchNextFor() 를 직접 부른다.
+      enabled: false
+    # 호출 스레드에서 즉시 실행 — "언제 끝나는지" 를 기다리지 않고 결과를 단언한다.
+    executor: direct
+    # lease 만료·Timeout 검증을 실제 시간으로 기다리지 않게 짧게 준다. 운영값은 application.yml.
+    heartbeat-interval: 200ms
+    lease-duration: 1s
+    simulation-timeout: 5s
+    optimization-timeout: 5s
+    # 마감(5s)보다 짧아야 한다 — 운영 기본값 10s 를 그대로 쓰면 탐색 예산이 음수가 되어
+    # 컨텍스트 로딩이 실패한다. 테스트는 마감 자체가 짧으므로 유예도 함께 줄인다.
+    optimization-persistence-margin: 1s
+    backtest-timeout: 5s
+  financial:
+    # 테스트는 TwinSnapshotPort 스텁을 쓴다. 실제로 붙는 주소가 아니다.
+    #
+    # 값이 비어 있지 않으므로 StoreFinancialReadTool 빈도 등록된다 (FIN-I02).
+    # .invalid TLD 는 절대 해석되지 않아 실제 호출은 즉시 실패한다 — 통합 테스트가
+    # 그 Tool 을 실행하면 FAILED 결과가 된다. 그 Tool 의 동작은
+    # StoreFinancialReadToolTest 가 내장 HttpServer 로 덮는다.
+    base-url: http://financial-stub.invalid
+  notification:
+    # financial 과 같은 이유다. 값이 있어야 AlertReadTool(ALERT_READ) 빈이 등록되어 Allowlist 의
+    # 모든 Tool 에 구현체가 붙는다. 실제 호출 동작은 AlertReadToolTest 가 내장 HttpServer 로 덮는다.
+    base-url: http://notification-stub.invalid

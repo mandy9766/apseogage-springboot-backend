@@ -1,0 +1,26 @@
+{
+  "periodStart": "2024-09-01",
+  "periodEnd": "2026-08-31",
+  "cards": [
+    {
+      "cardRef": "materials",
+      "issuerCode": "999",
+      "issuerName": "합성 재료카드",
+      "name": "가온카페 재료·포장재",
+      "numberMasked": "****-****-****-2101",
+      "productId": "cafe-materials-210",
+      "withdrawalAccountRef": "cafe-operating",
+      "withdrawalWeekday": 4
+    },
+    {
+      "cardRef": "operations",
+      "issuerCode": "998",
+      "issuerName": "합성 운영카드",
+      "name": "가온카페 운영·장비",
+      "numberMasked": "****-****-****-2102",
+      "productId": "cafe-operations-210",
+      "withdrawalAccountRef": "cafe-operating",
+      "withdrawalWeekday": 1
+    }
+  ]
+}

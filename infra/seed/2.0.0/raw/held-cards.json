@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "cardRef": "materials",
+      "issuerCode": "999",
+      "issuerName": "합성 재료카드",
+      "name": "앞서카페 재료·포장재",
+      "numberMasked": "****-****-****-2001",
+      "productId": "cafe-materials",
+      "withdrawalAccountRef": "cafe-operating",
+      "withdrawalWeekday": 3
+    },
+    {
+      "cardRef": "operations",
+      "issuerCode": "998",
+      "issuerName": "합성 운영카드",
+      "name": "앞서카페 운영·장비",
+      "numberMasked": "****-****-****-2002",
+      "productId": "cafe-operations",
+      "withdrawalAccountRef": "cafe-operating",
+      "withdrawalWeekday": 5
+    }
+  ]
+}

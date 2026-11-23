@@ -1,0 +1,2088 @@
+{
+  "period": {
+    "start": "2025-09-01",
+    "end": "2026-08-31"
+  },
+  "note": "OBSERVED 는 계좌에서 실제로 일어난 입출금, EXPECTED 는 정산 예정, PLANNED 는 사용자가 등록한 예정 지출이다 (BR-002).",
+  "events": [
+    {
+      "date": "2025-09-09",
+      "amount": 521200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-09-01",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-09-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2025-09",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2025-09-10",
+      "amount": 3241100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-09-01",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-09-15",
+      "amount": -480000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2025-09",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2025-09-16",
+      "amount": 518300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-09-08",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-09-17",
+      "amount": 3223000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-09-08",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-09-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2025-09",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2025-09-20",
+      "amount": -114800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2025-09",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2025-09-20",
+      "amount": -1035200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2025-09",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2025-09-20",
+      "amount": -3089300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-09-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-09-20",
+      "amount": 2156100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-09-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-09-23",
+      "amount": 524500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-09-15",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-09-24",
+      "amount": 3244900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-09-15",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-09-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2025-09",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2025-09-30",
+      "amount": 513100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-09-22",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-09-30",
+      "amount": 14400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-reserve-interest-2025-09",
+      "accountId": "seed-acct-reserve",
+      "description": "예금이자"
+    },
+    {
+      "date": "2025-10-01",
+      "amount": 3190700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-09-22",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-10-05",
+      "amount": -3293600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-09-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-10-05",
+      "amount": 2303200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-09-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-10-07",
+      "amount": 498600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-09-29",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-10-08",
+      "amount": 3100000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-09-29",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-10-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2025-10",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2025-10-14",
+      "amount": 427600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-10-06",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-10-15",
+      "amount": 2645500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-10-06",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-10-15",
+      "amount": -480000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2025-10",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2025-10-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2025-10",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2025-10-20",
+      "amount": -110600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2025-10",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2025-10-20",
+      "amount": -1039400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2025-10",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2025-10-20",
+      "amount": -2944300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-10-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-10-20",
+      "amount": 2057100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-10-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-10-21",
+      "amount": 499600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-10-13",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-10-22",
+      "amount": 3088400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-10-13",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-10-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2025-10",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2025-10-28",
+      "amount": 488800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-10-20",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-10-29",
+      "amount": 3038700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-10-20",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-11-04",
+      "amount": 484400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-10-27",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-11-05",
+      "amount": -3415800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-10-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-11-05",
+      "amount": 3011100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-10-27",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-11-05",
+      "amount": 2388500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-10-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-11-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2025-11",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2025-11-11",
+      "amount": 464900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-11-03",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-11-12",
+      "amount": 2874700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-11-03",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-11-14",
+      "amount": -3200000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-oneoff-2025-11-14",
+      "accountId": "seed-acct-main",
+      "description": "주방설비 구매"
+    },
+    {
+      "date": "2025-11-15",
+      "amount": -480000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2025-11",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2025-11-18",
+      "amount": 463800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-11-10",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-11-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2025-11",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2025-11-19",
+      "amount": 2883600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-11-10",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-11-20",
+      "amount": -106400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2025-11",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2025-11-20",
+      "amount": -1043600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2025-11",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2025-11-20",
+      "amount": -3043100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-11-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-11-20",
+      "amount": 2129500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-11-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-11-25",
+      "amount": 460300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-11-17",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-11-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2025-11",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2025-11-26",
+      "amount": 2850800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-11-17",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-12-02",
+      "amount": 466200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-11-24",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-12-03",
+      "amount": 2898500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-11-24",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-12-05",
+      "amount": -3007400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-11-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-12-05",
+      "amount": 2103500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-11-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-12-09",
+      "amount": 484800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-12-01",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2025-12",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": 3014400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-12-01",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-12-15",
+      "amount": -770000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2025-12",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2025-12-16",
+      "amount": 483600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-12-08",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-12-17",
+      "amount": 3006400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-12-08",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-12-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2025-12",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2025-12-20",
+      "amount": -102200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2025-12",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2025-12-20",
+      "amount": -1047800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2025-12",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2025-12-20",
+      "amount": -2877200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-12-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2025-12-20",
+      "amount": 2007500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-12-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2025-12-23",
+      "amount": 479900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-12-15",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-12-24",
+      "amount": 2968700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-12-15",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2025-12-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2025-12",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2025-12-30",
+      "amount": 415700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-12-22",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2025-12-31",
+      "amount": 14500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-reserve-interest-2025-12",
+      "accountId": "seed-acct-reserve",
+      "description": "예금이자"
+    },
+    {
+      "date": "2025-12-31",
+      "amount": 2584500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-12-22",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-01-05",
+      "amount": -3047400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2025-12-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-01-05",
+      "amount": 2130300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2025-12-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-01-06",
+      "amount": 381100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2025-12-29",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-01-07",
+      "amount": 2369600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2025-12-29",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-01-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-01",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-01-13",
+      "amount": 430100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-01-05",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-01-14",
+      "amount": 2662200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-01-05",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-01-15",
+      "amount": -770000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-01",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-01-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-01",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 435300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-01-12",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": -97900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-01",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": -1052100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-01",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": -2578900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-01-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 1809500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-01-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-01-21",
+      "amount": 2706800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-01-12",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-01-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-01",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-01-27",
+      "amount": 434200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-01-19",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-01-28",
+      "amount": 2699600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-01-19",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-02-03",
+      "amount": 424100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-01-26",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-02-04",
+      "amount": 2636800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-01-26",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-02-05",
+      "amount": -3056700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-01-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-02-05",
+      "amount": 2141600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-01-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-02-10",
+      "amount": 416400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-02-02",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-02-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-02",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-02-11",
+      "amount": 2573200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-02-02",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-02-15",
+      "amount": -770000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-02",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-02-17",
+      "amount": 421600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-02-09",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-02-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-02",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-02-18",
+      "amount": 2621100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-02-09",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-02-20",
+      "amount": -93700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-02",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-02-20",
+      "amount": -1056300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-02",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-02-20",
+      "amount": -2718100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-02-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-02-20",
+      "amount": 1902000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-02-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-02-24",
+      "amount": 307400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-02-16",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-02-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-02",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-02-25",
+      "amount": 1899500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-02-16",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-03-03",
+      "amount": 430900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-02-23",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-03-04",
+      "amount": 2678700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-02-23",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-03-05",
+      "amount": -1922400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-02-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-03-05",
+      "amount": 1343900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-02-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-03-10",
+      "amount": 471600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-03-02",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-03-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-03",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-03-15",
+      "amount": 2915000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-03-02",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-03-15",
+      "amount": -480000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-03",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-03-17",
+      "amount": 469000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-03-09",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-03-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-03",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-03-18",
+      "amount": 2915900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-03-09",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-03-20",
+      "amount": -89400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-03",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-03-20",
+      "amount": -1060600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-03",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-03-20",
+      "amount": -3058000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-03-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-03-20",
+      "amount": 2139700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-03-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-03-24",
+      "amount": 474700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-03-16",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-03-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-03",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-03-25",
+      "amount": 2937800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-03-16",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-03-31",
+      "amount": 464300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-03-23",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-03-31",
+      "amount": 14600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-reserve-interest-2026-03",
+      "accountId": "seed-acct-reserve",
+      "description": "예금이자"
+    },
+    {
+      "date": "2026-04-01",
+      "amount": 2887000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-03-23",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-04-05",
+      "amount": -2981000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-03-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-04-05",
+      "amount": 2084900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-03-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-04-07",
+      "amount": 488700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-03-30",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-04-08",
+      "amount": 3038500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-03-30",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-04-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-04",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-04-14",
+      "amount": 494800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-04-06",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-04-15",
+      "amount": 3063300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-04-06",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-04-15",
+      "amount": -480000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-04",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-04-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-04",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-04-20",
+      "amount": -85100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-04",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-04-20",
+      "amount": -1064900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-04",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-04-20",
+      "amount": -3337900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-04-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-04-20",
+      "amount": 2186000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-04-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-04-21",
+      "amount": 493400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-04-13",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-04-22",
+      "amount": 3050900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-04-13",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-04-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-04",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-04-28",
+      "amount": 489700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-04-20",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-04-29",
+      "amount": 3045400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-04-20",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-05-05",
+      "amount": 514200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-04-27",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-05-05",
+      "amount": -3357400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-04-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-05-05",
+      "amount": 2200100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-04-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-05-06",
+      "amount": 3197000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-04-27",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-05-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-05",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-05-12",
+      "amount": 460000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-05-04",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-05-13",
+      "amount": 2842900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-05-04",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-05-15",
+      "amount": -480000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-05",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-05-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-05",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-05-19",
+      "amount": 532800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-05-11",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-05-20",
+      "amount": -80800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-05",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-05-20",
+      "amount": -1069200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-05",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-05-20",
+      "amount": -3433200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-05-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-05-20",
+      "amount": 3313100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-05-11",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-05-20",
+      "amount": 2252200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-05-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-05-22",
+      "amount": -2450000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-oneoff-2026-05-22",
+      "accountId": "seed-acct-main",
+      "description": "인테리어 보수"
+    },
+    {
+      "date": "2026-05-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-05",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-05-26",
+      "amount": 528900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-05-18",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-05-27",
+      "amount": 3275200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-05-18",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-06-02",
+      "amount": 535600,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-05-25",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-06-03",
+      "amount": 3330400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-05-25",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": -4031400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-05-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": 2643700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-05-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-06-09",
+      "amount": 570300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-06-01",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-06-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-06",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-06-10",
+      "amount": 3546100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-06-01",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-06-15",
+      "amount": -860000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-06",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-06-16",
+      "amount": 570100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-06-08",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-06-17",
+      "amount": 3545400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-06-08",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-06",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-06-20",
+      "amount": -76500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-06",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-06-20",
+      "amount": -1073500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-06",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-06-20",
+      "amount": -3615100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-06-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-06-20",
+      "amount": 2365400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-06-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-06-23",
+      "amount": 564500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-06-15",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 3491400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-06-15",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-06",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 573400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-06-22",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 14700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-reserve-interest-2026-06",
+      "accountId": "seed-acct-reserve",
+      "description": "예금이자"
+    },
+    {
+      "date": "2026-07-01",
+      "amount": 3565300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-06-22",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": -3857000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-06-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 2528700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-06-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-07-07",
+      "amount": 598400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-06-29",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-07-08",
+      "amount": 3721200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-06-29",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-07-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-07",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-07-14",
+      "amount": 604900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-07-06",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-07-15",
+      "amount": 3745900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-07-06",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-07-15",
+      "amount": -860000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-07",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-07-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-07",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-07-20",
+      "amount": -72200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-07",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-07-20",
+      "amount": -1077800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-07",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-07-20",
+      "amount": -4099200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-07-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-07-20",
+      "amount": 2684900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-07-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-07-21",
+      "amount": 599100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-07-13",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-07-22",
+      "amount": 3704100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-07-13",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-07-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-07",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-07-28",
+      "amount": 608400,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-07-20",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-07-29",
+      "amount": 3782300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-07-20",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-08-04",
+      "amount": 603300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-07-27",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-08-05",
+      "amount": -4431300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-07-2",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-08-05",
+      "amount": 3750800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-07-27",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-08-05",
+      "amount": 2904300,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-07-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-08-10",
+      "amount": -6900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-payroll-2026-08",
+      "accountId": "seed-acct-main",
+      "description": "인건비 이체"
+    },
+    {
+      "date": "2026-08-11",
+      "amount": 595700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-08-03",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-08-12",
+      "amount": 3682500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-08-03",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-08-15",
+      "amount": -860000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-utility-2026-08",
+      "accountId": "seed-acct-main",
+      "description": "공과금 자동이체"
+    },
+    {
+      "date": "2026-08-18",
+      "amount": 468800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-08-10",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-08-18",
+      "amount": -420000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-fixed-2026-08",
+      "accountId": "seed-acct-main",
+      "description": "고정비 자동이체"
+    },
+    {
+      "date": "2026-08-19",
+      "amount": 2915700,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-08-10",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-08-20",
+      "amount": -67800,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-interest-2026-08",
+      "accountId": "seed-acct-main",
+      "description": "대출이자 상환"
+    },
+    {
+      "date": "2026-08-20",
+      "amount": -1082200,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-loan-principal-2026-08",
+      "accountId": "seed-acct-main",
+      "description": "대출원금 상환"
+    },
+    {
+      "date": "2026-08-20",
+      "amount": -3767100,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-material-2026-08-1",
+      "accountId": "seed-acct-main",
+      "description": "식자재 결제"
+    },
+    {
+      "date": "2026-08-20",
+      "amount": 2470900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-delivery-2026-08-01",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금"
+    },
+    {
+      "date": "2026-08-25",
+      "amount": 599500,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-cash-2026-08-17",
+      "accountId": "seed-acct-main",
+      "description": "현금매출 입금"
+    },
+    {
+      "date": "2026-08-25",
+      "amount": -2900000,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-rent-2026-08",
+      "accountId": "seed-acct-main",
+      "description": "임대료 이체"
+    },
+    {
+      "date": "2026-08-26",
+      "amount": 3712900,
+      "status": "OBSERVED",
+      "source": "BANK_TRANSACTION",
+      "sourceRecordId": "tx-stl-card-2026-08-17",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금"
+    },
+    {
+      "date": "2026-09-02",
+      "amount": 3646400,
+      "status": "EXPECTED",
+      "source": "SETTLEMENT",
+      "sourceRecordId": "stl-card-2026-08-24",
+      "accountId": "seed-acct-main",
+      "description": "카드정산 입금 예정"
+    },
+    {
+      "date": "2026-09-05",
+      "amount": 2696500,
+      "status": "EXPECTED",
+      "source": "SETTLEMENT",
+      "sourceRecordId": "stl-delivery-2026-08-16",
+      "accountId": "seed-acct-main",
+      "description": "배달정산 입금 예정"
+    },
+    {
+      "date": "2026-11-20",
+      "amount": -18000000,
+      "status": "PLANNED",
+      "source": "PLANNED_EXPENSE",
+      "sourceRecordId": "planned-2026-11-20",
+      "accountId": "seed-acct-main",
+      "description": "주방설비 일괄 교체 대금"
+    },
+    {
+      "date": "2026-12-31",
+      "amount": -2800000,
+      "status": "PLANNED",
+      "source": "PLANNED_EXPENSE",
+      "sourceRecordId": "planned-2026-12-31",
+      "accountId": "seed-acct-main",
+      "description": "부가가치세 예정 납부"
+    },
+    {
+      "date": "2027-03-15",
+      "amount": -3000000,
+      "status": "PLANNED",
+      "source": "PLANNED_EXPENSE",
+      "sourceRecordId": "planned-2027-03-15",
+      "accountId": "seed-acct-main",
+      "description": "임대차 갱신 보증금 증액"
+    }
+  ]
+}

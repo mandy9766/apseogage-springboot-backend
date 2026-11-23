@@ -1,0 +1,123 @@
+# ── 로그 추적 (S15P21A308-341) ──────────────────────────────
+#
+# RequestIdFilter 가 MDC 에 requestId 를 넣지만, 그것만으로는 로그에 나오지 않는다.
+# Spring Boot 기본 콘솔 패턴은 MDC 를 출력하지 않고, micrometer-tracing 이 없어
+# correlation 패턴도 비어 있다. 이 설정이 없으면 로그에서 요청을 특정할 수 없다.
+#
+# 5개 서비스에 모두 넣는다. requestId 는 Gateway -> 도메인 서비스로 전파되는
+# 추적 축이라 한 곳만 빠지면 그 구간에서 끊긴다.
+#
+# correlation 을 쓰는 이유: Boot 가 기본 패턴 안의 정해진 자리에 끼워 넣으므로
+# 전체 패턴을 복사해 유지보수할 필요가 없다. Boot 가 패턴을 바꿔도 따라간다.
+#
+# 값이 없을 때 빈 문자열이 아니라 `-` 를 찍는다. 빈 칸이면 "필터를 안 탄 로그"와
+# "ID 가 비어 있는 로그"를 구분할 수 없다.
+#
+# 실제 출력 여부는 simulation-service 의 RequestIdLoggingTest 가 표준 출력을
+# 가로채 확인한다 — 설정값만 단언하면 Boot 가 그것을 쓰는지 알 수 없다.
+logging:
+  pattern:
+    correlation: "[${spring.application.name:-},%X{requestId:--}] "
+
+spring:
+  application:
+    name: notification-service
+  jackson:
+    time-zone: Asia/Seoul
+    default-property-inclusion: non_null
+
+  # DataSource 접속 정보(url/username/password)는 프로파일별 파일에만 둔다.
+  # 여기에는 환경이 달라져도 같아야 하는 값만 둔다 — 그래야 테스트가 운영과 같은 설정을 검증한다.
+  datasource:
+    hikari:
+      pool-name: notification-service-pool
+      # 배포 단위 6개 x 8 = 48 (Simulation Server B 를 켜면 7개 x 8 = 56).
+      # 스키마 소유 서비스는 4개지만 Financial(api/batch) 과 Simulation(A/B) 은
+      # 배포 단위가 2개씩이라 같은 계정으로 풀도 2개가 뜬다.
+      # PostgreSQL max_connections=100 (기본값) 대비 여유를 남긴다.
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-timeout: 10000
+
+  kafka:
+    consumer:
+      # Consumer Group 명명: {service}-{purpose}-{live|replay}
+      group-id: notification-alert-live
+      auto-offset-reset: earliest
+      # 수동 커밋. 자동 커밋은 "처리 전에 커밋" 이 되어 장애 시 이벤트를 잃는다.
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+
+  flyway:
+    # 이 서비스는 자기 Schema 만 마이그레이션한다 (CLAUDE.md 6 Data Ownership).
+    schemas: notification
+    default-schema: notification
+    # 4개 서비스가 같은 DB 를 쓴다. 히스토리 테이블을 공유하면
+    # 각자 V1 을 올릴 때 버전 번호가 충돌한다. 서비스별로 분리한다.
+    table: flyway_schema_history_notification
+    # 스키마는 infra/postgres/init/02-schema.sql 이 미리 만든다.
+    # Flyway 가 만들게 두면 소유자·권한이 우리가 정한 것과 달라진다.
+    create-schemas: false
+    baseline-on-migrate: false
+    # 적용된 Migration 을 고치면 여기서 걸린다. 끄지 않는다.
+    validate-on-migrate: true
+
+  jpa:
+    # 영속성 컨텍스트를 요청 끝까지 열어두지 않는다.
+    # 열어두면 Presentation 계층에서 Lazy 로딩이 일어나 N+1 과 커넥션 점유가 숨는다.
+    open-in-view: false
+    hibernate:
+      # Schema 는 Flyway 가 만든다. Hibernate 가 손대지 못하게 한다.
+      #
+      # validate 는 스키마를 **만들거나 고치지 않는다.** 기동 시 엔티티와 실제 테이블이
+      # 맞는지 대조만 하고, 어긋나면 기동을 거부한다. 소유자는 여전히 Flyway 다.
+      #
+      # none 이 아니라 validate 인 이유:
+      # 롤백으로 "스키마가 앞선" 상태가 되면(예: 배포 N 이 DROP COLUMN 후 N-1 로 롤백)
+      # none 은 그것을 감지하지 못한다. Flyway 도 미래 버전을 경고로만 처리하고,
+      # Health 는 SELECT 1 이라 엔티티 쿼리를 하지 않는다.
+      # 그러면 deploy.sh 가 "롤백 성공" 을 보고하는데 실제로는 깨져 있다 (2026-09-01 실측).
+      #
+      # 이 프로젝트는 금액을 계산한다. 조용히 틀린 값을 내는 것보다
+      # 명확히 기동에 실패해서 사람이 개입하는 편이 낫다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # 이 서비스는 자기 Schema 만 본다 (CLAUDE.md 6 Data Ownership).
+        default_schema: notification
+        jdbc:
+          time_zone: Asia/Seoul
+
+server:
+  port: ${NOTIFICATION_PORT:8083}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Phase 2 에서 추가할 것 (지금 넣으면 인프라가 없어 기동 실패한다)
+#   spring.datasource.*  / spring.data.redis.*  / spring.kafka.*
+
+# API 문서 — 기본은 켜두고 운영 프로파일에서 끈다
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  # 이 서비스는 외부 진입점이 아니다. 가진 API 는 서비스 간 전용인 /internal/** 뿐이므로
+  # 그것을 명세에 담는다.
+  #
+  # gateway-api 는 반대로 /api/** 만 담는다 — 그쪽은 프론트와의 계약이고
+  # frontend/src/api/schema.d.ts 가 그 명세에서 생성되기 때문이다.
+  # 두 서비스의 paths-to-match 를 같게 맞추지 않는다.
+  paths-to-match: /internal/**
